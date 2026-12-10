@@ -1,0 +1,137 @@
+{
+ "2026-12-10": {
+  "ts": 1796930035.8933058,
+  "picks": [
+   {
+    "id": "8c39b845e1574867",
+    "source": "AI타임스",
+    "title": "코딩 에이전트, 성공률 비슷한데 비용은 5.1배…실행 도구 효율 따져야",
+    "summary": "같은 AI 모델로 코딩 작업을 수행해도 성공률은 비슷하면서 실행 도구(하네스)에 따라 비용이 최대 5.1배 차이 난다는 연구 결과가 나왔다. 복잡한 기능을 추가하는 데 앞서 작업 성공에 필요한 기능과 불필요한 비용을 구분해야 한다는 지적이다.미국 UC버클리와 아레나 연구진은 3일(현지시간) 아카이브에 공개한 논문 ‘하네스택스(HarnessTax)’에서 '클로드 코드'와 오픈AI의 '코덱스 CLI', 오픈소스 도구 '파이(Pi)'를 비교했다. 8개 AI 모델을 대상으로 4개 코딩 벤치마크에서 작업 성공률과 실행 비용을 측정했다.이들",
+    "link": "https://www.aitimes.com/news/articleView.html?idxno=218314",
+    "ts": 1796924759,
+    "score": 8,
+    "title_ko": "코딩 에이전트, 성공률은 비슷한데 비용은 최대 5.1배 차이…하네스 효율 비교 연구",
+    "why": "클로드 코드, 코덱스 CLI, Pi를 8개 모델과 4개 벤치마크로 비교한 연구입니다. 실제로 쓰는 코딩 에이전트 도구를 비용 대비 효율로 고르는 데 바로 참고할 수 있습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "e5fbb35661768a93",
+    "source": "GeekNews",
+    "title": "AI 코딩 에이전트를 위한 샌드박스와 권한 정책",
+    "summary": "AI 코딩 에이전트가 셸 명령을 실행할 때 승인 창과 명령 차단 목록만으로는 왜 부족한지, macOS Seatbelt·Docker·microVM으로 실제 경계를 만들고 직접 시험한 결과를 정리한 글 승인 창은 피로 때문에 무너짐 에이전트는 2분에 도구 호출을 30번 할 수 있는데, 명령 하나를 제대로 검토하려면 15~20초가 걸림. 결국 읽지 않고 Enter를 누르게 됨 npm test 처럼 짧은 명령도 package.json 스크립트, 테스트 헬퍼, node_modules의 postinstall, 셸 환경 변수까지 함께 실행하므로 명령 문자열만 봐서는 판단할 수 없음 승인은 배포, 릴리스 …",
+    "link": "https://news.hada.io/topic?id=38735&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1796901234,
+    "score": 8,
+    "title_ko": "AI 코딩 에이전트를 위한 샌드박스와 권한 정책",
+    "why": "승인 창만으로는 왜 부족한지 설명하고, Seatbelt·Docker·microVM으로 실행 경계를 만들어 직접 시험한 실전 글입니다. 에이전트를 안전하게 운영하려는 엔지니어에게 바로 도움이 됩니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "234ef8db7adcb32c",
+    "source": "AI타임스",
+    "title": "오픈AI, AI 에이전트 16개로 자동차 설계 개선…공기저항 9.3% 감소",
+    "summary": "오픈AI가 AI 에이전트 16개를 협업시켜 마쓰다 자동차의 공기저항을 9.3% 줄이는 설계안을 시뮬레이션에서 찾아냈다. 범용 AI의 추론과 코딩, 도구 활용 능력을 자동차 설계에 적용한 사례로, 첨단 모델의 활용 범위가 전문 엔지니어링으로 넓어지고 있다.오픈AI는 9일(현지시간) 마쓰다의 공기역학·충돌 안전팀과 진행한 공동 연구 결과를 공개했다. 엔지니어들이 사용하는 설계·해석 도구를 AI에 연결해 설계안 작성부터 시뮬레이션, 결과 분석과 수정까지 반복하도록 했다.공기역학 연구는 그릴과 보닛 사이를 연결하는 전면 패널의 형태를 바꾸",
+    "link": "https://www.aitimes.com/news/articleView.html?idxno=218296",
+    "ts": 1796926322,
+    "score": 8,
+    "title_ko": "오픈AI, AI 에이전트 16개로 마쓰다 자동차 공기저항 9.3% 감소",
+    "why": "멀티 에이전트가 실제 엔지니어링 도구로 설계, 시뮬레이션, 분석을 반복한 구체적 사례입니다. 에이전틱 AI가 물리 공학 분야로 넓어지는 흐름을 보여줍니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "117679e4d11280e2",
+    "source": "Simon Willison",
+    "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)",
+    "summary": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9) datasette-llama-server is a brand new plugin for Datasette that uses a llama-server subprocess (from llama.cpp ) to serve local models that can then be prompted through Datasette Agent . In this video I demonstrate the new plugin running both Qwen 3.5 4B (2.7 GB) and Qwen 4 35B-A3B (58.8 GB) to explo",
+    "link": "https://simonwillison.net/2026/Dec/9/running-local-llms/",
+    "ts": 1796860587,
+    "score": 8,
+    "title_ko": "Datasette 안에서 Qwen 등 로컬 LLM으로 데이터 분석하고 앱 만들기",
+    "why": "Simon Willison이 llama-server 기반 신규 플러그인으로 로컬 모델 워크플로를 시연합니다. 바로 따라 해볼 수 있는 실용적인 how-to입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "25c96eec78ca93f0",
+    "source": "GeekNews",
+    "title": "Qwen-SVG - 그림, 움직임, 자막, 음성을 SVG 파일 하나로 생성",
+    "summary": "Qwen-SVG 는 이미지, 영상, 텍스트, 소리를 모두 코드로 표현해, 모달리티 사이의 의미를 명시적이고 해석 가능한 형태로 연결하려는 프로젝트 SVG 파일 하나를 열면 브라우저가 장면을 그리고, JavaScript가 목소리를 복원해 재생 함 CodeImage와 CodeVideo 는 SVG 경로, 그라디언트, 시간 기반 변환으로 장면과 움직임을 구성하며, 개별 객체나 부분을 찾아 수정할 수 있음 CodeLanguage 는 편집 가능한 다국어 텍스트 배치와 벡터 경로 기반 서예를 지원해, 문자 내용뿐 아니라 글자 모양과 획도 표현함 CodeAudio 는 주파수 계수와 잡음 …",
+    "link": "https://news.hada.io/topic?id=38749&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1796916692,
+    "score": 8,
+    "title_ko": "Qwen-SVG: 그림, 움직임, 자막, 음성을 SVG 파일 하나로 생성",
+    "why": "이미지, 영상, 텍스트, 소리를 모두 코드로 표현하는 독특한 오픈 프로젝트입니다. 생성 결과를 편집하고 해석할 수 있다는 점이 흥미롭습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "1a0feb354722ac3a",
+    "source": "TechCrunch AI",
+    "title": "Nvidia just issued a slew of new warnings about problems with its business",
+    "summary": "Nvidia's official 10-Q was overflowing with warnings and admissions of its business issues, ranging from export compliance to China sales to neocloud troubles.",
+    "link": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
+    "ts": 1796863094,
+    "score": 7,
+    "title_ko": "엔비디아 10-Q에 쏟아진 사업 리스크 경고와 Nscale의 앤트로픽 데이터센터 중단",
+    "why": "엔비디아가 수출 규제, 중국 매출, 네오클라우드 문제를 공식 공시에서 인정했습니다. 그 여파로 앤트로픽용 데이터센터 건설까지 멈추면서 AI 인프라 투자 사이클의 변곡점 신호로 볼 수 있습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "2190c44de7ef9f8d",
+    "source": "AI타임스",
+    "title": "오픈AI 이어 클로드로 밀레니엄 난제 '양-밀스 문제' 일부 해결",
+    "summary": "오픈AI가 지난 10월 밀레니엄 난제 중 하나인 '양-밀스 질량 간극 문제'의 일부를 해결했다고 발표한 데 이어, 앤트로픽의 '클로드'를 활용한 연구팀도 별도의 증명에 성공한 것으로 알려졌다. 수십 년간 정체됐던 연구에서 AI가 잇달아 성과를 내놓자, 수학자들은 AI를 활용해 증명 내용을 분석하는 후속 연구에 나섰다.과학 전문 매체 콴타 매거진은 9일(현지시간) 오픈AI와 클로드를 활용한 두 연구팀의 양-밀스 문제 연구 성과와 학계의 검증 및 후속 연구 상황을 소개했다.양-밀스 문제는 원자핵 내부의 강한 핵력 등을 설명하는 양자장",
+    "link": "https://www.aitimes.com/news/articleView.html?idxno=218285",
+    "ts": 1796908912,
+    "score": 8,
+    "title_ko": "오픈AI에 이어 클로드로도 밀레니엄 난제 '양-밀스 문제' 일부 해결",
+    "why": "최상위 수학 난제에서 서로 다른 AI가 잇달아 성과를 냈습니다. 학계가 이를 어떻게 검증하는지도 함께 다뤄 AI의 연구 역량을 가늠하기 좋습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "3390ad6b8297db88",
+    "source": "Latent Space",
+    "title": "[AINews] Nano Banana 3: Editability is All You Need",
+    "summary": "December 8, 2026 — Google's SOTA Image gen model gets its annual refresh and creeps ever closer to replacing Photoshop",
+    "link": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
+    "ts": 1796818064,
+    "score": 7,
+    "title_ko": "구글 '나노 바나나 3' 공개: 객체 단위 편집으로 포토샵에 근접",
+    "why": "이미지 생성 경쟁의 축이 품질에서 편집 가능성으로 옮겨가는 흐름을 보여주는 주요 모델 출시입니다. 실무 디자인 활용도를 판단하는 데 도움이 됩니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "35de322c1006cee4",
+    "source": "TechCrunch AI",
+    "title": "AI’s Jevons paradox may be losing steam",
+    "summary": "New research from Citadel Securities and corporate spending platform Ramp suggests AI's Jevons paradox, which has justified the AI infrastructure spending boom, is starting to show cracks.",
+    "link": "https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/",
+    "ts": 1796846670,
+    "score": 6,
+    "title_ko": "AI 인프라 투자를 정당화하던 '제번스 역설'에 균열 조짐",
+    "why": "시타델 증권과 Ramp 데이터로 AI 인프라 투자 붐의 핵심 논리를 점검한 분석입니다. 엔비디아 관련 경고와 함께 보면 시장 판단에 참고할 수 있습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "07e50a03e99bbc41",
+    "source": "GeekNews",
+    "title": "iDroid - Android에서 iOS 27을 앱으로 실행하기",
+    "summary": "iDroid 는 Android 앱을 열면 실제 iOS 27 펌웨어의 시스템 서비스와 홈 화면을 띄우는 프로젝트. 기기를 재부팅하거나 루팅할 필요가 없음 CPU 에뮬레이션이나 하이퍼바이저 없이 arm64 CPU에서 펌웨어 코드를 직접 실행함. 작은 프로그램인 ikernel 이 XNU 커널을 대신해 시스템 호출과 Mach IPC 등을 처리함 지원 GPU에서는 Metal을 Vulkan으로 연결 해 하드웨어 렌더링하고, 지원하지 않으면 CPU로 렌더링함. Android 앱이 화면, 터치, 버튼과 오디오를 연결함 최소 메모리 8GB와 여유 저장 공간 50GB 가 필요하며, LSE 원자적 연산을 지 …",
+    "link": "https://news.hada.io/topic?id=38727&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1796891510,
+    "score": 8,
+    "title_ko": "iDroid: 루팅 없이 안드로이드에서 iOS 27을 앱으로 실행",
+    "why": "에뮬레이션 없이 펌웨어를 직접 실행하고 Metal을 Vulkan으로 연결하는 등 기술적으로 대담한 프로젝트입니다. 엔지니어라면 흥미롭게 읽을 만한 딥다이브입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   }
+  ]
+ }
+}
