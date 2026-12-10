@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  models: read
   pages: write
   id-token: write
 
@@ -24,11 +23,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install feedparser==6.0.11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install feedparser==6.0.11 && npm install -g @github/copilot
       - name: Fetch, score, build feed
         run: python filter.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # fine-grained PAT (user-owned) with Account permission "Copilot Requests"
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          BACKEND: copilot
+          MODEL: claude-haiku-5.5
       - name: Save state
         run: |
           git config user.name "github-actions[bot]"

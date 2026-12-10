@@ -4,7 +4,7 @@ and publish the keepers as one RSS feed (public/feed.xml) + a simple HTML page.
 Env: GITHUB_TOKEN (needs `models: read`), MODEL (default openai/gpt-4.1-mini),
      MIN_SCORE (default 7), DRY_RUN=1 to skip the LLM and accept nothing.
 """
-import calendar, hashlib, html, json, os, re, sys, time, urllib.error, urllib.request
+import calendar, hashlib, html, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from email.utils import format_datetime
 from datetime import datetime, timezone
 
@@ -12,13 +12,14 @@ import feedparser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA, PUB = os.path.join(ROOT, "data"), os.path.join(ROOT, "public")
-MODEL = os.environ.get("MODEL", "openai/gpt-4.1-mini")
+BACKEND = os.environ.get("BACKEND", "copilot")   # copilot | openai-compatible (ENDPOINT)
+MODEL = os.environ.get("MODEL", "claude-haiku-5.5")
 MIN_SCORE = int(os.environ.get("MIN_SCORE", "7"))
-ENDPOINT = "https://models.github.ai/inference/chat/completions"
+ENDPOINT = os.environ.get("ENDPOINT", "https://models.github.ai/inference/chat/completions")
 MAX_AGE_H = 72            # ignore items older than this
 PER_FEED = 30             # newest N entries per feed
-MAX_SCORE_PER_RUN = 240   # cap LLM work per run (free-tier rate limits)
-BATCH = 15
+MAX_SCORE_PER_RUN = 240   # cap LLM work per run (keeps subscription usage low)
+BATCH = int(os.environ.get("BATCH", "40"))  # items per model call; bigger = fewer premium requests
 KEEP_DAYS = 5             # how long accepted items stay in the feed
 NOW = time.time()
 UA = "Mozilla/5.0 (compatible; ai-news-feed/1.0)"
@@ -79,6 +80,8 @@ def ask(batch, profile):
     sys_msg = (profile + "\n\nYou are a news filter. For every item return JSON: "
                '{"items":[{"id":"...","score":0-10,"title_ko":"Korean title (translate if not Korean, else copy)",'
                '"why":"한국어 한 줄 요약 (무엇이 흥미로운지)"}]}. Return every id exactly once.')
+    if BACKEND == "copilot":
+        return ask_copilot(sys_msg, items)
     body = {"model": MODEL, "temperature": 0, "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": sys_msg},
                          {"role": "user", "content": json.dumps(items, ensure_ascii=False)}]}
@@ -95,6 +98,27 @@ def ask(batch, profile):
 
 class ServiceDown(Exception):
     """Model endpoint answered with something that is not a completion (outage)."""
+
+
+def ask_copilot(sys_msg, items):
+    """Score via GitHub Copilot CLI (subscription). Auth: COPILOT_GITHUB_TOKEN (fine-grained PAT, Copilot Requests)."""
+    prompt = (sys_msg + "\n\nDo not use any tools. Reply with the JSON object only, no prose, no code fences.\n\nITEMS:\n"
+              + json.dumps(items, ensure_ascii=False))
+    cmd = ["copilot", "-p", prompt, "--model", MODEL, "--no-custom-instructions", "--stream", "off",
+           "--disable-builtin-mcps", "--output-format", "json"]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    out = ""  # last assistant message from the JSONL event stream (unwrapped, unlike text mode)
+    for line in r.stdout.splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        if ev.get("type") == "assistant.message" and ev.get("data", {}).get("content"):
+            out = ev["data"]["content"].strip()
+    m = re.search(r"\{.*\}", out, re.S)
+    if r.returncode != 0 or not m:
+        raise ServiceDown(f"copilot rc={r.returncode} out={out[:200]!r} err={r.stderr.strip()[:300]!r}")
+    return {x["id"]: x for x in json.loads(m.group(0), strict=False).get("items", []) if "id" in x}
 
 
 def score(new, profile, seen):
@@ -123,7 +147,7 @@ def score(new, profile, seen):
             s = int(r.get("score", 0) or 0)
             if s >= MIN_SCORE:
                 kept.append({**it, "score": s, "title_ko": r.get("title_ko") or it["title"], "why": r.get("why", "")})
-        time.sleep(5)  # stay under per-minute limits
+        time.sleep(2)
     print(f"[llm] scored {done}, kept {len(kept)}")
     return kept
 
