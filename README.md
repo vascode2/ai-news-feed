@@ -5,8 +5,8 @@ LLM-filtered AI / tech news, delivered as one RSS feed with a daily morning dige
 - `feeds.txt` — sources
 - `profile.md` — what to keep / drop
 - `filter.py`
-  - every run (4×/day): stage 1, cheap model scores new items 0–10 → score ≥ 5 become candidates
-  - first run after 06:00 America/New_York: stage 2, strong model picks ≤ 15 from the day's candidates → digest
+  - every run (4×/day): stage 1, cheap model scores new items 0–10 → score ≥ 6 become candidates
+  - first run after 06:00 America/New_York: stage 2, strong model picks ≤ 10 from the day's candidates → digest
   - provider fallback per stage: Copilot CLI → Claude Code CLI → Codex CLI (missing credentials are skipped)
 - `.github/workflows/feed.yml` — schedule + GitHub Pages deploy
 

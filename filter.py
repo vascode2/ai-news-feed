@@ -21,9 +21,9 @@ DATA, PUB = os.path.join(ROOT, "data"), os.path.join(ROOT, "public")
 TZ = ZoneInfo(os.environ.get("DIGEST_TZ", "America/New_York"))
 DIGEST_HOUR = int(os.environ.get("DIGEST_HOUR", "6"))
 FORCE_DIGEST = os.environ.get("FORCE_DIGEST") == "1"
-CAND_MIN = int(os.environ.get("CAND_MIN", "5"))      # stage-1 score to become a candidate
+CAND_MIN = int(os.environ.get("CAND_MIN", "6"))      # stage-1 score to become a candidate
 FALLBACK_MIN = 7                                      # used if stage 2 fails everywhere
-PICKS = int(os.environ.get("PICKS", "15"))
+PICKS = int(os.environ.get("PICKS", "10"))
 MAX_AGE_H = 72
 PER_FEED = 30
 BATCH = int(os.environ.get("BATCH", "40"))
