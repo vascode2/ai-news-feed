@@ -1,0 +1,21 @@
+# name | feed url        (lines starting with # are ignored)
+# --- Korean AI / tech
+AI타임스 | https://www.aitimes.com/rss/allArticle.xml
+인공지능신문 | https://www.aitimes.kr/rss/allArticle.xml
+GeekNews | https://news.hada.io/rss/news
+ZDNet Korea | https://feeds.feedburner.com/zdkorea
+블로터 | https://www.bloter.net/rss/allArticle.xml
+한경 IT | https://www.hankyung.com/feed/it
+# --- English: builders, how-to, projects
+Simon Willison | https://simonwillison.net/atom/everything/
+Show HN | https://hnrss.org/show?points=100
+HN (AI) | https://hnrss.org/newest?q=AI+OR+LLM&points=150
+Hugging Face | https://huggingface.co/blog/feed.xml
+Latent Space | https://www.latent.space/feed
+One Useful Thing | https://www.oneusefulthing.org/feed
+# --- English: news
+The Verge AI | https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+TechCrunch AI | https://techcrunch.com/category/artificial-intelligence/feed/
+# --- Google News keywords (Korean)
+G뉴스 AI | https://news.google.com/rss/search?q=AI%20%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5&hl=ko&gl=KR&ceid=KR:ko
+G뉴스 엔비디아 | https://news.google.com/rss/search?q=%EC%97%94%EB%B9%84%EB%94%94%EC%95%84&hl=ko&gl=KR&ceid=KR:ko
