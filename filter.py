@@ -85,8 +85,16 @@ def ask(batch, profile):
     req = urllib.request.Request(ENDPOINT, data=json.dumps(body).encode(), method="POST", headers={
         "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
-        content = json.load(r)["choices"][0]["message"]["content"]
+        raw = r.read().decode("utf-8", "replace")
+    try:
+        content = json.loads(raw)["choices"][0]["message"]["content"]
+    except (ValueError, KeyError, IndexError) as e:
+        raise ServiceDown(f"unexpected response: {raw[:200]!r}") from e
     return {x["id"]: x for x in json.loads(content).get("items", []) if "id" in x}
+
+
+class ServiceDown(Exception):
+    """Model endpoint answered with something that is not a completion (outage)."""
 
 
 def score(new, profile, seen):
@@ -100,6 +108,9 @@ def score(new, profile, seen):
             if e.code == 429:
                 break  # rate limited: leave the rest for the next run
             continue
+        except ServiceDown as e:
+            print(f"[llm] {e} — stopping, items will be retried next run", file=sys.stderr)
+            break
         except Exception as e:  # noqa: BLE001
             print(f"[llm] {e}", file=sys.stderr)
             continue
