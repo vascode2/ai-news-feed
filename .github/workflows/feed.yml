@@ -2,9 +2,15 @@ name: ai-news
 
 on:
   schedule:
-    # 4x/day (UTC) ≈ 6am, 11am, 4pm, 8pm US Eastern
-    - cron: "0 1,11,16,21 * * *"
+    # stage 1 four times a day; the run at/after 06:00 New York also builds the daily digest.
+    # 10:00 UTC = 06:00 EDT (summer), 11:00 UTC = 06:00 EST (winter).
+    - cron: "0 1,10,11,16,21 * * *"
   workflow_dispatch:
+    inputs:
+      force_digest:
+        description: "Build today's digest now"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -26,14 +32,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: pip install feedparser==6.0.11 && npm install -g @github/copilot
-      - name: Fetch, score, build feed
+      - name: Install
+        run: |
+          pip install feedparser==6.0.11
+          npm install -g @github/copilot @anthropic-ai/claude-code @openai/codex
+      - name: Collect, filter, digest
         run: python filter.py
         env:
-          # fine-grained PAT (user-owned) with Account permission "Copilot Requests"
-          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
-          BACKEND: copilot
-          MODEL: claude-haiku-5.5
+          # each is optional; missing ones are skipped. Order: copilot -> claude -> codex
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}   # fine-grained PAT, "Copilot Requests"
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}  # `claude setup-token`
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}             # contents of ~/.codex/auth.json
+          FORCE_DIGEST: ${{ inputs.force_digest && '1' || '0' }}
       - name: Save state
         run: |
           git config user.name "github-actions[bot]"
