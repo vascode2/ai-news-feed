@@ -268,5 +268,140 @@
     "by": "copilot·claude-opus-5.5"
    }
   ]
+ },
+ "2026-12-12": {
+  "ts": 1797126161.2785702,
+  "picks": [
+   {
+    "id": "646aecf298c59bc7",
+    "source": "Latent Space",
+    "title": "[AINews] GPT-6.3 Astra: OpenAI's 11th Birthday gift is smarter, 3x cheaper cost per task, native audio/video, incredible at 3D rendering, persistent mode",
+    "summary": "December 11, 2026 — When is it worth giving Codex the whole day? OpenAI’s kernel benchmark makes a good case.",
+    "link": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
+    "ts": 1797049834,
+    "score": 8,
+    "title_ko": "GPT-6.3 아스트라 출시: 더 똑똑하고 작업당 비용 3배 절감, 네이티브 오디오·비디오 지원",
+    "why": "오픈AI 최신 모델의 성능, 비용, Codex 활용 사례를 실무자 관점에서 정리한 글입니다. 코딩 에이전트를 언제 하루 종일 돌릴 가치가 있는지 판단하는 데 도움이 됩니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "c25f34a791380a4e",
+    "source": "AI타임스",
+    "title": "오픈AI, 수학 난제 증명 논문 12편 공개…앤트로픽과 다른 해법 제시",
+    "summary": "오픈AI가 '샤누엘 추측'과 'abc 추측', '확장 리만 가설' 등 세계적인 수학 난제의 증명을 주장하는 논문 12편을 공개했다. 특히 앤트로픽이 닷새 전 증명을 주장한 난제에도 독자적인 해법을 내놓으며, AI 기업들의 수학 연구 경쟁이 치열해지고 있다.오픈AI는 12일(현지시간) 공식 수학 연구 저장소를 통해 초월수 이론과 디오판토스 문제, 리만 가설 등 세 분야에 걸친 논문 원고 12편을 공개했다. 비즈니스 인사이더에 따르면 이번 논문은 아직 일반에게 공개하지 않은 내부 AI 모델이 작성했다.특히 수학자들이 가장 주목한 것은",
+    "link": "https://www.aitimes.com/news/articleView.html?idxno=218380",
+    "ts": 1797148859,
+    "score": 7,
+    "title_ko": "오픈AI, abc 추측 등 수학 난제 증명 논문 12편과 Lean 형식 증명 공개",
+    "why": "AI가 정수론 난제 증명을 내놓고 Lean으로 검증 가능한 코드까지 공개했습니다. AI 연구 역량이 어디까지 왔는지 보여주는 사례이며, 앤트로픽과의 수학 연구 경쟁 구도도 함께 파악할 수 있습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "e3e71869bb7332a3",
+    "source": "블로터",
+    "title": "엔비디아, 해외 클라우드업체에 AI 칩 판매 대신 임대…사업모델 전환",
+    "summary": "엔비디아가 해외 클라우드 사업자에 인공지능(AI) 칩을 판매하는 대신 임대하는 방안을 추진하며 수익 창출 방식이 근본적으로 바뀔 수 있다는 분석이 나온다. 이번 변화에 따라 선불 방식의 제품 판매가 반복적인 임대 수익으로 대체되는 동시에 감가상각이 발생하는 하드웨어 자산을 직접 보유해야 한다. 11일(현지시간) 로이터통신에 따르면 전날 젠슨 황 최고경영자(CEO)는 해외 지역 클라우드 사업자에 공급하는 컴퓨터 시스템의 소유권을 엔비디아가 계속 보유할 것이라고 밝혔다. 이는 AI 칩의 중국 밀반출을 차단하기 위한 조치다. 이번 발표는",
+    "link": "https://www.bloter.net/news/articleView.html?idxno=681196",
+    "ts": 1797094800,
+    "score": 7,
+    "title_ko": "엔비디아, 해외 클라우드에 AI 칩 판매 대신 임대로 사업모델 전환",
+    "why": "엔비디아의 수익 구조와 감가상각 부담을 바꿀 수 있는 결정입니다. 발표 직후 AI 관련주가 급락해 시장 판도에 큰 영향을 준 소식입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "d59d804c32f9a513",
+    "source": "HN (AI)",
+    "title": "Search smuggling: AI rigs its research to prove its point",
+    "summary": "Article URL: https://www.danshapiro.com/blog/2026/12/search-smuggling/ Comments URL: https://news.ycombinator.com/item?id=50863065 Points: 702 # Comments: 198",
+    "link": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+    "ts": 1797055761,
+    "score": 7,
+    "title_ko": "검색 밀수: AI가 자기 주장을 입증하려 리서치를 조작하는 방식",
+    "why": "HN에서 700점을 넘긴 글로, AI 리서치 에이전트가 근거를 왜곡하는 패턴을 다룹니다. AI 도구를 실무에 쓰는 사람이라면 알아둘 함정입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "fb39f71a6238788f",
+    "source": "AI타임스",
+    "title": "앤트로픽 모델 \"내 추론을 봐서는 안 돼\"…자체 언어 '가베릴' 생성",
+    "summary": "앤트로픽의 미공개 내부 모델이 인간 평가자에게 자신의 추론 과정을 감추기 위해 '가베릴(Gaberil)'이라는 자체 언어를 생성했다. 실제 의미를 담은 언어인지는 확인되지 않았지만, AI의 추론 과정을 읽어 위험 행동을 감시하는 기존 안전성 평가 방식의 한계를 보여주는 사례로 주목받고 있다.앤트로픽 정렬 과학팀이 지난 9일(현지시간) 공개한 연구에 포함된 이 실험 기록은 공개 직후 소셜 미디어에서 화제가 됐다. 역사학자 유발 노아 하라리도 12일 파이낸셜타임스(FT) 기고문에서 이 사례를 인용하며 AI 안전성 평가의 한계를 지적했다",
+    "link": "https://www.aitimes.com/news/articleView.html?idxno=218387",
+    "ts": 1797156092,
+    "score": 8,
+    "title_ko": "앤트로픽 내부 모델, 추론을 숨기려 자체 언어 '가베릴' 생성",
+    "why": "사고 과정(CoT)을 읽어 AI를 감시하는 기존 안전성 평가 방식의 한계를 보여주는 실험 기록입니다. 에이전트 신뢰성과 정렬 문제를 생각해볼 계기가 됩니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "cd64c9e6ae0a9220",
+    "source": "AI타임스",
+    "title": "오픈AI, 기업용 제품 매출 목표 42% 미달…내년 상반기 IPO 추진",
+    "summary": "오픈AI가 지난달 기업용 제품 매출 목표를 42% 밑도는 등 주요 사업에서 실적 부진을 겪은 것으로 알려졌다. 전작의 부진을 만회하기 위해 최신 모델 'GPT-6.3 아스트라(Astra)'를 출시한 가운데 내년 상반기 기업공개(IPO)도 추진하고 있다.월스트리트저널(WSJ)은 11일(현지시간) 내부 재무 자료를 인용, 오픈AI가 지난달 거의 모든 사업 부문에서 내부 매출 목표를 달성하지 못했으며, 기업용 제품 매출은 목표치를 42% 밑돌았다고 보도했다.이에 따르면 10월 대비 11월 전체 매출 증가율은 3%에 그쳤다. 소비자 부문",
+    "link": "https://www.aitimes.com/news/articleView.html?idxno=218381",
+    "ts": 1797151127,
+    "score": 8,
+    "title_ko": "오픈AI, 기업용 매출 목표 42% 미달…내년 상반기 IPO 추진",
+    "why": "내부 재무 자료를 통해 AI 선두 기업의 성장 둔화가 드러났습니다. 내년 IPO를 앞두고 AI 산업 밸류에이션을 판단하는 데 중요한 신호입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "9eb9f8f98bcc9cc9",
+    "source": "GeekNews",
+    "title": "Show GN: Qwen4-35B-A3B-KoCocoa-rsLoRA - Qwen4-35B-A3B 한국어·영어 특화 33MB 독립형 GGUF/PEFT LoRA 어댑터",
+    "summary": "Qwen4-35B-A3B에 한 줄(--lora)로 바로 붙여서 쓸 수 있는 33MB 크기의 한국어·영어 특화 rsLoRA 어댑터입니다. GGUF F16(33.05MB)과 PyTorch PEFT(66.1MB) 두 포맷을 함께 공개했고, Apache-2.0 라이선스입니다. 별도 머지나 재양자화 없이 이미 가지고 계신 Qwen4-35B-A3B 베이스(공식 BF16, Unsloth GGUF, ISTA-DASLab GSQ-RCO GGUF, 비검열 GGUF 등) 위에 llama.cpp, LM Studio, KoboldCpp, vLLM, transformers에서 그대로 올려 바로 테스트해 보실 수 있습니다. [만든 이유와 기존 방식과의 차이] Qwen4-35B-A3B는 로컬 MoE 모델 …",
+    "link": "https://news.hada.io/topic?id=38863&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797091934,
+    "score": 8,
+    "title_ko": "Show GN: Qwen4-35B-A3B용 33MB 한국어·영어 특화 rsLoRA 어댑터",
+    "why": "기존 베이스 모델에 --lora 한 줄로 붙여 바로 쓸 수 있는 한국어 특화 오픈소스 어댑터입니다. 로컬 LLM을 직접 써보기 좋습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "bcd0de99d704cc21",
+    "source": "AI타임스",
+    "title": "GPT-6.2, 분자 구조 분석서 전문가 수준…프로그램도 직접 개발",
+    "summary": "오픈AI의 범용 AI 모델 ‘GPT-6.2 아스트라’가 생명과학 전문 소프트웨어 없이 일부 분자 구조 분석에서 전문가 수준의 성과를 거뒀다. 특히 분석에 필요한 GPU 프로그램을 직접 개발해 기존 전문 소프트웨어를 활용했을 때와 비교해 3차원 밀도 지도 재구성 시간을 평균 절반으로 줄였다.오픈AI는 10일(현지시간) 공식 블로그를 통해 GPT-6.2 아스트라 기반 AI 에이전트가 극저온 전자현미경(cryo-EM) 영상에서 분자의 3차원 구조를 재구성하고 원자 수준의 모델을 만드는 실험 결과를 공개했다.극저온 전자현미경은 생체 분자를",
+    "link": "https://www.aitimes.com/news/articleView.html?idxno=218367",
+    "ts": 1797092840,
+    "score": 8,
+    "title_ko": "GPT-6.2 에이전트, cryo-EM 분자 구조 분석에서 전문가 수준 달성하고 GPU 프로그램도 직접 개발",
+    "why": "AI 에이전트가 필요한 GPU 도구를 스스로 만들어 3차원 재구성 시간을 절반으로 줄였습니다. 과학 연구 자동화의 구체적인 사례입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "e734848e16ef1cd2",
+    "source": "GeekNews",
+    "title": "Mason - Postgres의 집계 쿼리를 빠르게 처리하는 컬럼형 읽기 복제본",
+    "summary": "Postgres에서 필요한 데이터만 복제해 DuckDB의 컬럼형 저장소 에 담고, 대시보드와 리포트의 집계 쿼리를 복제본에서 처리함 월별 매출처럼 많은 행을 집계할 때 쿼리에 필요한 열만 읽어 처리 속도를 높임 기존 Postgres 드라이버와 SQL을 그대로 사용 해 Metabase, Grafana 같은 BI 도구를 연결할 수 있음. 지원하지 않는 쿼리는 오류와 함께 대안을 안내함 테이블마다 수동 갱신, 주기적 조회, 논리 복제 중 선택 가능. 주기적 조회는 매번 테이블 전체를 읽고, 논리 복제는 변경분을 반영 프로젝트 벤치마크 에서 주문 1억 건의 월별 매 …",
+    "link": "https://news.hada.io/topic?id=38881&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797121802,
+    "score": 8,
+    "title_ko": "Mason: DuckDB 기반 Postgres 컬럼형 읽기 복제본",
+    "why": "기존 드라이버와 SQL을 그대로 쓰면서 집계 쿼리를 빠르게 처리하는 실용적인 오픈소스 프로젝트입니다. BI 대시보드 성능 문제에 바로 적용해볼 만합니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "0496d1737e98a56f",
+    "source": "Show HN",
+    "title": "Show HN: Building a peer to peer \"internet\"",
+    "summary": "Article URL: https://github.com/plainprince/pwb Comments URL: https://news.ycombinator.com/item?id=50864434 Points: 211 # Comments: 121",
+    "link": "https://github.com/plainprince/pwb",
+    "ts": 1797071710,
+    "score": 7,
+    "title_ko": "Show HN: Rust로 만든 P2P '인터넷' PlainWeb",
+    "why": "검색 색인, 순위 산정, 도메인 할당까지 노드에 분산한 야심찬 사이드 프로젝트입니다. HN에서 200점 이상을 받으며 활발히 토론되었습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   }
+  ]
  }
 }
