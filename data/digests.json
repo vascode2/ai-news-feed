@@ -403,5 +403,140 @@
     "by": "copilot·claude-opus-5.5"
    }
   ]
+ },
+ "2026-12-13": {
+  "ts": 1797211824.0194585,
+  "picks": [
+   {
+    "id": "90218e280dfcf2f7",
+    "source": "GeekNews",
+    "title": "모든 에이전트 하네스에 빠져 있는 것 - 모든 것을 플러그인으로",
+    "summary": "에이전트 하네스의 모든 구성 요소를 플러그인 으로 만들면 기존 플러그인과 독립적으로 새 기능을 추가하거나 교체할 수 있음 하네스는 Codex나 Claude Code 같은 제품과 구분되는 헤드리스 런타임 으로, 실행 상태 유지, 도구 실행, 컨텍스트 관리 등을 담당함 지금 만드는 하네스 기능의 절반은 모델 발전으로 쓸모없어질 수 있음. 몇 주간 개발한 컨텍스트 압축 로직 도 1,000만 토큰 컨텍스트 창이 등장하면 불필요해질 수 있음 설계 결정을 바꾸는 비용이 낮아야 모델이 발전할 때마다 아키텍처를 재구축하지 않고 플러그인을 교체하고 …",
+    "link": "https://news.hada.io/topic?id=38952&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797210602,
+    "score": 9,
+    "title_ko": "모든 에이전트 하네스에 빠져 있는 것 - 모든 것을 플러그인으로",
+    "why": "모델이 발전할 때마다 아키텍처를 갈아엎지 않도록 에이전트 하네스를 플러그인 구조로 설계하자는 실전 설계론입니다. 에이전트를 직접 만드는 엔지니어에게 바로 적용할 수 있는 인사이트를 줍니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "ae819e39d3f5f3a2",
+    "source": "Simon Willison",
+    "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+    "summary": "It's only been generally available for about 48 hours, but it's quickly becoming apparent that one of the most impressive capabilities of OpenAI's new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling. I'll share some of my own experiments and dig into how it achieved these results. 2D animated AI mega-slop Matthew Berman shared his result for the prompt \"Make the most AI-slop video",
+    "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+    "ts": 1797200211,
+    "score": 8,
+    "title_ko": "GPT-6.3 아스트라, 영상 제작과 3D 모델링에서 압도적 성능",
+    "why": "사이먼 윌리슨이 출시 48시간 된 GPT-6.3 아스트라로 2D/3D 애니메이션과 모델링을 직접 실험하고 그 작동 방식을 분석했습니다. 개발자 커뮤니티의 '12시간 만에 3D 게임 제작' 같은 활용 사례 반응과 함께 보면 좋습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "8a5717b26eab390d",
+    "source": "인공지능신문",
+    "title": "[AI 이슈] 167년 수학 난제에 AI가 해법 제시…오픈AI, 리만 가설·abc·샤누엘 추측 증명 연구 동시 공개",
+    "summary": "인류가 오랫동안 해결하지 못한 수학적 난제에 인공지능(AI)이 새로운 해법을 제시했다. 오픈AI가 현대 수학의 대표적인 난제인 확장 리만 가설( Extended Riemann Hypothesis)과 abc 추측, 샤누엘 추측에 대한 증명을 주장하는 연구 원고와 컴퓨터로 검증할 수 있는 형식 증명 코드를 동시에 공개했다.특히 기존 계산 복잡도 연구에서 발전시킨 텐서 기하학을 정수론과 초월수론으로 확장해 새로운 수학적 접근법을 제시했다는 점에서 주목된다. 외부 연구자들의 기계 검증에서도 긍정적인 결과가 보고됐지만, 연구 결과 전체에 대",
+    "link": "https://www.aitimes.kr/news/articleView.html?idxno=43203",
+    "ts": 1797165553,
+    "score": 9,
+    "title_ko": "오픈AI, 확장 리만 가설·abc·샤누엘 추측 증명 연구와 형식 증명 코드 공개",
+    "why": "AI가 수학 최대 난제들의 증명을 주장하며 기계 검증 가능한 코드까지 공개한 사건입니다. 아직 검증이 진행 중이지만 사실이라면 AI 능력의 판도를 바꿀 소식입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "0e7dc983cec13a8f",
+    "source": "GeekNews",
+    "title": "Show GN: CodeVibe 2.0 - 여러 AI 코딩 에이전트가 함께 개발하고 서로의 코드를 리뷰하는 도구",
+    "summary": "작업 인계가 작동하지 않았던 날 7월 2일, Codex의 사용량 한도가 소진됐습니다. 그날만큼은 그게 바로 저희가 바라던 일이었습니다. 당시 저희는 CodeVibe 2.0의 초기 버전을 테스트하고 있었습니다. Codex가 사용량 한도에 도달하는 순간, Claude Code가 작업을 이어받도록 만들어 놓았습니다. 그런데 아무 일도 일어나지 않았습니다. 저는 Claude Code, Codex CLI, Antigravity를 함께 사용해 CodeVibe를 개발하고 있습니다. 이 중 하나가 사용량 한도에 도달하면, 다른 터미널을 열고 작업을 계속할 수 있습니다. 하지만 그때마다 가 …",
+    "link": "https://news.hada.io/topic?id=38936&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797202066,
+    "score": 9,
+    "title_ko": "Show GN: CodeVibe 2.0 - 여러 AI 코딩 에이전트가 협업하고 서로의 코드를 리뷰하는 도구",
+    "why": "Claude Code, Codex, Antigravity를 함께 쓰며 사용량 한도 도달 시 작업을 넘겨받게 만든 빌더의 경험담입니다. 멀티 에이전트 코딩 워크플로를 구상 중이라면 실전 참고가 됩니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "63f32721c97c6b1b",
+    "source": "인공지능신문",
+    "title": "AI 에이전트, 엔비디아 '쿠다' 장벽도 허문다…AMD, 127개 소프트웨어 프로젝트 전환",
+    "summary": "글로벌 인공지능(AI) 반도체 시장에서 엔비디아의 경쟁력을 뒷받침해 온 쿠다(CUDA) 소프트웨어 생태계의 진입장벽을 AI 자체로 극복하려는 시도가 본격화되고 있다. 기존에는 개발자가 직접 수행해야 했던 복잡한 GPU 소프트웨어 전환 작업을 AI 에이전트가 분석부터 코드 작성, 검토, 하드웨어 검증까지 수행하는 방식이다.AMD는 지난 11일(현지시간) AI 코딩 에이전트 기반 소프트웨어 전환 자동화 프로젝트 ‘모트(MOAT·Migration Orchestration via Automated Translation)’의 지난 6개월간의",
+    "link": "https://www.aitimes.kr/news/articleView.html?idxno=43200",
+    "ts": 1797159467,
+    "score": 8,
+    "title_ko": "AMD, AI 에이전트로 CUDA 프로젝트 127개를 ROCm으로 전환…'모트(MOAT)' 6개월 성과",
+    "why": "엔비디아의 핵심 해자인 CUDA 생태계를 코딩 에이전트로 허무는 시도입니다. AI 반도체 경쟁 구도와 에이전트 실전 활용을 한 번에 보여줍니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "c58436765817037e",
+    "source": "GeekNews",
+    "title": "Google Magenta RealTime 3 - 사람의 연주를 들으며 실시간으로 반주하는 AI",
+    "summary": "Google DeepMind가 공개한 23억 파라미터 규모의 음악 생성 모델 로, 사람의 연주에 맞춰 실시간으로 반주를 생성 기타나 피아노를 연주하거나 마이크에 멜로디를 흥얼거리기만 해도 AI와 즉흥 연주 가능 연주 도중 템포나 코드가 바뀌면 AI의 반주도 그에 맞춰 변화. 실시간으로 들어오는 모든 오디오를 입력으로 활용. 베이스, 드럼 등 AI가 담당할 역할을 선택하고 텍스트나 참고 음원으로 스타일 지정 320ms 뒤의 음악을 미리 예측 해 오디오 처리와 모델 추론에 따른 지연을 보완하고 박자를 맞춤 48kHz 스테레오 오디오를 생성하며 인 …",
+    "link": "https://news.hada.io/topic?id=38946&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797208622,
+    "score": 9,
+    "title_ko": "구글 Magenta RealTime 3 - 사람의 연주를 들으며 실시간으로 반주하는 AI",
+    "why": "23억 파라미터 모델이 320ms 앞을 예측해 지연을 보정하며 실시간으로 즉흥 반주를 합니다. 실시간 생성 AI의 흥미로운 기술 사례입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "3e877f03d719d612",
+    "source": "GeekNews",
+    "title": "토마스 툰구즈의 2027년 AI 시장 전망 12가지",
+    "summary": "Theory Ventures의 Tomasz Tunguz가 지난해 예측 12개를 자체 채점해 12점 만점에 9.3점 을 기록하고, 2027년의 새로운 예측 12가지를 공개 기업의 AI 보안용 토큰 지출이 코딩 에이전트 지출을 추월 하고, 지식재산 유출 우려로 자체 모델과 인프라를 확보하는 기업 AI 주권이 주요 흐름으로 부상 빅테크의 자체 반도체 확산으로 NVIDIA의 신규 AI GPU 매출 점유율은 50%로 하락 하지만, AI 학습과 추론 수요 증가로 GPU 임대료는 두 배로 상승 미국의 공개 가중치 모델이 중국을 추월하고, 연말에는 스마트폰에서 Claude Fable 5.2급 모델 …",
+    "link": "https://news.hada.io/topic?id=38943&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797207603,
+    "score": 8,
+    "title_ko": "토마스 툰구즈의 2027년 AI 시장 전망 12가지",
+    "why": "지난해 예측 적중률 9.3/12점을 기록한 VC가 엔비디아 점유율 하락, GPU 임대료 상승, 기업 AI 주권 등을 전망했습니다. 투자와 시장 흐름을 보는 데 유용합니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "01e948f56401a282",
+    "source": "Simon Willison",
+    "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
+    "summary": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13) Earlier this year I added the shot-scraper video command to my shot-scraper CLI tool for taking screenshots and interacting with web pages from the terminal. shot-scraper video uses a YAML format to describe a sequence of actions to be taken against a website while recording a video. The format is designed to be",
+    "link": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+    "ts": 1797205515,
+    "score": 8,
+    "title_ko": "shot-scraper video - 에이전트가 자기 작업을 영상으로 기록하게 하는 도구",
+    "why": "YAML로 웹 상호작용 시퀀스를 정의해 에이전트가 작업 결과를 영상으로 남기게 하는 실용 도구입니다. 에이전트 검증 워크플로에 바로 써볼 수 있습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "2f4f0ebdc70498ec",
+    "source": "AI타임스",
+    "title": "사카나 AI, 물리 데이터로 시뮬레이터 직접 만드는 AI 공개",
+    "summary": "사카나 AI가 물리 현상을 예측하는 데 그치지 않고, 이를 재현하는 시뮬레이션 프로그램 자체를 만드는 AI 시스템을 공개했다. 기존 코딩 에이전트를 활용해 연구자가 직접 수행하던 물리 모델 설계와 개선 작업을 자동화하는 기술이다.사카나 AI는 9일(현지시간) 공식 홈페이지를 통해 물리 데이터를 기반으로 시뮬레이터를 자동 구축하는 AI 시스템 '오토심(AutoSim)'을 오픈소스로 공개했다.기존 딥러닝 모델은 물리 현상의 변화를 예측하는 데 뛰어난 성능을 보이지만, 어떤 물리적 원리로 결과를 도출했는지 파악하기 어렵다는 한계가 있다.",
+    "link": "https://www.aitimes.com/news/articleView.html?idxno=218390",
+    "ts": 1797176180,
+    "score": 8,
+    "title_ko": "사카나 AI, 물리 데이터로 시뮬레이터를 직접 만드는 오픈소스 '오토심' 공개",
+    "why": "코딩 에이전트로 물리 모델 설계와 개선을 자동화해 해석 가능한 시뮬레이터 코드를 만들어냅니다. 오픈소스라 직접 살펴볼 수 있습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "9c29e2e80fc3b35b",
+    "source": "GeekNews",
+    "title": "Show HN: 보정 설정이 잠긴 IKEA 공기질 측정기, 센서의 I²C 버스에 직접 값을 써서 고치기",
+    "summary": "ALPSTUGA ESPHome 은 IKEA 공기질 측정기에 ESP32-C3 보드를 추가해 Home Assistant에서 온도 오차를 보정하고 CO₂ 센서를 재교정할 수 있는 프로젝트 IKEA 펌웨어가 사용하지 않는 온도 보정 슬롯 에 값을 기록해 기기 화면과 Matter, Home Assistant에 모두 보정된 온도가 표시됨 기존 마이크로컨트롤러의 센서 읽기 통신을 해석해 별도 조회 트래픽 없이 미세먼지, 습도, 온도, CO₂ 측정값을 Wi-Fi로 전송 함 ESP32-C3 자체 발열로 온도 오차가 커지는 단점이 있으며, 테스트 기기에서는 기존 1.7°C 오차에 3.3°C가 더해져 −5°C 보정 이 …",
+    "link": "https://news.hada.io/topic?id=38928&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797194518,
+    "score": 8,
+    "title_ko": "Show HN: 보정이 잠긴 IKEA 공기질 측정기, 센서 I²C 버스에 직접 값을 써서 고치기",
+    "why": "ESP32로 IKEA 펌웨어의 미사용 보정 슬롯에 값을 써 넣은 하드웨어 해킹 프로젝트입니다. HN에서도 큰 호응을 얻은 재미있는 빌더 스토리입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   }
+  ]
  }
 }
