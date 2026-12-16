@@ -538,5 +538,140 @@
     "by": "copilot·claude-opus-5.5"
    }
   ]
+ },
+ "2026-12-15": {
+  "ts": 1797395846.3905845,
+  "picks": [
+   {
+    "id": "4ce22417a00c2352",
+    "source": "Latent Space",
+    "title": "[AINews] OpenAI’s Skydive makes for 10x-26x faster Realtime Computer Use",
+    "summary": "December 14, 2026 — What changes when you and the model can use the same Mac at the same time?",
+    "link": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/",
+    "ts": 1797318233,
+    "score": 8,
+    "title_ko": "오픈AI '스카이다이브', 실시간 컴퓨터 제어 속도 10~26배 향상",
+    "why": "사람과 AI가 같은 Mac 화면을 동시에 쓰는 실시간 컴퓨터 사용 에이전트의 기술적 변화를 다룹니다. 에이전트 활용 방식이 크게 바뀔 수 있는 신호입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "34f70b14bfa7df95",
+    "source": "AI타임스",
+    "title": "딥시크, 컴퓨터 조작 능력 강화한 'V4.1 플래시' 공개...화웨이 칩 활용",
+    "summary": "딥시크가 컴퓨터 화면을 이해하고 마우스와 키보드를 직접 조작해 업무를 수행하는 AI 에이전트용 오픈 모델을 공개했다. 여러 애플리케이션을 넘나들며 장시간 작업을 수행할 수 있으며, 모델 학습에는 엔비디아와 화웨이의 AI 칩을 함께 사용했다.딥시크는 14일(현지시간) '딥시크 V4.1 플래시-1214(DeepSeek-V4.1-Flash-1214)'를 공개했다.모델 가중치와 관련 코드를 허깅페이스에 MIT 라이선스로 배포, 상업적 활용과 수정, 재배포를 허용했다. 웹과 모바일 앱에 적용했으며, 기존 API 모델명인 'deepseek-f",
+    "link": "https://www.aitimes.com/news/articleView.html?idxno=218453",
+    "ts": 1797346567,
+    "score": 9,
+    "title_ko": "딥시크, 컴퓨터 조작 강화한 오픈 모델 'V4.1 플래시' MIT 라이선스 공개…화웨이 칩 활용",
+    "why": "화면을 보고 마우스와 키보드를 조작하는 에이전트용 오픈웨이트 모델입니다. 상업적 이용이 가능하고, 엔비디아와 화웨이 칩을 함께 써서 학습했다는 점도 눈여겨볼 만합니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "45b3c68fe9860fd2",
+    "source": "Show HN",
+    "title": "Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)",
+    "summary": "Article URL: https://github.com/cleett/amda Comments URL: https://news.ycombinator.com/item?id=50906026 Points: 121 # Comments: 30",
+    "link": "https://github.com/cleett/amda",
+    "ts": 1797348110,
+    "score": 9,
+    "title_ko": "Show HN: AMDA – ROCm 없이 AMD GPU에서 CUDA 바이너리 실행 (10MB, 순수 Rust)",
+    "why": "CUDA 종속성을 우회하는 흥미로운 오픈소스 프로젝트입니다. GPU 생태계와 엔비디아의 해자에 관심 있는 엔지니어라면 볼 만합니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "ba36dad9f62d23a8",
+    "source": "GeekNews",
+    "title": "누구를 위한 것도 아닌 프로그래밍 언어",
+    "summary": "Flask 개발자 Armin Ronacher가 10개월 전만 해도 사람이 에이전트를 위한 언어를 설계 할 것으로 예상했지만, 이미 에이전트가 에이전트를 위한 프로그래밍 언어를 만드는 단계 에 접어듦 타입 시스템과 빌림 검사기로 실행 전 검증이 가능한 Rust가 인기를 얻었지만, 느린 컴파일과 막대한 디스크 사용량 때문에 에이전트를 활용해 컴파일러 자체를 개선하는 시도도 급증함 Anomaly는 자체적으로 Rust를 대체할 언어 Blood 를 12시간도 안 돼 처음 구현했으며, 이미 fd , du , jq , awk 등을 새 언어로 다시 작성해 교체하고 있음 기존 프로그 …",
+    "link": "https://news.hada.io/topic?id=39011&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797293390,
+    "score": 8,
+    "title_ko": "Armin Ronacher: 에이전트가 에이전트를 위해 만드는 프로그래밍 언어",
+    "why": "Flask 개발자가 에이전트 시대에 언어와 컴파일러가 어떻게 바뀌는지 짚은 글입니다. 12시간 만에 구현된 Rust 대체 언어 Blood 같은 실제 사례가 담겨 있습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "66e2304eb496d85a",
+    "source": "GeekNews",
+    "title": "메이커의 시간표, 에이전트의 시간표 - AI로 코딩은 빨라졌는데 왜 더 바빠졌을까?",
+    "summary": "폴 그레이엄이 구분했던 메이커와 관리자의 시간표에 이어, 어느 AI 에이전트가 먼저 사람의 개입을 필요로 하느냐에 따라 하루가 잘게 쪼개지는 ‘에이전트의 시간표’ 가 등장함 같은 코드베이스에서 엔지니어 수백 명의 PR 수천 개를 전년과 비교한 결과, 이미 7개 이상의 PR을 열어둔 상태에서 새로 생성한 PR의 비중이 1.5%에서 30%로 급증 함 한 엔지니어가 최대 30개의 PR을 동시에 진행하기도 했으며, 개별 사례에서 PR이 가장 많은 시간을 보낸 단계는 작성자의 후속 작업을 기다리는 초안 상태 였음 병합된 PR 수와 코드 줄 수는 …",
+    "link": "https://news.hada.io/topic?id=39082&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797381661,
+    "score": 8,
+    "title_ko": "메이커의 시간표, 에이전트의 시간표 – AI로 코딩은 빨라졌는데 왜 더 바빠졌나",
+    "why": "수천 개 PR 데이터를 바탕으로 AI 코딩이 엔지니어의 업무 리듬을 어떻게 바꿨는지 분석합니다. 동시에 30개 PR을 다루는 시대의 워크플로를 실감 나게 보여줍니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "ae6bc1bf8c32bf43",
+    "source": "GeekNews",
+    "title": "해킹을 당한 뒤 로컬 보안에 더 신경 쓰게 됐다",
+    "summary": "로컬 개발 환경에 보관하던 OpenAI API 키가 유출 돼 누군가 Astra 모델을 코딩과 업무에 사용하면서 40달러의 요금이 청구됨 사고 한 달 전 코딩 에이전트 Pi에서 DeepSeek 모델이 키가 담긴 .env 파일을 읽은 기록을 발견했지만, LLM 라우터나 모델 제공업체를 거쳐 유출됐는지는 확인하지 못함 코딩 에이전트는 사용자와 동일한 권한으로 실행 되므로 SSH 개인 키의 파일 권한을 제대로 설정해도 에이전트의 접근까지 막을 수는 없었음 기존 인증 정보를 모두 교체하고 1Password에서 실행 시점에만 비밀 정보를 주입 하도록 변경했으며, …",
+    "link": "https://news.hada.io/topic?id=39013&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797294904,
+    "score": 8,
+    "title_ko": "코딩 에이전트가 .env를 읽은 뒤 API 키 유출…로컬 보안을 다시 생각하다",
+    "why": "단순한 보안 사고 기사가 아니라, 코딩 에이전트 권한 문제와 1Password로 실행 시점에만 비밀을 주입하는 실전 대응법을 담은 개발자 경험담입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "a23d8ac84e77d5f4",
+    "source": "Show HN",
+    "title": "Show HN: Grad – open-source post-training stack for developers",
+    "summary": "for the last six months we've been training small open-weight models on anonymized llm traces from production environments, and they've been beating astra and fable on most narrowly scoped tasks we worked with. we'd already been reviewing traces every week for the last 2 years to improve ai features that we built, but it felt odd that the models we were using in production weren't learning from th",
+    "link": "https://github.com/gradiated/grad",
+    "ts": 1797269106,
+    "score": 8,
+    "title_ko": "Show HN: Grad – 개발자를 위한 오픈소스 포스트 트레이닝 스택",
+    "why": "프로덕션 LLM 트레이스로 소형 오픈모델을 학습시켜 특정 작업에서 최상위 모델을 이겼다는 빌더 스토리입니다. 실무 적용 아이디어를 얻기 좋습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "27191e0d0783861f",
+    "source": "AI타임스",
+    "title": "엔비디아, 중국 수출 가능한 AI 칩마저 공급 중단",
+    "summary": "엔비디아가 미국의 수출 규정을 충족하는 AI 칩 4종의 중국 공급을 중단한 것으로 알려졌다. 그동안 수출 규제에 맞춰 성능을 낮춘 제품을 별도로 개발하며 중국 시장을 지켜왔다는 점에서 이례적인 결정이다.로이터는 15일(현지시간) 관계자 2명을 인용, 엔비디아가 중국 고객사에 'L20'과 'RTX 프로 5000' 'RTX 프로 6000D' 등 AI 칩 4종의 출하 중단을 통보했다고 전했다.해당 제품들은 미국의 수출 규정을 충족하는 반도체로, 주로 AI 모델 추론에 사용된다. 일부 중국 기업은 첨단 반도체 부족으로 소형 모델 학습에도",
+    "link": "https://www.aitimes.com/news/articleView.html?idxno=218498",
+    "ts": 1797420965,
+    "score": 8,
+    "title_ko": "엔비디아, 중국 수출 허용 AI 칩마저 공급 중단…주가 52주 신저가",
+    "why": "규정상 판매가 가능한 칩까지 출하를 멈춘 이례적인 결정입니다. 350억달러 규모 주문의 불확실성과 함께 반도체 시장 판도에 영향을 줄 수 있습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "265154d2d3271a34",
+    "source": "인공지능신문",
+    "title": "AI 인프라 수요 폭발에 오라클 클라우드 인프라 매출 146% 급증…구글·메타 등과 420억달러 신규 계약",
+    "summary": "글로벌 인공지능(AI) 인프라 수요 확대가 오라클의 가파른 실적 성장으로 이어지고 있다. 클라우드 인프라 부문 매출이 전년 동기 대비 146% 급증한 가운데 구글과 메타 등 글로벌 빅테크 기업으로부터 대규모 신규 계약을 확보하며 AI 인프라 시장에서 입지를 확대하고 있다.오라클(Oracle)은 14일(현지시간) 2027회계연도 2분기 실적을 발표했다. 분기 전체 매출은 221억달러로 전년 동기 대비 38% 증가했으며, 회사가 앞서 제시한 매출 가이던스를 약 10억달러 초과했다.성장을 견인한 것은 클라우드 사업이다. 클라우드 전체 매",
+    "link": "https://www.aitimes.kr/news/articleView.html?idxno=43228",
+    "ts": 1797333850,
+    "score": 8,
+    "title_ko": "오라클 클라우드 인프라 매출 146% 급증…구글·메타와 420억달러 신규 계약",
+    "why": "AI 인프라 수요가 실적으로 확인된 사례입니다. 엔비디아의 구매 자금 지원과 현금 유출 증가 이슈까지 함께 보면 AI capex 사이클을 판단하는 데 도움이 됩니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "12731c15b28de29a",
+    "source": "GeekNews",
+    "title": "Tear - 재현하기 어려운 동시성 버그를 찾아내고 다시 실행하는 테스트 도구",
+    "summary": "OpenCode를 만든 Anomaly가 공개한 결정론적 시뮬레이션과 모델 기반 테스트 도구 실제 애플리케이션에서 사용자가 수행할 수 있는 동작을 다양한 순서로 실행하고 예상 상태와 비교해 버그를 탐색 클라이언트와 서버, 브라우저와 백엔드 등을 함께 실행하면서 네트워크, 시간, 실행 순서를 직접 제어 버그를 발견하면 동일한 오류가 발생하는 최소한의 입력과 실행 단계 로 자동 축소 실패마다 재현용 토큰을 발급해 다른 컴퓨터에서도 동일한 오류를 다시 실행 가능 전용 뷰어에서 각 단계의 동작과 응답, 상태 변화, 아직 탐색하지 않은 …",
+    "link": "https://news.hada.io/topic?id=39012&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797294602,
+    "score": 8,
+    "title_ko": "Tear – OpenCode 팀의 동시성 버그 결정론적 재현 테스트 도구",
+    "why": "재현하기 어려운 동시성 버그를 찾아 최소 단계로 줄이고 재현 토큰까지 발급하는 실용적인 오픈소스 도구입니다. 엔지니어가 바로 써볼 만합니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   }
+  ]
  }
 }
