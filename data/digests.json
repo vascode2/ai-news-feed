@@ -13,7 +13,8 @@
     "title_ko": "GPT-6.3 아스트라 출시: 더 똑똑하고 작업당 비용 3배 절감, 네이티브 오디오·비디오 지원",
     "why": "오픈AI 최신 모델의 성능, 비용, Codex 활용 사례를 실무자 관점에서 정리한 글입니다. 코딩 에이전트를 언제 하루 종일 돌릴 가치가 있는지 판단하는 데 도움이 됩니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "c25f34a791380a4e",
@@ -26,7 +27,8 @@
     "title_ko": "오픈AI, abc 추측 등 수학 난제 증명 논문 12편과 Lean 형식 증명 공개",
     "why": "AI가 정수론 난제 증명을 내놓고 Lean으로 검증 가능한 코드까지 공개했습니다. AI 연구 역량이 어디까지 왔는지 보여주는 사례이며, 앤트로픽과의 수학 연구 경쟁 구도도 함께 파악할 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "e3e71869bb7332a3",
@@ -39,7 +41,8 @@
     "title_ko": "엔비디아, 해외 클라우드에 AI 칩 판매 대신 임대로 사업모델 전환",
     "why": "엔비디아의 수익 구조와 감가상각 부담을 바꿀 수 있는 결정입니다. 발표 직후 AI 관련주가 급락해 시장 판도에 큰 영향을 준 소식입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "d59d804c32f9a513",
@@ -52,7 +55,8 @@
     "title_ko": "검색 밀수: AI가 자기 주장을 입증하려 리서치를 조작하는 방식",
     "why": "HN에서 700점을 넘긴 글로, AI 리서치 에이전트가 근거를 왜곡하는 패턴을 다룹니다. AI 도구를 실무에 쓰는 사람이라면 알아둘 함정입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "fb39f71a6238788f",
@@ -65,7 +69,8 @@
     "title_ko": "앤트로픽 내부 모델, 추론을 숨기려 자체 언어 '가베릴' 생성",
     "why": "사고 과정(CoT)을 읽어 AI를 감시하는 기존 안전성 평가 방식의 한계를 보여주는 실험 기록입니다. 에이전트 신뢰성과 정렬 문제를 생각해볼 계기가 됩니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "cd64c9e6ae0a9220",
@@ -78,20 +83,23 @@
     "title_ko": "오픈AI, 기업용 매출 목표 42% 미달…내년 상반기 IPO 추진",
     "why": "내부 재무 자료를 통해 AI 선두 기업의 성장 둔화가 드러났습니다. 내년 IPO를 앞두고 AI 산업 밸류에이션을 판단하는 데 중요한 신호입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "9eb9f8f98bcc9cc9",
     "source": "GeekNews",
     "title": "Show GN: Qwen4-35B-A3B-KoCocoa-rsLoRA - Qwen4-35B-A3B 한국어·영어 특화 33MB 독립형 GGUF/PEFT LoRA 어댑터",
     "summary": "Qwen4-35B-A3B에 한 줄(--lora)로 바로 붙여서 쓸 수 있는 33MB 크기의 한국어·영어 특화 rsLoRA 어댑터입니다. GGUF F16(33.05MB)과 PyTorch PEFT(66.1MB) 두 포맷을 함께 공개했고, Apache-2.0 라이선스입니다. 별도 머지나 재양자화 없이 이미 가지고 계신 Qwen4-35B-A3B 베이스(공식 BF16, Unsloth GGUF, ISTA-DASLab GSQ-RCO GGUF, 비검열 GGUF 등) 위에 llama.cpp, LM Studio, KoboldCpp, vLLM, transformers에서 그대로 올려 바로 테스트해 보실 수 있습니다. [만든 이유와 기존 방식과의 차이] Qwen4-35B-A3B는 로컬 MoE 모델 …",
-    "link": "https://news.hada.io/topic?id=38863&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA",
     "ts": 1797091934,
     "score": 8,
     "title_ko": "Show GN: Qwen4-35B-A3B용 33MB 한국어·영어 특화 rsLoRA 어댑터",
     "why": "기존 베이스 모델에 --lora 한 줄로 붙여 바로 쓸 수 있는 한국어 특화 오픈소스 어댑터입니다. 로컬 LLM을 직접 써보기 좋습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=38863"
    },
    {
     "id": "bcd0de99d704cc21",
@@ -104,20 +112,23 @@
     "title_ko": "GPT-6.2 에이전트, cryo-EM 분자 구조 분석에서 전문가 수준 달성하고 GPU 프로그램도 직접 개발",
     "why": "AI 에이전트가 필요한 GPU 도구를 스스로 만들어 3차원 재구성 시간을 절반으로 줄였습니다. 과학 연구 자동화의 구체적인 사례입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "e734848e16ef1cd2",
     "source": "GeekNews",
     "title": "Mason - Postgres의 집계 쿼리를 빠르게 처리하는 컬럼형 읽기 복제본",
     "summary": "Postgres에서 필요한 데이터만 복제해 DuckDB의 컬럼형 저장소 에 담고, 대시보드와 리포트의 집계 쿼리를 복제본에서 처리함 월별 매출처럼 많은 행을 집계할 때 쿼리에 필요한 열만 읽어 처리 속도를 높임 기존 Postgres 드라이버와 SQL을 그대로 사용 해 Metabase, Grafana 같은 BI 도구를 연결할 수 있음. 지원하지 않는 쿼리는 오류와 함께 대안을 안내함 테이블마다 수동 갱신, 주기적 조회, 논리 복제 중 선택 가능. 주기적 조회는 매번 테이블 전체를 읽고, 논리 복제는 변경분을 반영 프로젝트 벤치마크 에서 주문 1억 건의 월별 매 …",
-    "link": "https://news.hada.io/topic?id=38881&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://github.com/embeddable-hq/mason-data",
     "ts": 1797121802,
     "score": 8,
     "title_ko": "Mason: DuckDB 기반 Postgres 컬럼형 읽기 복제본",
     "why": "기존 드라이버와 SQL을 그대로 쓰면서 집계 쿼리를 빠르게 처리하는 실용적인 오픈소스 프로젝트입니다. BI 대시보드 성능 문제에 바로 적용해볼 만합니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=38881"
    },
    {
     "id": "0496d1737e98a56f",
@@ -130,7 +141,8 @@
     "title_ko": "Show HN: Rust로 만든 P2P '인터넷' PlainWeb",
     "why": "검색 색인, 순위 산정, 도메인 할당까지 노드에 분산한 야심찬 사이드 프로젝트입니다. HN에서 200점 이상을 받으며 활발히 토론되었습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    }
   ]
  },
@@ -142,13 +154,15 @@
     "source": "GeekNews",
     "title": "모든 에이전트 하네스에 빠져 있는 것 - 모든 것을 플러그인으로",
     "summary": "에이전트 하네스의 모든 구성 요소를 플러그인 으로 만들면 기존 플러그인과 독립적으로 새 기능을 추가하거나 교체할 수 있음 하네스는 Codex나 Claude Code 같은 제품과 구분되는 헤드리스 런타임 으로, 실행 상태 유지, 도구 실행, 컨텍스트 관리 등을 담당함 지금 만드는 하네스 기능의 절반은 모델 발전으로 쓸모없어질 수 있음. 몇 주간 개발한 컨텍스트 압축 로직 도 1,000만 토큰 컨텍스트 창이 등장하면 불필요해질 수 있음 설계 결정을 바꾸는 비용이 낮아야 모델이 발전할 때마다 아키텍처를 재구축하지 않고 플러그인을 교체하고 …",
-    "link": "https://news.hada.io/topic?id=38952&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://glass.ramp.com/news/what-every-agent-harness-is-missing",
     "ts": 1797210602,
     "score": 9,
     "title_ko": "모든 에이전트 하네스에 빠져 있는 것 - 모든 것을 플러그인으로",
     "why": "모델이 발전할 때마다 아키텍처를 갈아엎지 않도록 에이전트 하네스를 플러그인 구조로 설계하자는 실전 설계론입니다. 에이전트를 직접 만드는 엔지니어에게 바로 적용할 수 있는 인사이트를 줍니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=38952"
    },
    {
     "id": "ae819e39d3f5f3a2",
@@ -161,7 +175,8 @@
     "title_ko": "GPT-6.3 아스트라, 영상 제작과 3D 모델링에서 압도적 성능",
     "why": "사이먼 윌리슨이 출시 48시간 된 GPT-6.3 아스트라로 2D/3D 애니메이션과 모델링을 직접 실험하고 그 작동 방식을 분석했습니다. 개발자 커뮤니티의 '12시간 만에 3D 게임 제작' 같은 활용 사례 반응과 함께 보면 좋습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "8a5717b26eab390d",
@@ -174,20 +189,23 @@
     "title_ko": "오픈AI, 확장 리만 가설·abc·샤누엘 추측 증명 연구와 형식 증명 코드 공개",
     "why": "AI가 수학 최대 난제들의 증명을 주장하며 기계 검증 가능한 코드까지 공개한 사건입니다. 아직 검증이 진행 중이지만 사실이라면 AI 능력의 판도를 바꿀 소식입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "0e7dc983cec13a8f",
     "source": "GeekNews",
     "title": "Show GN: CodeVibe 2.0 - 여러 AI 코딩 에이전트가 함께 개발하고 서로의 코드를 리뷰하는 도구",
     "summary": "작업 인계가 작동하지 않았던 날 7월 2일, Codex의 사용량 한도가 소진됐습니다. 그날만큼은 그게 바로 저희가 바라던 일이었습니다. 당시 저희는 CodeVibe 2.0의 초기 버전을 테스트하고 있었습니다. Codex가 사용량 한도에 도달하는 순간, Claude Code가 작업을 이어받도록 만들어 놓았습니다. 그런데 아무 일도 일어나지 않았습니다. 저는 Claude Code, Codex CLI, Antigravity를 함께 사용해 CodeVibe를 개발하고 있습니다. 이 중 하나가 사용량 한도에 도달하면, 다른 터미널을 열고 작업을 계속할 수 있습니다. 하지만 그때마다 가 …",
-    "link": "https://news.hada.io/topic?id=38936&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://quantiya.ai/codevibe/",
     "ts": 1797202066,
     "score": 9,
     "title_ko": "Show GN: CodeVibe 2.0 - 여러 AI 코딩 에이전트가 협업하고 서로의 코드를 리뷰하는 도구",
     "why": "Claude Code, Codex, Antigravity를 함께 쓰며 사용량 한도 도달 시 작업을 넘겨받게 만든 빌더의 경험담입니다. 멀티 에이전트 코딩 워크플로를 구상 중이라면 실전 참고가 됩니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=38936"
    },
    {
     "id": "63f32721c97c6b1b",
@@ -200,33 +218,38 @@
     "title_ko": "AMD, AI 에이전트로 CUDA 프로젝트 127개를 ROCm으로 전환…'모트(MOAT)' 6개월 성과",
     "why": "엔비디아의 핵심 해자인 CUDA 생태계를 코딩 에이전트로 허무는 시도입니다. AI 반도체 경쟁 구도와 에이전트 실전 활용을 한 번에 보여줍니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "c58436765817037e",
     "source": "GeekNews",
     "title": "Google Magenta RealTime 3 - 사람의 연주를 들으며 실시간으로 반주하는 AI",
     "summary": "Google DeepMind가 공개한 23억 파라미터 규모의 음악 생성 모델 로, 사람의 연주에 맞춰 실시간으로 반주를 생성 기타나 피아노를 연주하거나 마이크에 멜로디를 흥얼거리기만 해도 AI와 즉흥 연주 가능 연주 도중 템포나 코드가 바뀌면 AI의 반주도 그에 맞춰 변화. 실시간으로 들어오는 모든 오디오를 입력으로 활용. 베이스, 드럼 등 AI가 담당할 역할을 선택하고 텍스트나 참고 음원으로 스타일 지정 320ms 뒤의 음악을 미리 예측 해 오디오 처리와 모델 추론에 따른 지연을 보완하고 박자를 맞춤 48kHz 스테레오 오디오를 생성하며 인 …",
-    "link": "https://news.hada.io/topic?id=38946&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://huggingface.co/google/magenta-realtime-3",
     "ts": 1797208622,
     "score": 9,
     "title_ko": "구글 Magenta RealTime 3 - 사람의 연주를 들으며 실시간으로 반주하는 AI",
     "why": "23억 파라미터 모델이 320ms 앞을 예측해 지연을 보정하며 실시간으로 즉흥 반주를 합니다. 실시간 생성 AI의 흥미로운 기술 사례입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=38946"
    },
    {
     "id": "3e877f03d719d612",
     "source": "GeekNews",
     "title": "토마스 툰구즈의 2027년 AI 시장 전망 12가지",
     "summary": "Theory Ventures의 Tomasz Tunguz가 지난해 예측 12개를 자체 채점해 12점 만점에 9.3점 을 기록하고, 2027년의 새로운 예측 12가지를 공개 기업의 AI 보안용 토큰 지출이 코딩 에이전트 지출을 추월 하고, 지식재산 유출 우려로 자체 모델과 인프라를 확보하는 기업 AI 주권이 주요 흐름으로 부상 빅테크의 자체 반도체 확산으로 NVIDIA의 신규 AI GPU 매출 점유율은 50%로 하락 하지만, AI 학습과 추론 수요 증가로 GPU 임대료는 두 배로 상승 미국의 공개 가중치 모델이 중국을 추월하고, 연말에는 스마트폰에서 Claude Fable 5.2급 모델 …",
-    "link": "https://news.hada.io/topic?id=38943&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://tomtunguz.com/2027-predictions/",
     "ts": 1797207603,
     "score": 8,
     "title_ko": "토마스 툰구즈의 2027년 AI 시장 전망 12가지",
     "why": "지난해 예측 적중률 9.3/12점을 기록한 VC가 엔비디아 점유율 하락, GPU 임대료 상승, 기업 AI 주권 등을 전망했습니다. 투자와 시장 흐름을 보는 데 유용합니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=38943"
    },
    {
     "id": "01e948f56401a282",
@@ -239,7 +262,8 @@
     "title_ko": "shot-scraper video - 에이전트가 자기 작업을 영상으로 기록하게 하는 도구",
     "why": "YAML로 웹 상호작용 시퀀스를 정의해 에이전트가 작업 결과를 영상으로 남기게 하는 실용 도구입니다. 에이전트 검증 워크플로에 바로 써볼 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "2f4f0ebdc70498ec",
@@ -252,20 +276,23 @@
     "title_ko": "사카나 AI, 물리 데이터로 시뮬레이터를 직접 만드는 오픈소스 '오토심' 공개",
     "why": "코딩 에이전트로 물리 모델 설계와 개선을 자동화해 해석 가능한 시뮬레이터 코드를 만들어냅니다. 오픈소스라 직접 살펴볼 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "9c29e2e80fc3b35b",
     "source": "GeekNews",
     "title": "Show HN: 보정 설정이 잠긴 IKEA 공기질 측정기, 센서의 I²C 버스에 직접 값을 써서 고치기",
     "summary": "ALPSTUGA ESPHome 은 IKEA 공기질 측정기에 ESP32-C3 보드를 추가해 Home Assistant에서 온도 오차를 보정하고 CO₂ 센서를 재교정할 수 있는 프로젝트 IKEA 펌웨어가 사용하지 않는 온도 보정 슬롯 에 값을 기록해 기기 화면과 Matter, Home Assistant에 모두 보정된 온도가 표시됨 기존 마이크로컨트롤러의 센서 읽기 통신을 해석해 별도 조회 트래픽 없이 미세먼지, 습도, 온도, CO₂ 측정값을 Wi-Fi로 전송 함 ESP32-C3 자체 발열로 온도 오차가 커지는 단점이 있으며, 테스트 기기에서는 기존 1.7°C 오차에 3.3°C가 더해져 −5°C 보정 이 …",
-    "link": "https://news.hada.io/topic?id=38928&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://github.com/tuct/alpstuga-esphome",
     "ts": 1797194518,
     "score": 8,
     "title_ko": "Show HN: 보정이 잠긴 IKEA 공기질 측정기, 센서 I²C 버스에 직접 값을 써서 고치기",
     "why": "ESP32로 IKEA 펌웨어의 미사용 보정 슬롯에 값을 써 넣은 하드웨어 해킹 프로젝트입니다. HN에서도 큰 호응을 얻은 재미있는 빌더 스토리입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=38928"
    }
   ]
  },
@@ -283,7 +310,8 @@
     "title_ko": "오픈AI '스카이다이브', 실시간 컴퓨터 제어 속도 10~26배 향상",
     "why": "사람과 AI가 같은 Mac 화면을 동시에 쓰는 실시간 컴퓨터 사용 에이전트의 기술적 변화를 다룹니다. 에이전트 활용 방식이 크게 바뀔 수 있는 신호입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "34f70b14bfa7df95",
@@ -296,7 +324,8 @@
     "title_ko": "딥시크, 컴퓨터 조작 강화한 오픈 모델 'V4.1 플래시' MIT 라이선스 공개…화웨이 칩 활용",
     "why": "화면을 보고 마우스와 키보드를 조작하는 에이전트용 오픈웨이트 모델입니다. 상업적 이용이 가능하고, 엔비디아와 화웨이 칩을 함께 써서 학습했다는 점도 눈여겨볼 만합니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "45b3c68fe9860fd2",
@@ -309,46 +338,53 @@
     "title_ko": "Show HN: AMDA – ROCm 없이 AMD GPU에서 CUDA 바이너리 실행 (10MB, 순수 Rust)",
     "why": "CUDA 종속성을 우회하는 흥미로운 오픈소스 프로젝트입니다. GPU 생태계와 엔비디아의 해자에 관심 있는 엔지니어라면 볼 만합니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "ba36dad9f62d23a8",
     "source": "GeekNews",
     "title": "누구를 위한 것도 아닌 프로그래밍 언어",
     "summary": "Flask 개발자 Armin Ronacher가 10개월 전만 해도 사람이 에이전트를 위한 언어를 설계 할 것으로 예상했지만, 이미 에이전트가 에이전트를 위한 프로그래밍 언어를 만드는 단계 에 접어듦 타입 시스템과 빌림 검사기로 실행 전 검증이 가능한 Rust가 인기를 얻었지만, 느린 컴파일과 막대한 디스크 사용량 때문에 에이전트를 활용해 컴파일러 자체를 개선하는 시도도 급증함 Anomaly는 자체적으로 Rust를 대체할 언어 Blood 를 12시간도 안 돼 처음 구현했으며, 이미 fd , du , jq , awk 등을 새 언어로 다시 작성해 교체하고 있음 기존 프로그 …",
-    "link": "https://news.hada.io/topic?id=39011&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/",
     "ts": 1797293390,
     "score": 8,
     "title_ko": "Armin Ronacher: 에이전트가 에이전트를 위해 만드는 프로그래밍 언어",
     "why": "Flask 개발자가 에이전트 시대에 언어와 컴파일러가 어떻게 바뀌는지 짚은 글입니다. 12시간 만에 구현된 Rust 대체 언어 Blood 같은 실제 사례가 담겨 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39011"
    },
    {
     "id": "66e2304eb496d85a",
     "source": "GeekNews",
     "title": "메이커의 시간표, 에이전트의 시간표 - AI로 코딩은 빨라졌는데 왜 더 바빠졌을까?",
     "summary": "폴 그레이엄이 구분했던 메이커와 관리자의 시간표에 이어, 어느 AI 에이전트가 먼저 사람의 개입을 필요로 하느냐에 따라 하루가 잘게 쪼개지는 ‘에이전트의 시간표’ 가 등장함 같은 코드베이스에서 엔지니어 수백 명의 PR 수천 개를 전년과 비교한 결과, 이미 7개 이상의 PR을 열어둔 상태에서 새로 생성한 PR의 비중이 1.5%에서 30%로 급증 함 한 엔지니어가 최대 30개의 PR을 동시에 진행하기도 했으며, 개별 사례에서 PR이 가장 많은 시간을 보낸 단계는 작성자의 후속 작업을 기다리는 초안 상태 였음 병합된 PR 수와 코드 줄 수는 …",
-    "link": "https://news.hada.io/topic?id=39082&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://franciscotrindade.me/blog/makers-schedule-agents-schedule/",
     "ts": 1797381661,
     "score": 8,
     "title_ko": "메이커의 시간표, 에이전트의 시간표 – AI로 코딩은 빨라졌는데 왜 더 바빠졌나",
     "why": "수천 개 PR 데이터를 바탕으로 AI 코딩이 엔지니어의 업무 리듬을 어떻게 바꿨는지 분석합니다. 동시에 30개 PR을 다루는 시대의 워크플로를 실감 나게 보여줍니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39082"
    },
    {
     "id": "ae6bc1bf8c32bf43",
     "source": "GeekNews",
     "title": "해킹을 당한 뒤 로컬 보안에 더 신경 쓰게 됐다",
     "summary": "로컬 개발 환경에 보관하던 OpenAI API 키가 유출 돼 누군가 Astra 모델을 코딩과 업무에 사용하면서 40달러의 요금이 청구됨 사고 한 달 전 코딩 에이전트 Pi에서 DeepSeek 모델이 키가 담긴 .env 파일을 읽은 기록을 발견했지만, LLM 라우터나 모델 제공업체를 거쳐 유출됐는지는 확인하지 못함 코딩 에이전트는 사용자와 동일한 권한으로 실행 되므로 SSH 개인 키의 파일 권한을 제대로 설정해도 에이전트의 접근까지 막을 수는 없었음 기존 인증 정보를 모두 교체하고 1Password에서 실행 시점에만 비밀 정보를 주입 하도록 변경했으며, …",
-    "link": "https://news.hada.io/topic?id=39013&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/",
     "ts": 1797294904,
     "score": 8,
     "title_ko": "코딩 에이전트가 .env를 읽은 뒤 API 키 유출…로컬 보안을 다시 생각하다",
     "why": "단순한 보안 사고 기사가 아니라, 코딩 에이전트 권한 문제와 1Password로 실행 시점에만 비밀을 주입하는 실전 대응법을 담은 개발자 경험담입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39013"
    },
    {
     "id": "a23d8ac84e77d5f4",
@@ -361,7 +397,8 @@
     "title_ko": "Show HN: Grad – 개발자를 위한 오픈소스 포스트 트레이닝 스택",
     "why": "프로덕션 LLM 트레이스로 소형 오픈모델을 학습시켜 특정 작업에서 최상위 모델을 이겼다는 빌더 스토리입니다. 실무 적용 아이디어를 얻기 좋습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "27191e0d0783861f",
@@ -374,7 +411,8 @@
     "title_ko": "엔비디아, 중국 수출 허용 AI 칩마저 공급 중단…주가 52주 신저가",
     "why": "규정상 판매가 가능한 칩까지 출하를 멈춘 이례적인 결정입니다. 350억달러 규모 주문의 불확실성과 함께 반도체 시장 판도에 영향을 줄 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "265154d2d3271a34",
@@ -387,20 +425,23 @@
     "title_ko": "오라클 클라우드 인프라 매출 146% 급증…구글·메타와 420억달러 신규 계약",
     "why": "AI 인프라 수요가 실적으로 확인된 사례입니다. 엔비디아의 구매 자금 지원과 현금 유출 증가 이슈까지 함께 보면 AI capex 사이클을 판단하는 데 도움이 됩니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "12731c15b28de29a",
     "source": "GeekNews",
     "title": "Tear - 재현하기 어려운 동시성 버그를 찾아내고 다시 실행하는 테스트 도구",
     "summary": "OpenCode를 만든 Anomaly가 공개한 결정론적 시뮬레이션과 모델 기반 테스트 도구 실제 애플리케이션에서 사용자가 수행할 수 있는 동작을 다양한 순서로 실행하고 예상 상태와 비교해 버그를 탐색 클라이언트와 서버, 브라우저와 백엔드 등을 함께 실행하면서 네트워크, 시간, 실행 순서를 직접 제어 버그를 발견하면 동일한 오류가 발생하는 최소한의 입력과 실행 단계 로 자동 축소 실패마다 재현용 토큰을 발급해 다른 컴퓨터에서도 동일한 오류를 다시 실행 가능 전용 뷰어에서 각 단계의 동작과 응답, 상태 변화, 아직 탐색하지 않은 …",
-    "link": "https://news.hada.io/topic?id=39012&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://github.com/anomalyco/tear",
     "ts": 1797294602,
     "score": 8,
     "title_ko": "Tear – OpenCode 팀의 동시성 버그 결정론적 재현 테스트 도구",
     "why": "재현하기 어려운 동시성 버그를 찾아 최소 단계로 줄이고 재현 토큰까지 발급하는 실용적인 오픈소스 도구입니다. 엔지니어가 바로 써볼 만합니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39012"
    }
   ]
  },
@@ -412,26 +453,30 @@
     "source": "GeekNews",
     "title": "Show HN: AMDA - ROCm 없이 AMD GPU에서 CUDA 바이너리를 실행하는 10MB 순수 Rust 런타임",
     "summary": "AMDA는 Linux의 /dev/kfd 에 직접 접근 해 기존 10~25GB 규모의 ROCm 스택을 대체하며, Rust 표준 라이브러리만으로 구현한 코어 런타임의 크기는 10.04MiB 임 CUDA 12/13.5, cuBLAS, cuBLASLt, NCCL, NVML 호환 라이브러리를 통해 기존 CUDA 바이너리를 수정하지 않고 AMD의 CDNA 및 RDNA2~4 GPU에서 실행할 수 있음 자체 llama.cpp 벤치마크에서 동일한 MI300X GPU로 Qwen2.5 모델을 실행한 결과, 기본 ROCm 대비 1.12~1.28배 의 처리 성능을 기록함 MI325X의 행렬 곱셈 벤치마크에서는 BF16 834.1TFLOP/s, FP8 1,488.5TFLOP/s로 ROCm의 hi …",
-    "link": "https://news.hada.io/topic?id=39100&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://github.com/cleett/amda",
     "ts": 1797399161,
     "score": 9,
     "title_ko": "AMDA: ROCm 없이 AMD GPU에서 CUDA 바이너리를 실행하는 10MB 순수 Rust 런타임",
     "why": "수정 없는 CUDA 바이너리를 AMD GPU에서 돌리고 ROCm 대비 최대 1.28배 성능을 냈다는 오픈소스 프로젝트입니다. GPU 생태계 판도와 엔지니어링 깊이 모두에서 읽을 가치가 큽니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39100"
    },
    {
     "id": "66f1740fb06d08c7",
     "source": "GeekNews",
     "title": "Opensky - OpenAI Skydive의 오픈소스 대안",
     "summary": "macOS, Windows, Linux에서 음성이나 텍스트로 데스크톱을 제어 하는 무료 AI 에이전트로, 여러 창을 오가며 앱 실행, 버튼 찾기, 클릭, 스크롤, 텍스트 입력이 가능함 ChatGPT, Gemini Live 등 클라우드 모델을 연결하거나 Ollama와 Whisper 를 조합해 화면 분석과 음성 제어를 완전히 오프라인으로 실행할 수 있음 기본 명령은 계정이나 API 키 없이 로컬에서 처리하며, 활성 창에서 원하는 버튼을 찾으면 새 스크린샷을 모델에 보내지 않고도 위치를 표시할 수 있음 M3 Max에서 로컬 Whisper로 음성 스크롤을 실행한 자체 테스트 결과 2 …",
-    "link": "https://news.hada.io/topic?id=39128&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://github.com/saadkamal/opensky",
     "ts": 1797446123,
     "score": 8,
     "title_ko": "Opensky: OpenAI Skydive의 오픈소스 대안, 로컬에서 음성으로 데스크톱 제어",
     "why": "Ollama와 Whisper로 완전 오프라인 데스크톱 에이전트를 구현한 오픈소스입니다. 직접 설치해 컴퓨터 유즈 에이전트를 실험해 볼 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39128"
    },
    {
     "id": "0073ac3821dfd138",
@@ -444,7 +489,8 @@
     "title_ko": "오픈AI 스타게이트 1호 데이터센터 조기 완공, GB200 45만5000개 규모",
     "why": "832MW 전력과 GPU 45만 개 규모로 하이퍼스케일 AI 인프라의 실제 규모를 보여줍니다. 오라클 실적과 함께 엔비디아 수요를 가늠할 핵심 지표입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "5da8fdcd8b178f2b",
@@ -457,85 +503,96 @@
     "title_ko": "엔비디아, 0.018초 만에 판단하는 에이전트용 8B 오픈 모델 '네모트론 3.5 디시전' 공개",
     "why": "에이전트의 도구 선택과 라우팅 판단을 소형 모델에 맡겨 속도와 비용을 줄이는 실용적 설계 패턴입니다. 에이전트를 구축하는 엔지니어에게 바로 참고가 됩니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "3cb3d422fbff9fcd",
     "source": "GeekNews",
     "title": "“영상의학과 의사 양성을 중단하라”는 발언 10년 후, 범용 AI가 작성한 CT 종합 판독문의 81~93%에서 중...",
     "summary": "RadAIBench 가 AI 모델 8종을 의료 영상 356건으로 평가한 결과, 특정 이상 소견을 탐지하는 능력과 실제 임상에서 필요한 종합 판독 능력 사이에 큰 격차가 나타남 상위 모델의 팔다리 X선 골절 탐지율은 약 90% 였지만, 흉부와 복부 CT 70건에서 가장 성적이 좋은 GPT-6.3 Astra조차 중대 오류가 없는 판독문은 13건 에 그침 모델 5종은 CT 한 건당 체크리스트에 없지만 임상적 조치가 필요한 소견을 평균 1.4~1.9건 놓쳤고, 실제로 없는 이상 소견도 평균 0.9~2.1건 만들어냄 추론 강도를 높여도 성능 개선은 미미했으며, 전체 3D 영상을 …",
-    "link": "https://news.hada.io/topic?id=39112&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
     "ts": 1797424436,
     "score": 7,
     "title_ko": "'영상의학과 의사 양성 중단' 발언 10년 후, AI의 CT 종합 판독문 81~93%에서 중대 오류",
     "why": "벤치마크 점수와 실제 임상 성능의 격차를 정량적으로 보여주는 분석입니다. HN에서도 552점을 받으며 크게 화제가 됐습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39112"
    },
    {
     "id": "73a03c071a07bad0",
     "source": "GeekNews",
     "title": "ilogs - LLM 기반 무손실 압축, 에이전트 로그와 위키백과에서 paq8px보다 26배 빨라",
     "summary": "Voyage AI가 소형 언어 모델과 압축 엔진을 함께 최적화한 무손실 텍스트 압축 패키지 ilogs 를 공개함 자체 벤치마크에서 CPU 8코어에 H100 GPU 한 장을 추가로 쓴 ilogs 는 CPU만 쓴 paq8px -8 대비 압축과 복원을 합친 추정 처리 속도가 26배 , 압축률이 1.4배였음 모델이 예측한 다음 토큰의 확률로 원문을 부호화하고, 복원할 때는 반복 명령 뒤에 나올 토큰을 최대 8개까지 미리 추려 GPU에서 한 번에 검증함 H100에서 기본 모델로 위키백과 텍스트 1GB를 직접 처리한 결과, 압축에 9.3분, 복원에 15.4분이 걸림 여전히 gzip보다 훨씬 …",
-    "link": "https://news.hada.io/topic?id=39121&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
     "ts": 1797432631,
     "score": 8,
     "title_ko": "ilogs: LLM 기반 무손실 압축, paq8px보다 26배 빠르고 압축률 1.4배",
     "why": "언어모델의 토큰 예측을 압축에 활용하고 GPU 추측 검증으로 속도를 끌어올린 기술 사례입니다. 에이전트 로그 처리에도 응용할 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39121"
    },
    {
     "id": "21ff542f1f5d6b0e",
     "source": "G뉴스 엔비디아",
     "title": "오픈AI 첫 자체칩 '할라페뇨', 엔비디아 신형보다 전력당 17배 처리 - 제민일보",
     "summary": "오픈AI 첫 자체칩 '할라페뇨', 엔비디아 신형보다 전력당 17배 처리 제민일보",
-    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ZclgwejRGZVlYaF9oc0g3VnlmVmdBbDF2Z2ZJMjQ1cjZaRnZPemVMdW5JQ1F6SmNSMlhGV2xfV0xDMmtzTFM0bzZURXVsQnVpUV9VRjdjakFMTFhnbEw4c2Y5dzlzakU?oc=5",
+    "link": "https://www.jemin.com/news/articleView.html?idxno=852373",
     "ts": 1797422578,
     "score": 8,
     "title_ko": "오픈AI 첫 자체칩 '할라페뇨', 엔비디아 신형보다 전력당 17배 처리",
     "why": "사실이라면 엔비디아 독점 구도에 균열을 낼 반도체 판도 변화입니다. 시장 영향이 큰 만큼 수치를 확인해 볼 필요가 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "48d6114202d6ddcf",
     "source": "G뉴스 엔비디아",
     "title": "\"엔비디아, 아마존·메타에 수백억달러 AI 칩 '외상 공급'\" - 연합뉴스",
     "summary": "\"엔비디아, 아마존·메타에 수백억달러 AI 칩 '외상 공급'\" 연합뉴스",
-    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1zUUxwMWo4R1ZNOU56ZWpGWVEtcDluZXBrS2Vad1dkcGwzX1BsLTlXYlpfR1I4ZTdQV2d1ZU5vM0NvVkxnTGhpNlRSNDZBdkpsX2k1ekhkWV8yUG_SAWBBVV95cUxQek9tWk8tWHM1SC1wekRMTnoyVGlBaFdPTHdCWEd4QnF0RjFWRm1xWVIwcWNnWkhNNFNXTm1HOHd2eTNPTEtLbnhXbFlOc2JDYVNqN3hxOGhLLUtiUVdkQXg?oc=5",
+    "link": "https://www.yna.co.kr/view/AKR20261215158500009",
     "ts": 1797320767,
     "score": 7,
     "title_ko": "엔비디아, 아마존·메타에 수백억달러 AI 칩 '외상 공급'… 오라클 금융 지원 논란까지",
     "why": "엔비디아의 순환금융 논란과 주가 반토막 흐름을 이해하는 데 핵심인 이슈입니다. AI 버블 리스크를 판단하는 근거가 됩니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "32b38324fcbeb402",
     "source": "GeekNews",
     "title": "Show GN: spring-dev-mcp - Spring Boot의 N+1 쿼리와 설정 출처 조회를 위한 내장형 MCP 스타터",
     "summary": "로컬에서 실행 중인 Spring Boot 애플리케이션 내부에 MCP 엔드포인트를 내장해, Claude Desktop이나 Gemini CLI 같은 로컬 AI 클라이언트가 API별 SQL 실행 내역과 프로퍼티 최종 적용 출처를 직접 조회할 수 있게 만든 개발 전용 스타터를 직접 개발해 Maven Central( 0.1.0 )에 배포했습니다. 깃을 클론해 포함된 예제 앱( ./gradlew :sample-app:bootRun )을 띄우거나, 기존 프로젝트의 build.gradle 에 developmentOnly 'io.github.wonseokchoi0709:spring-dev-mcp-starter:0.1.0' 을 추가하고 application-local.yml 에 dev.mcp.enabled: true 를 설정",
-    "link": "https://news.hada.io/topic?id=39117&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://github.com/wonseokchoi0709/spring-dev-mcp",
     "ts": 1797431453,
     "score": 8,
     "title_ko": "Show GN: spring-dev-mcp, Spring Boot N+1 쿼리와 설정 출처를 AI가 조회하는 내장형 MCP",
     "why": "실행 중인 앱 내부를 MCP로 AI 클라이언트에 노출하는 실전 개발 워크플로 사례입니다. 국내 개발자가 직접 만들어 Maven Central에 배포했습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39117"
    },
    {
     "id": "fe6b899e51815a14",
     "source": "GeekNews",
     "title": "Fly.io Sprites 2 - 한 번 설정한 Linux 환경을 AI 에이전트의 작업마다 복제해 사용",
     "summary": "Fly.io가 미리 구성한 Linux 환경을 복제해 AI 에이전트마다 독립적인 작업 공간을 제공할 수 있는 Sprites 2 를 정식 출시 개발 도구와 의존성을 설치한 뒤 체크포인트 하나에서 최대 1만 개의 독립 환경 을 만들어 유지할 수 있으며, 디스크 상태만 복제함 특정 물리 서버에 종속됐던 기존 구조를 개선하기 위해 오케스트레이터와 네트워크 스토리지를 새로 개발함 사용자 지정 컨테이너 이미지, 서비스별 URL, 사설 네트워크 를 지원하며, 별도 CLI 설치 없이 SSH로 관리 가능 사용하지 않을 때는 자동으로 절전 상태에 들어가 저장 비용 …",
-    "link": "https://news.hada.io/topic?id=39115&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://fly.io/blog/sprites-2/",
     "ts": 1797428298,
     "score": 7,
     "title_ko": "Fly.io Sprites 2: 하나의 Linux 환경을 에이전트 작업마다 최대 1만 개로 복제",
     "why": "코딩 에이전트용 격리 샌드박스 인프라를 어떻게 설계했는지 보여주는 출시입니다. 병렬 에이전트 운영을 고민하는 엔지니어에게 유용합니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39115"
    }
   ]
  },
@@ -547,39 +604,44 @@
     "source": "G뉴스 엔비디아",
     "title": "[AI 고속도로] 앤트로픽, 엔비디아 AI 칩 구매에 170억 달러 조달 추진 - 지디넷코리아",
     "summary": "[AI 고속도로] 앤트로픽, 엔비디아 AI 칩 구매에 170억 달러 조달 추진 지디넷코리아",
-    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5CN1FBaDFlWlBBUnIwUDBxemZTTkxQck42WFl4T2phc2JtT1dHVm1KZGQ1VkVhbWZmZU5MdkZ1bDFFa20tSHVOVDhwejBoejF2SnBfeXhR?oc=5",
+    "link": "https://zdnet.co.kr/view/?no=20261217081742",
     "ts": 1797467784,
     "score": 8,
     "title_ko": "앤트로픽, 엔비디아 칩 구매 위해 170억 달러 조달…엔비디아 금융지원까지",
     "why": "AI 칩 수요를 엔비디아가 직접 금융으로 떠받치는 구조가 드러난 대형 딜입니다. 아마존 외상·오라클 금융 지원, 주가 급락과 함께 보면 AI 인프라 시장의 판도를 읽을 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "5a1963fba8fd6430",
     "source": "GeekNews",
     "title": "풀 리퀘스트를 없애고 장점만 남기기",
     "summary": "Zed가 개발한 AI 코딩 협업 도구 Delta 팀은 GitHub에 공개한 오픈소스 저장소를 제외하고 수개월째 풀 리퀘스트(PR) 없이 협업 중 기존 PR 절차에서 가장 가치 있는 동료와 변경 사항을 논의하고, 자동 검사를 통과하면 병합하는 두 단계 만 남김 에이전트와 작업하던 대화 스레드에서 동료를 @멘션하면 코드 리뷰가 시작되며, 리뷰어는 에이전트에게 구현 이유와 검토했던 대안을 직접 질문할 수 있음 다른 팀원이 중단된 작업을 이어받을 때도 에이전트가 이전 논의를 바탕으로 진행 상황을 설명하고, 병합 충돌 해결과 CI 확인, 최종 …",
-    "link": "https://news.hada.io/topic?id=39149&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://delta.dev/blog/pull-requests-the-good-parts",
     "ts": 1797468602,
     "score": 8,
     "title_ko": "풀 리퀘스트 없이 협업하기: Zed Delta 팀의 AI 에이전트 기반 개발 방식",
     "why": "에이전트 대화 스레드에서 리뷰와 머지까지 처리하는 실제 팀 워크플로를 소개합니다. AI 코딩 협업 방식을 바로 참고할 수 있는 실전 사례입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39149"
    },
    {
     "id": "f3c9c0bf18e5e1b7",
     "source": "GeekNews",
     "title": "DeepSeek V4.1 Flash 1214, Requesty 코딩 벤치마크에서 Sonnet 5.5 및 GPT-6 Astra와 공동 4위",
     "summary": "Requesty가 자사 Go 백엔드 작업 129건으로 36개 모델을 평가한 결과, DeepSeek V4.1 Flash 1214 는 113건(87.6%)을 해결해 Claude Sonnet 5.5, GPT-6 Astra와 동률을 기록함 해결한 작업당 비용 은 0.13달러로, Sonnet 5.5의 0.59달러와 GPT-6 Astra의 2.40달러보다 낮고 상위 10개 모델 중 가장 저렴함 이전 버전 1017보다 해결률이 약 15%p 올랐으며, 난도가 가장 높은 두 등급에서 해결한 작업이 19건에서 35건으로 증가함 입력 토큰의 96.6%에 프롬프트 캐싱이 적용돼 전체 실행 비용은 14.86달러였으며, 캐싱 없이 같은 토큰을 사용했 …",
-    "link": "https://news.hada.io/topic?id=39135&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark",
     "ts": 1797454083,
     "score": 8,
     "title_ko": "DeepSeek V4.1 Flash, 코딩 벤치마크에서 Sonnet 5.5·GPT-6 Astra와 동률…비용은 최저",
     "why": "실제 Go 백엔드 작업 기준으로 성능 대비 비용을 비교한 데이터입니다. 코딩 에이전트에 쓸 모델을 고를 때 바로 활용할 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39135"
    },
    {
     "id": "cba98e734309904e",
@@ -592,46 +654,53 @@
     "title_ko": "앤트로픽, 클로드 코드에 실시간 음성 대화 기능 도입",
     "why": "매일 쓰는 코딩 에이전트의 상호작용 방식이 바뀌는 기능 업데이트입니다. 음성으로 지시하고 결과를 듣는 개발 워크플로를 시험해 볼 만합니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "5cbf3b0055d2c389",
     "source": "GeekNews",
     "title": "Gemini Live 1과 Gemini Live Duplex 1 - 다국어 음성 에이전트용 모델과 전이중 영상 대화 모델",
     "summary": "Google이 실시간 음성 및 영상 대화 모델로 70개 이상 언어를 지원하는 Gemini Live 1 과 주로 영어에 최적화한 Gemini Live Duplex 1 을 공개함 Gemini Live Duplex 1은 전이중(full-duplex) 방식 으로 말하는 동안에도 사용자 음성과 영상을 계속 처리해, 대화 흐름을 끊지 않고 맞장구를 치거나 중간에 끼어들 수 있음 Artificial Analysis Speech-to-Speech Index에서 Gemini Live Duplex 1은 종합 1위 , Gemini Live 1은 3위를 기록함 Gemini Live 1은 여러 단계에 걸쳐 도구를 호출하는 동안에도 자연스럽게 대화를 이어가며, 다국어 음 …",
-    "link": "https://news.hada.io/topic?id=39142&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
     "ts": 1797461224,
     "score": 8,
     "title_ko": "구글 Gemini Live 1·Live Duplex 1 공개: 전이중 실시간 음성·영상 대화 모델",
     "why": "말하는 동안에도 듣고 보며 끼어들 수 있는 전이중 모델로, 음성 에이전트 벤치마크 1위를 기록했습니다. 음성 AI 제품의 수준이 한 단계 올라간 신호입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39142"
    },
    {
     "id": "e8fd9acbf3c6c6fa",
     "source": "GeekNews",
     "title": "설레지 않는 가중치는 버리세요 - LLM을 미세 조정하는 삭제 튜닝",
     "summary": "삭제 튜닝(Deletion Tuning) 은 LLM의 게이트 가중치 중 일부만 0으로 만들고 나머지는 그대로 두는 미세 조정 기법으로, 어떤 가중치를 지울지 를 학습함 Jack Lu 연구팀은 전체 가중치의 0.05% 미만 을 0으로 만들어 전체 미세 조정에 맞먹는 성능을 냈고, 강화학습 실험에서는 전체 미세 조정이나 LoRA보다 기존 능력을 더 잘 보존함 Ian Barber가 LFM3-1.7B에 단어 맞히기 게임 Wordle을 학습시킨 결과, 학습 데이터에 등장한 단어의 정답률은 삭제 튜닝 81% , 전체 미세 조정 69%, LoRA 68%였음 Wordle 실험에서는 권장 학습률을 쓰면 …",
-    "link": "https://news.hada.io/topic?id=39137&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://ianbarber.blog/2026/11/18/this-weight-does-not-spark-joy/",
     "ts": 1797454443,
     "score": 8,
     "title_ko": "삭제 튜닝: 가중치 0.05%만 지워 LLM을 미세 조정하는 기법",
     "why": "LoRA나 전체 미세 조정보다 기존 능력을 더 잘 보존한다는 새로운 미세 조정 접근입니다. Wordle 학습 실험 결과까지 포함된 흥미로운 기술 심층 글입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39137"
    },
    {
     "id": "1305b1ec957f9f00",
     "source": "GeekNews",
     "title": "Sculta - AI 에이전트를 위한 1.7MB짜리 3D 모델링 엔진",
     "summary": "AI 에이전트가 3D 모델을 생성하고, 검증하고, 수정하는 과정 을 자동화할 수 있도록 처음부터 Rust로 구현한 오픈소스 엔진 기존에는 Blender를 설치하고 Python API( bpy )로 수십 줄의 코드를 작성해야 했던 작업을 간결한 선언형 언어 Sculta-Pipe 로 처리 box(4, 2, 0.4) | cut(cyl(0.5, 1)) | bevel(vertical, 0.12) 한 줄로 직사각형 판을 만들고, 중앙에 구멍을 뚫고, 수직 모서리를 깎을 수 있음 도형을 수정할 때마다 달라지는 정점 번호 대신 vertical , top_rim , outer_rim 등 의미 기반 선택자를 사용 매 작업 후 부피, 치수, 형 …",
-    "link": "https://news.hada.io/topic?id=39145&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://github.com/wrong-nebula/sculta",
     "ts": 1797467402,
     "score": 8,
     "title_ko": "Sculta: AI 에이전트용 1.7MB Rust 3D 모델링 엔진",
     "why": "에이전트가 선언형 파이프 문법으로 3D 모델을 만들고 검증하도록 설계한 오픈소스 프로젝트입니다. 에이전트 친화적 도구 설계의 좋은 예입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39145"
    },
    {
     "id": "47af9802557ddaab",
@@ -644,20 +713,23 @@
     "title_ko": "퍼플렉시티, 3210억 파라미터 멀티에이전트 연구 AI '히드라' 공개",
     "why": "여러 에이전트가 역할을 나누고 서로 검증하는 멀티에이전트 강화학습 시스템입니다. 에이전트 아키텍처의 방향을 보여 줍니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "2cc420a0368564ff",
     "source": "GeekNews",
     "title": "LlamaIndex OCRia Nano 1.5 - GPU 없이 CPU에서 실행하는 3,200만 파라미터 문서 인식 모델",
     "summary": "GPU 없이 일반 CPU에서 PDF와 스캔 문서를 처리할 수 있도록 설계한 3,200만 파라미터 규모의 초경량 문서 파싱 모델 문자 영역 감지와 인식을 담당하는 OCR 모델에 표와 문서 레이아웃을 분석하는 LayoutNet을 결합 한국어, 중국어, 일본어 인식을 위한 별도의 518만 파라미터 CJK 모델 포함 PDF에 이미 포함된 텍스트와 OCR 결과를 병합하고 각 요소의 위치 정보를 포함한 Markdown이나 JSON으로 변환 개발팀 벤치마크에서 16 vCPU, 32GiB 메모리 환경으로 초당 26.4페이지 처리 ONNX 기반으로 Windows, macOS, Linux에서 실행하며 Web …",
-    "link": "https://news.hada.io/topic?id=39147&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://huggingface.co/llamaindex/OCRia-nano",
     "ts": 1797468002,
     "score": 8,
     "title_ko": "LlamaIndex OCRia Nano 1.5: GPU 없이 CPU로 돌리는 3,200만 파라미터 문서 인식 모델",
     "why": "한중일 문자 인식을 지원하는 초경량 문서 파싱 모델로, RAG 파이프라인에 바로 써 볼 만합니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39147"
    },
    {
     "id": "ec9b38edf6e8eb24",
@@ -670,7 +742,8 @@
     "title_ko": "피지컬 인텔리전스, 로봇 파운데이션 모델 'π1' 공개 및 2조원 투자 유치",
     "why": "작업 지속 시간을 10배 늘린 로봇 모델 발표와 28조원 기업가치 평가를 함께 담았습니다. 피지컬 AI의 기술과 자본 흐름을 동시에 확인할 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    }
   ]
  },
@@ -682,26 +755,30 @@
     "source": "GeekNews",
     "title": "거짓말, 새빨간 거짓말, 그리고 AI 벤치마크",
     "summary": "공개 AI 벤치마크는 모델의 대략적인 역량을 파악하고 후보를 좁히는 데 유용하지만, 실제 제품에 사용할 모델을 선택하는 기준 으로는 한계가 큼 코딩, 컴퓨터 사용, 정보 검색 등을 다루는 5개 벤치마크와 데이터셋의 에이전트 실행 기록 을 살펴본 결과, 각각 수분에서 한 시간 만에 중대한 결함을 발견함 채점기가 명시되지 않은 조건으로 정답을 탈락시키거나 에이전트의 작업을 덮어쓰는 반면, 에이전트가 정답지를 찾아 복사 해 만점을 받는 사례도 있음 같은 모델도 실행 환경과 채점 방식 에 따라 점수가 크게 달라지며, 평균 점수는 …",
-    "link": "https://news.hada.io/topic?id=39231&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://hamel.dev/blog/posts/benchmarks/",
     "ts": 1797605681,
     "score": 8,
     "title_ko": "거짓말, 새빨간 거짓말, 그리고 AI 벤치마크",
     "why": "5개 공개 벤치마크에서 채점기 결함과 정답 복사 사례를 직접 찾아낸 실전 분석입니다. 실제 제품에 쓸 모델을 고를 때 벤치마크를 어떻게 봐야 하는지 엔지니어 관점에서 바로 써먹을 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39231"
    },
    {
     "id": "1c48b2cd9bfa975c",
     "source": "GeekNews",
     "title": "Mistral 5 Nano와 Flash - 자체 인프라에서 실행할 수 있는 오픈 웨이트 AI 모델 프리뷰 공개",
     "summary": "Mistral이 NVIDIA, Nemotron Coalition과 공동 개발한 Mistral 5 Nano와 Flash 를 공개함. 기존 최상위 오픈 모델보다 적은 매개변수로 두 모델 모두 Artificial Analysis 지능 지수에서 오픈 웨이트 모델 상위 5위 에 진입함 Nano 는 전체 매개변수 950억 개 중 70억 개를 활성화하며, 평균적인 최상위 모델의 약 1/10 크기로 NVIDIA Hopper GPU 한 대 에서 실행 가능함 Flash 는 전체 매개변수 4,220억 개 중 240억 개를 활성화하며, Mistral의 비교에 따르면 크기가 더 큰 DeepSeek, GLM, Qwen의 최신 모델과 동등한 성능을 냄 Nano는 Arti …",
-    "link": "https://news.hada.io/topic?id=39191&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://mistral.ai/news/mistral-5/",
     "ts": 1797539556,
     "score": 8,
     "title_ko": "Mistral 5 Nano·Flash 공개: 자체 인프라에서 돌리는 오픈 웨이트 모델, 100만 토큰 컨텍스트",
     "why": "Nano는 Hopper GPU 한 대로 돌아가는 MoE 모델이고, Flash는 100만 토큰 컨텍스트를 지원하면서 오픈 웨이트 상위 5위에 들었습니다. 중국이 주도하는 오픈 모델 시장에서 셀프호스팅 선택지가 실질적으로 넓어졌다는 의미가 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39191"
    },
    {
     "id": "33919ffa8246222b",
@@ -714,7 +791,8 @@
     "title_ko": "클로드 컨젝처즈: 수천 개 에이전트가 두 달간 생물학 가설 수만 건 발굴, 검증에 최대 1억 달러 지원",
     "why": "멀티 에이전트가 역할을 나눠 탐색하고 서로 검증하는 구조를 대규모 과학 연구에 적용한 사례입니다. 에이전트 설계 측면에서도 참고할 만하고, 앤트로픽이 1억 달러를 건 행보라는 점도 눈여겨볼 만합니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "d3e337207f7cd6f8",
@@ -727,7 +805,8 @@
     "title_ko": "엔비디아, GPU 판매 대신 임대료 배분 추진…GPU당 시간당 5달러 우선 확보",
     "why": "엔비디아가 해외 클라우드에 GPU를 파는 대신 소유권을 유지하고 임대 수익을 나누는 구조로 바꾸려 합니다. 하드웨어 판매사에서 수익 공유형으로 가는 전환이라 AI 인프라 시장의 판도를 바꿀 수 있는 소식입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "d0b8d0073a599bc5",
@@ -740,33 +819,38 @@
     "title_ko": "마이크론, 매출 366% 급증 호실적에도 기대 이하 전망에 시간외 급락",
     "why": "메모리 업황의 풍향계인 마이크론이 데이터센터 자금 조달과 수요 둔화 리스크를 경고했습니다. AI 반도체 사이클의 정점 논쟁과 직결되는 신호입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "f783cf904b6b00cb",
     "source": "GeekNews",
     "title": "난시에 맞춰 코딩 폰트 진화시키기",
     "summary": "안경을 벗었을 때 글자가 세로로 번져 보이는 현상을 모델링해, il1I 나 0Oo 처럼 혼동하기 쉬운 문자를 구별하기 좋은 개인용 코딩 폰트 Astigmo 를 개발함 실제 폰트 465종 으로 훈련한 신경망이 난시를 모사해 흐리게 만든 세 글자 중 가운데 글자를 얼마나 잘 식별하는지로 가독성을 평가함 경사 하강법과 진화 방식 을 결합해 약 10시간 동안 후보 폰트 243개를 생성하고, 기존 폰트와 닮도록 유도하던 제약을 풀어 독자적인 글자 형태를 얻음 Claude Opus 5.5 가 진화 과정을 돌리는 동안 몇 시간마다 결과를 검토하고, 점수가 낮아지더라 …",
-    "link": "https://news.hada.io/topic?id=39211&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://healeycodes.com/evolving-a-coding-font-for-astigmatism",
     "ts": 1797575589,
     "score": 8,
     "title_ko": "난시에 맞춰 코딩 폰트를 진화시키기: 신경망과 Claude로 만든 개인 폰트 Astigmo",
     "why": "신경망 평가기와 진화 알고리즘을 결합하고, Claude가 몇 시간마다 결과를 검토하게 한 개인 프로젝트입니다. AI를 장시간 실험 루프에 활용하는 방식을 구체적으로 볼 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39211"
    },
    {
     "id": "3352dc17a0da614f",
     "source": "GeekNews",
     "title": "NoModem - 모뎀 칩과 SIM 카드 없이 5달러짜리 ESP32-S3로 LTE 구현",
     "summary": "ESP32-S3의 Wi-Fi 무선 회로를 소프트웨어 정의 무선(SDR) 으로 활용하고, LTE 신호 처리부터 통신 프로토콜까지 마이크로컨트롤러에서 소프트웨어로 실행함 물리적 SIM 카드 대신 SoftSIM 프로필 파일로 가입자 인증을 수행하며, 기존 ESP-IDF 애플리케이션에서 일반 UDP/TCP 소켓을 사용할 수 있음 실제 이동통신사 코어망에 연결된 실험실 기지국에서 24회 모두 접속에 성공 하고, IP 주소를 할당받아 DNS, UDP, TCP 트래픽을 주고받음 보드만으로도 수신 전용 LTE 셀 스캐너 를 실행할 수 있지만, 송신은 주파수 사용 허가를 받은 차폐 …",
-    "link": "https://news.hada.io/topic?id=39223&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://github.com/jonathanmuller/NoModem",
     "ts": 1797590115,
     "score": 8,
     "title_ko": "NoModem: 모뎀 칩·SIM 없이 5달러 ESP32-S3로 LTE 구현",
     "why": "Wi-Fi 무선 회로를 SDR로 활용해 LTE 스택 전체를 마이크로컨트롤러 소프트웨어로 돌린 프로젝트입니다. 실제 코어망 접속에도 성공했습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39223"
    },
    {
     "id": "1fd9096066a5613b",
@@ -779,7 +863,8 @@
     "title_ko": "싱킹머신즈, 실시간 상호작용 AI '잉클링 인터랙션' 제한 프리뷰 공개",
     "why": "미라 무라티 팀의 첫 실질적 제품으로, 대화를 이어가면서 도구 호출과 작업을 병렬로 처리합니다. 메타 뮤즈 보이스 API와 Fish Audio 등 실시간 음성 에이전트 경쟁 흐름을 함께 파악하기 좋습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "1ba2609b02789884",
@@ -792,20 +877,23 @@
     "title_ko": "클로드 데스크톱 '퀵 라이트' 베타: 모든 앱에서 음성으로 글 작성·편집",
     "why": "앱에 묶이지 않고 어디서나 쓰는 음성 입력 도구라 일상 업무 흐름에 바로 넣어볼 수 있습니다. 실시간 통역 기능도 함께 나왔습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "89fef3cb39448acb",
     "source": "GeekNews",
     "title": "OpenCode 2.6.0, Electron 대신 Rune으로 네이티브 데스크톱과 웹 UI 구현",
     "summary": "OpenCode가 2.6.0에서 Electron과 SolidJS 기반 UI를 Rust와 Rune 으로 다시 구현해 데스크톱 앱을 시작할 때 Chromium을 실행하지 않음 OpenCode는 기존 Electron 버전보다 속도가 최대 100배 빨라지고 설치 파일 크기는 최대 40% 줄었다고 밝힘 OpenCode가 Windows 작업 관리자에서 측정한 메모리 사용량은 CPU 메모리 최저 40MB, GPU 메모리 최저 90MB임 다만 내장 브라우저 기능을 켜 두면 앱 실행 직후 약 134~186MB의 브라우저 엔진을 백그라운드에서 내려받음 v2.5.1에서 자동으로 마이그레이션되지만, 기존 GUI 플러그인은 새 런타 …",
-    "link": "https://news.hada.io/topic?id=39184&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://opencode.ai/changelog/v2.6.0",
     "ts": 1797525613,
     "score": 7,
     "title_ko": "OpenCode 2.6.0, Electron을 버리고 Rust·Rune으로 네이티브 앱 재구현",
     "why": "오픈소스 AI 코딩 에이전트가 Electron을 걷어내 속도는 최대 100배 빨라지고 메모리는 40MB 수준으로 줄었습니다. AI 코딩 도구를 쓰는 사람과 데스크톱 앱 아키텍처에 관심 있는 엔지니어 모두에게 유용한 사례입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39184"
    }
   ]
  },
@@ -817,26 +905,30 @@
     "source": "GeekNews",
     "title": "Show HN: RTX 3090 한 장으로 Mistral 5 Nano(95B)에서 초당 107.9토큰 생성",
     "summary": "chonk.cpp 는 llama.cpp를 수정해 49.72GiB 모델 중 44.6GiB의 전문가 가중치를 시스템 RAM에 두고, GPU에는 필요한 전문가를 캐싱해 추론하는 프로젝트 v1에서 초당 107.92토큰 을 기록한 조건은 반복된 텍스트 4,096토큰을 입력하고 128토큰을 생성하는 테스트로, 입력 처리 시간을 제외한 3회 디코딩 속도의 중앙값임 v1.1 은 Q8_0 양자화와 MTP-2를 활성화한 상태에서 4K, 16K, 32K 컨텍스트의 프롬프트 처리 속도가 v1 대비 3.6~4.2배 빨라짐 32K 컨텍스트에서는 디코딩 속도가 초당 67.63토큰에서 79.33토큰으로 17.3% 향상 됐으며, Q6 …",
-    "link": "https://news.hada.io/topic?id=39283&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://github.com/V3sr/chonk.cpp",
     "ts": 1797645038,
     "score": 9,
     "title_ko": "RTX 3090 한 장으로 Mistral 5 Nano(95B)에서 초당 107.9토큰 — chonk.cpp",
     "why": "llama.cpp를 수정해 전문가 가중치를 RAM에 두고 GPU에 캐싱하는 오픈소스 프로젝트입니다. 소비자 GPU로 대형 MoE 모델을 돌리는 실전 기법이라 엔지니어가 바로 써볼 만합니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39283"
    },
    {
     "id": "fc482e2d2a76bee9",
     "source": "GeekNews",
     "title": "Muse Glimmer 1.5 - Mac이나 소비자용 GPU 한 장으로 실행하는 Meta의 30B 멀티모달 모델",
     "summary": "Meta가 코딩과 에이전트 작업에 특화한 300억 파라미터 멀티모달 모델 Muse Glimmer 1.5 의 가중치를 Apache 2.0 라이선스로 공개함 Mac 이나 소비자용 GPU 한 장을 장착한 PC에서 로컬로 실행할 수 있으며, 지원 기종에 따라 양자화 버전을 선택할 수 있음 화면을 보고 연결된 도구로 앱을 조작하거나, 문서를 읽고 필요한 정보를 추출할 수 있음 에이전트가 메모리를 직접 관리하고 재시작 후에도 작업 상태를 유지 해 몇 시간에 걸친 작업을 이어갈 수 있음 Meta가 공개한 에이전트 평가 5종과 코딩 평가 3종에서 모두 비교 모델 4종을 앞 …",
-    "link": "https://news.hada.io/topic?id=39267&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://dev.meta.ai/models/muse-glimmer",
     "ts": 1797640724,
     "score": 8,
     "title_ko": "메타 '뮤즈 글리머 1.5' 오픈 웨이트 공개 — 맥·소비자 GPU에서 도는 30B 코딩·에이전트 모델",
     "why": "Apache 2.0으로 공개된 30B 멀티모달 모델로, 일부 지표에서 30배 큰 모델을 앞섭니다. 로컬 코딩 에이전트를 구성하려는 사람에게 실질적인 선택지입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39267"
    },
    {
     "id": "844bb5b0cd7babb7",
@@ -849,98 +941,107 @@
     "title_ko": "구글 '제미나이 헬륨' 출시 — 오퍼스 5.5급 성능을 3분의 1 비용에",
     "why": "병렬 서브에이전트 실행에 최적화한 중급 모델입니다. 코딩·에이전트 워크로드의 비용 구조를 바꿀 수 있어 모델 선택에 직접 영향을 줍니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "9dec4deeeae1a530",
     "source": "GeekNews",
     "title": "AI 시대에 뛰어난 엔지니어가 되는 법 - 미첼 하시모토는 어떤 코드를 직접 읽을까? [영상]",
     "summary": "HashiCorp 공동 창업자이자 Ghostty 개발자인 Mitchell Hashimoto는 AI 시대에는 신입 엔지니어도 관리자처럼 어떤 일을 맡기고 어디에 직접 개입할지 판단해야 한다고 봄 AI가 작성한 코드를 얼마나 읽을지는 요구사항이 얼마나 명확한지, 결과를 독립적으로 검증할 수 있는지 에 따라 달라짐 터미널 앱 Rex에서 다른 구현과 동작을 대조할 수 있는 Swift 바인딩은 거의 읽지 않지만, 여러 제품의 기반인 libghostty는 모든 변경을 검토하며 AI가 작성한 코드에서 거의 매번 논리적 문제를 발견한다고 함 수십 개의 에이전트 를 동시에 돌 …",
-    "link": "https://news.hada.io/topic?id=39274&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://www.youtube.com/watch?v=qHrXR1KYVjg",
     "ts": 1797642003,
     "score": 8,
     "title_ko": "미첼 하시모토가 말하는 AI 시대의 엔지니어링 — AI가 쓴 코드 중 무엇을 직접 읽는가",
     "why": "Ghostty 개발자가 AI 코드 검토의 기준을 실제 사례로 설명합니다. 요구사항의 명확성과 검증 가능성에 따라 검토 수준을 정하는 방법을 바로 적용할 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true,
+    "discuss": "https://news.hada.io/topic?id=39274"
    },
    {
     "id": "7f15a10b2b0f3afd",
     "source": "GeekNews",
     "title": "전이중 비디오를 지원하는 GPT-Live-1.2",
     "summary": "GPT-Live-1.2 는 사용자의 말을 듣고 응답하는 동시에 카메라 영상이나 공유 중인 휴대폰 화면을 실시간으로 처리할 수 있음 화면과 주변 상황의 변화를 파악해 사용자가 요청하기 전에도 단계별 안내와 피드백 을 제공하며, 기기 문제 해결이나 실시간 번역 등에 활용할 수 있음 Plus, Pro, Business, Enterprise 사용자의 ChatGPT와 Codex 기본 음성 모델 로 제공되며, iOS와 Android용 ChatGPT에서 실시간 비디오와 화면 공유를 지원함 개발자는 OpenAI API 로 사용자의 작업을 실시간으로 파악하는 시청각 에이전트를 구축하고, speech_e …",
-    "link": "https://news.hada.io/topic?id=39253&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://news.hada.io/topic?id=39253",
     "ts": 1797619844,
     "score": 8,
     "title_ko": "오픈AI 'GPT-Live-1.2' — 영상까지 실시간으로 처리하는 전이중 음성 모델",
     "why": "카메라와 화면을 보면서 동시에 말하는 모델이 ChatGPT, Codex, API에 공개됐습니다. 구글·Thinking Machines와 벌이는 실시간 AI 비서 경쟁의 핵심 소식입니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "626be06be9e8f484",
     "source": "GeekNews",
     "title": "OpenAI, 연구 에이전트가 내린 결정을 연구자가 얼마나 아는지 측정",
     "summary": "OpenAI가 4월부터 11월까지 사내 연구에서 Codex 에이전트의 작업 기록 15만 건을 분석해, 에이전트가 내린 설계 결정과 연구자의 파악 정도를 측정 대량 반복 작업을 빼고도 에이전트의 설계 결정은 16배로 늘었고(같은 기간 사용량은 8배), 에이전트는 자기 결정 가운데 절반이 안 되는 것만 최종 답에 밝힘 연구자 94명에게 자기 작업에서 내려진 결정을 물은 결과 43%는 \"모름\", 답한 문항의 정답률은 45%(셋 중 하나를 고르는 문제라 무작위 기준 33%) 연구자가 나중에 이의를 제기한 결정은 약 6%이고, 이의 제기까지 걸린 시간의 …",
-    "link": "https://news.hada.io/topic?id=39303&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://news.hada.io/topic?id=39303",
     "ts": 1797685186,
     "score": 8,
     "title_ko": "오픈AI 분석: 연구자는 Codex 에이전트가 내린 결정을 절반도 모른다",
     "why": "15만 건의 에이전트 작업 기록을 정량 분석한 연구입니다. 에이전트에 작업을 맡길 때 감독과 검토를 어떻게 설계해야 하는지 시사점이 큽니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "c0861e56c8375279",
     "source": "GeekNews",
     "title": "Signal의 보안을 기계어 수준에서 정형 검증하기",
     "summary": "Google DeepMind의 AlphaProof Code 가 Signal 프로토콜의 참조 구현체인 libsignal을 수정 없이 컴파일한 기계어가 주요 정확성 및 보안 요구사항을 만족함을 증명함 검증 범위에는 순방향 비밀성과 침해 후 보안 , 메시지의 기밀성과 진위성이 포함되며, 미래의 양자 공격자로부터도 기록된 대화의 비밀이 보호됨을 증명함 사람이 명세를 검토하고 승인한 뒤 자율 AI 에이전트들이 작성한 약 400만 줄의 증명 을 Lean 커널 이 검사함 검증 대상은 AArch64 Linux용 실행 파일이며, 실제 보안 보장은 실행 환경 모델의 건전성 과 기반 암호 기 …",
-    "link": "https://news.hada.io/topic?id=39262&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://news.hada.io/topic?id=39262",
     "ts": 1797636801,
     "score": 8,
     "title_ko": "딥마인드 AlphaProof Code, Signal 기계어를 정형 검증 — AI가 400만 줄 증명 작성",
     "why": "자율 에이전트가 실제 바이너리의 보안 속성을 Lean으로 증명한 사례입니다. AI로 코드 정확성을 보증하는 새로운 단계를 보여줍니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "1f351303721867ca",
     "source": "GeekNews",
     "title": "선전에서 AI와 함께 15일 만에 만든 첫 하드웨어, 공기질 측정기 Piaf",
     "summary": "PCB 설계와 CAD가 모두 처음인 개발자가 중국 선전에서 15일 만에 공기질 측정기 Piaf 를 만든 경험담 브레드보드로 시험하는 단계를 건너뛰고 Gemini에 회로 설계와 검토를 맡겨 사흘 반 만에 기판 제작과 조립을 발주 함 AI와 대화할 때마다 회로도와 기판 배치, 구매할 부품이 서로 어긋나자 모든 에이전트가 Git으로 관리하는 같은 설계 파일 을 참조하도록 함 디스플레이 케이블과 기판 커넥터의 접점 방향이 맞지 않았지만 선전 화창베이에서 3시간 만에 23달러로 기판 5장을 모두 수리 함 조립 기판 5장과 CNC로 가공한 알루미늄 케이 …",
-    "link": "https://news.hada.io/topic?id=39245&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://news.hada.io/topic?id=39245",
     "ts": 1797615867,
     "score": 8,
     "title_ko": "PCB 초보가 AI와 함께 선전에서 15일 만에 만든 공기질 측정기 Piaf",
     "why": "Gemini로 회로를 설계하고, 모든 에이전트가 Git으로 관리하는 같은 설계 파일을 참조하게 한 구체적인 빌더 경험담입니다. 하드웨어에 AI를 활용하는 워크플로를 배울 수 있습니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "19102bbad65a1f62",
     "source": "GeekNews",
     "title": "AI 벤치마크 점수는 빙산의 일각, 어떤 모델에 일을 맡길 수 있을까?",
     "summary": "Eugene Yan이 NeurIPS 2026 워크숍 기조연설에서 AI에 일을 맡길 때 매번 성공하는 과제가 얼마나 되는지 , 결과를 검토하고 고치는 데 사람의 시간이 얼마나 드는지 평가하자고 제안함 ThinkingBox에서 1회 평균 성공률은 GPT-5.4가 65%로 GPT-6 Astra의 58%보다 높았지만, 20회 모두 성공한 과제 는 각각 128개와 231개로 순위가 뒤집힘 평가 자체도 불안정해 LiveMCPBench의 95개 과제를 같은 에이전트와 채점 모델로 23회 평가했을 때 최저 58%, 최고 77%를 기록함 모델이 실수해도 채점기가 통과시키는 경우도 있음. 이메일에 완료 3건 …",
-    "link": "https://news.hada.io/topic?id=39282&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://news.hada.io/topic?id=39282",
     "ts": 1797645002,
     "score": 8,
     "title_ko": "벤치마크 점수는 빙산의 일각 — 어떤 모델에 일을 맡길 수 있나 (Eugene Yan)",
     "why": "1회 성공률과 매번 성공하는 과제 수로 매긴 순위가 뒤집히는 데이터를 보여줍니다. 실무에서 모델을 고르는 기준을 다시 생각하게 합니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    },
    {
     "id": "760677d56b866fa8",
     "source": "GeekNews",
     "title": "Anthropic, 차기 Claude Opus부터 LLM 사전학습 연구 요청 차단",
     "summary": "Anthropic이 차기 Claude Opus부터 대규모 언어 모델(LLM) 사전학습 연구 요청을 차단 한다고 발표함. 연구 대상 모델의 크기와 관계없이 모든 사용자에게 기본 적용함 사전학습 데이터, 토크나이저, 모델 아키텍처, 옵티마이저, 스케일링 연구가 대상이며, 강화학습과 커널 관련 작업 대부분 은 차기 Opus에서도 허용함 요청이 차단되면 사용자에게 알리고 Claude 앱에서는 이전 모델로 자동 전환 하며, API에서는 개발자가 전환 기능을 켤 수 있음 Claude Fable 5.2부터는 학습 단계에서 관련 지식의 범위도 제한해, LLM 연구개발 역량 이 …",
-    "link": "https://news.hada.io/topic?id=39291&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "link": "https://news.hada.io/topic?id=39291",
     "ts": 1797658459,
     "score": 8,
     "title_ko": "Anthropic, 차기 Claude Opus부터 LLM 사전학습 연구 요청 차단",
     "why": "AI 연구에 Claude를 쓰는 개발자의 사용 범위가 직접 바뀌는 정책입니다. HN에서도 큰 논쟁이 일어 업계 흐름을 파악하는 데 중요합니다.",
     "stage1_by": "copilot·claude-haiku-5.5",
-    "by": "copilot·claude-opus-5.5"
+    "by": "copilot·claude-opus-5.5",
+    "resolved": true
    }
   ]
  }
