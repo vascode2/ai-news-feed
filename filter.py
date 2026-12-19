@@ -75,6 +75,10 @@ def feed_entries(url):
     if not d.entries:  # some hosts (e.g. Substack) block non-browser agents from datacenter IPs
         print(f"[feed] {url}: status {d.get('status')}, retrying as a browser", file=sys.stderr)
         d = feedparser.parse(url, agent=BROWSER_UA)
+    if not d.entries and d.get("status") == 403:  # IP-blocked (Substack blocks GitHub Actions): fetch via a relay
+        print(f"[feed] {url}: still 403, using rss2json", file=sys.stderr)
+        yield from relay_entries(url)
+        return
     for e in d.entries[:PER_FEED]:
         t = e.get("published_parsed") or e.get("updated_parsed")
         comments = e.get("comments") or ""
@@ -82,6 +86,21 @@ def feed_entries(url):
                "ts": calendar.timegm(t) if t else NOW,
                "thumb": (e.get("media_thumbnail") or [{}])[0].get("url"),
                "discuss": comments if comments.startswith("http") and comments != e.get("link") else None}
+
+
+def relay_entries(url):
+    q = urllib.parse.urlencode({"rss_url": url})
+    req = urllib.request.Request(f"https://api.rss2json.com/v1/api.json?{q}", headers={"User-Agent": UA})
+    data = json.load(urllib.request.urlopen(req, timeout=30))
+    if data.get("status") != "ok":
+        raise ValueError(f"rss2json: {data.get('message')}")
+    for e in data.get("items", [])[:PER_FEED]:
+        try:
+            ts = calendar.timegm(time.strptime(e.get("pubDate", ""), "%Y-%m-%d %H:%M:%S"))
+        except ValueError:
+            ts = NOW
+        yield {"link": e.get("link") or "", "title": e.get("title"), "summary": e.get("description") or e.get("content"),
+               "ts": ts, "thumb": None, "discuss": None}
 
 
 REDDIT_API = "https://arctic-shift.photon-reddit.com/api/posts/search"
