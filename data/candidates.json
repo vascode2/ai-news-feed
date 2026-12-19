@@ -1,1 +1,62 @@
-{}
+{
+ "43edc9e3f1bce809": {
+  "id": "43edc9e3f1bce809",
+  "source": "GeekNews",
+  "title": "Π1 - 로봇이 자율적으로 수행할 수 있는 작업의 범위를 넓히다",
+  "summary": "Physical Intelligence의 π1 은 이미지, 영상, 언어와 함께 로봇 행동을 사전 학습해 복잡한 사용자 지시를 장기 계획으로 변환하고 정교한 물리적 동작까지 수행하는 로봇 파운데이션 모델임 전문가가 같은 로봇을 원격 조작할 때 걸리는 시간을 기준으로, 모델의 예상 작업 진행률이 50%에 이르는 물리적 작업 시간 지평 이 8개월 전 π0.7의 39초에서 π1의 7분 가까이 로 늘어남 작업 수준과 동작 수준의 추론 을 결합하고, 영상 생성 학습과 강화학습을 적용해 장기 작업 수행 능력과 정밀 조작 성능을 높임 추가 학습을 거쳐 낯선 집에서 …",
+  "link": "https://news.hada.io/topic?id=39317&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1797706087,
+  "score": 8,
+  "title_ko": "Π1 - 로봇이 자율적으로 수행할 수 있는 작업의 범위를 넓히다",
+  "why": "로봇 파운데이션 모델의 장기 작업 능력 수치가 구체적이고 기술적 실질이 큼",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "3fc891c565cefcd5": {
+  "id": "3fc891c565cefcd5",
+  "source": "GeekNews",
+  "title": "Mojo v1.3.0 - 열거형과 유니온 선언 문법 추가",
+  "summary": "enum 과 union 선언 으로 고정된 케이스 집합을 갖는 타입을 정의하고, match 와 case 패턴으로 케이스를 판별하거나 내부 데이터를 추출할 수 있게 됨 guard 문 으로 조건이 맞지 않을 때 조기 종료할 수 있으며, 하나의 try 블록에서 여러 오류 타입을 개별 except 절로 처리할 수 있음 표준 라이브러리에서 내부 출처(interior origin) 추적 범위 를 넓혀 컨테이너 변경으로 무효화된 참조, 포인터, 스팬을 다시 사용하면 컴파일 오류가 발생함 128 vCPU 환경에서 MAX 모델 6종의 Mojo 컴파일 속도가 1.75~7.34배 향상 됐으며, Kimi K2.5의 …",
+  "link": "https://news.hada.io/topic?id=39315&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1797705727,
+  "score": 6,
+  "title_ko": "Mojo v1.3.0 - 열거형과 유니온 선언 문법 추가",
+  "why": "언어 릴리스로 기술적 내용은 있으나 관심 범위에서는 중간",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "566a2da59ab21b53": {
+  "id": "566a2da59ab21b53",
+  "source": "GeekNews",
+  "title": "GitLab.com, 양자내성 SSH 키 지원 시작",
+  "summary": "OpenSSH 10.6 이상 을 사용하면 GitLab.com에서 코드를 푸시하고 풀 때 키 교환, 서버 인증, 사용자 인증 모두에 양자내성 암호를 적용할 수 있음 충분히 강력한 양자컴퓨터가 등장하면 공격자가 기존 RSA, ECDSA, Ed25519 공개키에서 개인키를 알아내 다른 사용자 명의로 코드를 푸시할 위험이 있음 새 SSH 알고리듬은 ML-KEM 또는 ML-DSA 를 기존 암호 기술과 결합한 하이브리드 방식으로, 공격자가 두 알고리듬을 모두 깨야 함 OpenSSH 10.0부터 양자내성 키 교환이 기본이지만, 호스트 키와 사용자 키 는 별도로 등록하고 SSH 설정에서 …",
+  "link": "https://news.hada.io/topic?id=39308&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1797694831,
+  "score": 6,
+  "title_ko": "GitLab.com, 양자내성 SSH 키 지원 시작",
+  "why": "실용적인 개발 인프라 기능 업데이트지만 AI 중심은 아님",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "5ee0f364a55b2d4c": {
+  "id": "5ee0f364a55b2d4c",
+  "source": "GeekNews",
+  "title": "AI로 직접 만든 앱을 SNS 게시물처럼 공유하는 시대",
+  "summary": "중국 앤트그룹의 링광취안(灵光圈) 은 AI 비서 링광으로 직접 만든 앱을 게시물처럼 올리고 다른 사람의 앱을 찾아 쓰는 소셜 피드 스마트폰에서 원하는 기능을 말로 설명하면 미니 앱이 만들어지고, 다른 사람은 피드에서 바로 실행 하거나 제작자와 함께 고칠 수 있음 성격 테스트 결과나 게임 점수를 공유하던 사람들이 이제는 ‘상사 어록 생성기’, ‘학술 저주 생성기’처럼 다른 사람이 직접 해볼 수 있는 앱 으로 일상의 경험을 표현함 출근 복장을 추천하는 전자 옷장이나 고가 제품 구입비를 12개월로 나눠 보여주는 가계부처럼 …",
+  "link": "https://news.hada.io/topic?id=39307&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1797688431,
+  "score": 7,
+  "title_ko": "AI로 직접 만든 앱을 SNS 게시물처럼 공유하는 시대",
+  "why": "AI로 앱을 만들고 공유하는 사례로 빌더 관점에서 흥미로움",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "adc3879a87dd0f5c": {
+  "id": "adc3879a87dd0f5c",
+  "source": "GeekNews",
+  "title": "Reid Hoffman: AI는 코딩을 넘어 경제 전반으로 어떻게 확산될까?",
+  "summary": "a16z 팟캐스트에서 LinkedIn 공동 창업자 리드 호프만은 AI가 모든 산업을 한꺼번에 바꾸기보다 분야별로 시차를 두고 확산 될 것으로 전망함 지난 1년간 코딩 에이전트는 예상보다 빠르게 발전했지만, 일반 기업에서는 여전히 팀보다 개인 단위로 에이전트를 활용하고 업무 전반에 걸친 도입은 기대보다 더딘 상태 한 머신러닝 엔지니어가 인수한 배관 업체는 배관 작업 대신 견적 작성을 AI로 자동화해, 보통 4~5일 걸리는 견적을 1시간 이내에 제공한다는 목표를 세움 AI를 기존 업무에 덧붙이는 대신 업무 절차 전체를 다시 설계 해야 …",
+  "link": "https://news.hada.io/topic?id=39306&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1797688337,
+  "score": 7,
+  "title_ko": "Reid Hoffman: AI는 코딩을 넘어 경제 전반으로 어떻게 확산될까?",
+  "why": "AI 도입 방식과 업무 재설계에 대한 실무적 통찰이 있음",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ }
+}
