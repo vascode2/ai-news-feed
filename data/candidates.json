@@ -283,5 +283,42 @@
   "title_ko": "Show GN: Insightshub - OpenDART, SEC, 한국은행 데이터를 한 화면에서 보는 주식/경제 대시보드",
   "why": "개인이 만든 경제 뉴스 묶음·종목 영향 대시보드로 빌더 사례이자 관심 분야에 부합",
   "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "bcfa2d5ca48ccc8c": {
+  "id": "bcfa2d5ca48ccc8c",
+  "source": "AI타임스",
+  "title": "앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발",
+  "summary": "앤트로픽이 외부 개발자들이 최신 '클로드'를 이용해 더 강력한 대형언어모델(LLM)을 개발하는 것을 제한하기로 했다. 하지만 자체 연구용 모델에는 같은 제한을 적용하지 않기로 해, 일론 머스크 CEO를 비롯한 AI 업계의 반발과 함께 기술 독점 논란이 불거졌다.샘 맥캔들리시 앤트로픽 공동창립자 겸 책임 있는 확장 담당 책임자는 18일(현지시간) 공식 블로그를 통해 차기 '클로드 오퍼스'부터 LLM 사전학습에 관한 연구를 차단한다고 밝혔다.또 앞으로 일반에 출시하는 클로드 모델의 LLM 연구개발 능력이 현재의 '클로드 오퍼스 5.5'",
+  "link": "https://www.aitimes.com/news/articleView.html?idxno=218649",
+  "ts": 1797751700,
+  "score": 6,
+  "title_ko": "앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발",
+  "why": "주요 AI 모델의 접근 정책 변화로 업계 영향이 있어 볼 만하다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "7e0f82e4092531e3": {
+  "id": "7e0f82e4092531e3",
+  "source": "r/singularity",
+  "title": "I asked ChatGPT 6.3 Astra to make me a game in 64KB with the theme \"Early 20th Century Technology\". This is what it came up with.",
+  "summary": "[r/singularity ▲63 · 댓글 26]",
+  "link": "https://airmail-1928.stripedwasp128.chatgpt.site",
+  "ts": 1797509908,
+  "discuss": "https://www.reddit.com/r/singularity/comments/1yn1c0r/i_asked_chatgpt_63_astra_to_make_me_a_game_in/",
+  "score": 6,
+  "title_ko": "ChatGPT 6.3 Astra에 64KB 게임 제작 요청: '20세기 초 기술' 테마",
+  "why": "AI로 만든 데모 결과물이라 흥미롭지만 세부 워크플로우는 없다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "5a244d550edc9812": {
+  "id": "5a244d550edc9812",
+  "source": "r/LocalLLaMA",
+  "title": "bonsai 2.5 is the first local model I can really use meaningfully (gpu poors only)",
+  "summary": "[r/LocalLLaMA ▲21 · 댓글 34] it's smart, it's <10GB, it's like 100ish ~~FPS~~ tps on a 4080. what a smart little model. I did not expect it, anyone tried it? on TB 2.1 scores 60.1 (Opus 4.6 was 63% btw)",
+  "link": "https://www.reddit.com/r/LocalLLaMA/comments/1yn0omy/bonsai_25_is_the_first_local_model_i_can_really/",
+  "ts": 1797507694,
+  "score": 7,
+  "title_ko": "bonsai 2.5: GPU 빈곤층이 실제로 쓸 수 있는 첫 로컬 모델",
+  "why": "10GB 미만 로컬 모델의 실사용 후기로, 로컬 AI 활용 관점에서 유용하다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
  }
 }
