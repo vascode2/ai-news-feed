@@ -808,5 +808,140 @@
     "by": "copilot·claude-opus-5.5"
    }
   ]
+ },
+ "2026-12-19": {
+  "ts": 1797693396.4366598,
+  "picks": [
+   {
+    "id": "6d0ec648a757c205",
+    "source": "GeekNews",
+    "title": "Show HN: RTX 3090 한 장으로 Mistral 5 Nano(95B)에서 초당 107.9토큰 생성",
+    "summary": "chonk.cpp 는 llama.cpp를 수정해 49.72GiB 모델 중 44.6GiB의 전문가 가중치를 시스템 RAM에 두고, GPU에는 필요한 전문가를 캐싱해 추론하는 프로젝트 v1에서 초당 107.92토큰 을 기록한 조건은 반복된 텍스트 4,096토큰을 입력하고 128토큰을 생성하는 테스트로, 입력 처리 시간을 제외한 3회 디코딩 속도의 중앙값임 v1.1 은 Q8_0 양자화와 MTP-2를 활성화한 상태에서 4K, 16K, 32K 컨텍스트의 프롬프트 처리 속도가 v1 대비 3.6~4.2배 빨라짐 32K 컨텍스트에서는 디코딩 속도가 초당 67.63토큰에서 79.33토큰으로 17.3% 향상 됐으며, Q6 …",
+    "link": "https://news.hada.io/topic?id=39283&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797645038,
+    "score": 9,
+    "title_ko": "RTX 3090 한 장으로 Mistral 5 Nano(95B)에서 초당 107.9토큰 — chonk.cpp",
+    "why": "llama.cpp를 수정해 전문가 가중치를 RAM에 두고 GPU에 캐싱하는 오픈소스 프로젝트입니다. 소비자 GPU로 대형 MoE 모델을 돌리는 실전 기법이라 엔지니어가 바로 써볼 만합니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "fc482e2d2a76bee9",
+    "source": "GeekNews",
+    "title": "Muse Glimmer 1.5 - Mac이나 소비자용 GPU 한 장으로 실행하는 Meta의 30B 멀티모달 모델",
+    "summary": "Meta가 코딩과 에이전트 작업에 특화한 300억 파라미터 멀티모달 모델 Muse Glimmer 1.5 의 가중치를 Apache 2.0 라이선스로 공개함 Mac 이나 소비자용 GPU 한 장을 장착한 PC에서 로컬로 실행할 수 있으며, 지원 기종에 따라 양자화 버전을 선택할 수 있음 화면을 보고 연결된 도구로 앱을 조작하거나, 문서를 읽고 필요한 정보를 추출할 수 있음 에이전트가 메모리를 직접 관리하고 재시작 후에도 작업 상태를 유지 해 몇 시간에 걸친 작업을 이어갈 수 있음 Meta가 공개한 에이전트 평가 5종과 코딩 평가 3종에서 모두 비교 모델 4종을 앞 …",
+    "link": "https://news.hada.io/topic?id=39267&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797640724,
+    "score": 8,
+    "title_ko": "메타 '뮤즈 글리머 1.5' 오픈 웨이트 공개 — 맥·소비자 GPU에서 도는 30B 코딩·에이전트 모델",
+    "why": "Apache 2.0으로 공개된 30B 멀티모달 모델로, 일부 지표에서 30배 큰 모델을 앞섭니다. 로컬 코딩 에이전트를 구성하려는 사람에게 실질적인 선택지입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "844bb5b0cd7babb7",
+    "source": "AI타임스",
+    "title": "구글, '제미나이 헬륨' 출시...오퍼스 5.5와 동급 성능에 비용은 3분의 1",
+    "summary": "구글이 종합 지능 평가에서 앤트로픽의 '클로드 오퍼스 5.5'와 동점을 기록하면서도 작업 비용은 3분의 1에 불과한 중급 AI 모델을 출시했다. 여러 AI 에이전트를 동시에 가동하는 데 최적화한 것으로, 최근 국내에 무료로 출시한 '제미나이 에이전트'의 기본 모델로도 채택했다.구글 딥마인드는 18일(현지시간) 공식 블로그를 통해 대규모 업무 처리와 코딩, AI 에이전트 실행에 특화한 최신 모델 '제미나이 헬륨(Gemini Helium)'을 출시했다고 밝혔다.지난달 출시한 경량 모델 '제미나이 4 하이드로젠'을 불과 한 달여 만에 대",
+    "link": "https://www.aitimes.com/news/articleView.html?idxno=218629",
+    "ts": 1797660472,
+    "score": 8,
+    "title_ko": "구글 '제미나이 헬륨' 출시 — 오퍼스 5.5급 성능을 3분의 1 비용에",
+    "why": "병렬 서브에이전트 실행에 최적화한 중급 모델입니다. 코딩·에이전트 워크로드의 비용 구조를 바꿀 수 있어 모델 선택에 직접 영향을 줍니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "9dec4deeeae1a530",
+    "source": "GeekNews",
+    "title": "AI 시대에 뛰어난 엔지니어가 되는 법 - 미첼 하시모토는 어떤 코드를 직접 읽을까? [영상]",
+    "summary": "HashiCorp 공동 창업자이자 Ghostty 개발자인 Mitchell Hashimoto는 AI 시대에는 신입 엔지니어도 관리자처럼 어떤 일을 맡기고 어디에 직접 개입할지 판단해야 한다고 봄 AI가 작성한 코드를 얼마나 읽을지는 요구사항이 얼마나 명확한지, 결과를 독립적으로 검증할 수 있는지 에 따라 달라짐 터미널 앱 Rex에서 다른 구현과 동작을 대조할 수 있는 Swift 바인딩은 거의 읽지 않지만, 여러 제품의 기반인 libghostty는 모든 변경을 검토하며 AI가 작성한 코드에서 거의 매번 논리적 문제를 발견한다고 함 수십 개의 에이전트 를 동시에 돌 …",
+    "link": "https://news.hada.io/topic?id=39274&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797642003,
+    "score": 8,
+    "title_ko": "미첼 하시모토가 말하는 AI 시대의 엔지니어링 — AI가 쓴 코드 중 무엇을 직접 읽는가",
+    "why": "Ghostty 개발자가 AI 코드 검토의 기준을 실제 사례로 설명합니다. 요구사항의 명확성과 검증 가능성에 따라 검토 수준을 정하는 방법을 바로 적용할 수 있습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "7f15a10b2b0f3afd",
+    "source": "GeekNews",
+    "title": "전이중 비디오를 지원하는 GPT-Live-1.2",
+    "summary": "GPT-Live-1.2 는 사용자의 말을 듣고 응답하는 동시에 카메라 영상이나 공유 중인 휴대폰 화면을 실시간으로 처리할 수 있음 화면과 주변 상황의 변화를 파악해 사용자가 요청하기 전에도 단계별 안내와 피드백 을 제공하며, 기기 문제 해결이나 실시간 번역 등에 활용할 수 있음 Plus, Pro, Business, Enterprise 사용자의 ChatGPT와 Codex 기본 음성 모델 로 제공되며, iOS와 Android용 ChatGPT에서 실시간 비디오와 화면 공유를 지원함 개발자는 OpenAI API 로 사용자의 작업을 실시간으로 파악하는 시청각 에이전트를 구축하고, speech_e …",
+    "link": "https://news.hada.io/topic?id=39253&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797619844,
+    "score": 8,
+    "title_ko": "오픈AI 'GPT-Live-1.2' — 영상까지 실시간으로 처리하는 전이중 음성 모델",
+    "why": "카메라와 화면을 보면서 동시에 말하는 모델이 ChatGPT, Codex, API에 공개됐습니다. 구글·Thinking Machines와 벌이는 실시간 AI 비서 경쟁의 핵심 소식입니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "626be06be9e8f484",
+    "source": "GeekNews",
+    "title": "OpenAI, 연구 에이전트가 내린 결정을 연구자가 얼마나 아는지 측정",
+    "summary": "OpenAI가 4월부터 11월까지 사내 연구에서 Codex 에이전트의 작업 기록 15만 건을 분석해, 에이전트가 내린 설계 결정과 연구자의 파악 정도를 측정 대량 반복 작업을 빼고도 에이전트의 설계 결정은 16배로 늘었고(같은 기간 사용량은 8배), 에이전트는 자기 결정 가운데 절반이 안 되는 것만 최종 답에 밝힘 연구자 94명에게 자기 작업에서 내려진 결정을 물은 결과 43%는 \"모름\", 답한 문항의 정답률은 45%(셋 중 하나를 고르는 문제라 무작위 기준 33%) 연구자가 나중에 이의를 제기한 결정은 약 6%이고, 이의 제기까지 걸린 시간의 …",
+    "link": "https://news.hada.io/topic?id=39303&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797685186,
+    "score": 8,
+    "title_ko": "오픈AI 분석: 연구자는 Codex 에이전트가 내린 결정을 절반도 모른다",
+    "why": "15만 건의 에이전트 작업 기록을 정량 분석한 연구입니다. 에이전트에 작업을 맡길 때 감독과 검토를 어떻게 설계해야 하는지 시사점이 큽니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "c0861e56c8375279",
+    "source": "GeekNews",
+    "title": "Signal의 보안을 기계어 수준에서 정형 검증하기",
+    "summary": "Google DeepMind의 AlphaProof Code 가 Signal 프로토콜의 참조 구현체인 libsignal을 수정 없이 컴파일한 기계어가 주요 정확성 및 보안 요구사항을 만족함을 증명함 검증 범위에는 순방향 비밀성과 침해 후 보안 , 메시지의 기밀성과 진위성이 포함되며, 미래의 양자 공격자로부터도 기록된 대화의 비밀이 보호됨을 증명함 사람이 명세를 검토하고 승인한 뒤 자율 AI 에이전트들이 작성한 약 400만 줄의 증명 을 Lean 커널 이 검사함 검증 대상은 AArch64 Linux용 실행 파일이며, 실제 보안 보장은 실행 환경 모델의 건전성 과 기반 암호 기 …",
+    "link": "https://news.hada.io/topic?id=39262&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797636801,
+    "score": 8,
+    "title_ko": "딥마인드 AlphaProof Code, Signal 기계어를 정형 검증 — AI가 400만 줄 증명 작성",
+    "why": "자율 에이전트가 실제 바이너리의 보안 속성을 Lean으로 증명한 사례입니다. AI로 코드 정확성을 보증하는 새로운 단계를 보여줍니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "1f351303721867ca",
+    "source": "GeekNews",
+    "title": "선전에서 AI와 함께 15일 만에 만든 첫 하드웨어, 공기질 측정기 Piaf",
+    "summary": "PCB 설계와 CAD가 모두 처음인 개발자가 중국 선전에서 15일 만에 공기질 측정기 Piaf 를 만든 경험담 브레드보드로 시험하는 단계를 건너뛰고 Gemini에 회로 설계와 검토를 맡겨 사흘 반 만에 기판 제작과 조립을 발주 함 AI와 대화할 때마다 회로도와 기판 배치, 구매할 부품이 서로 어긋나자 모든 에이전트가 Git으로 관리하는 같은 설계 파일 을 참조하도록 함 디스플레이 케이블과 기판 커넥터의 접점 방향이 맞지 않았지만 선전 화창베이에서 3시간 만에 23달러로 기판 5장을 모두 수리 함 조립 기판 5장과 CNC로 가공한 알루미늄 케이 …",
+    "link": "https://news.hada.io/topic?id=39245&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797615867,
+    "score": 8,
+    "title_ko": "PCB 초보가 AI와 함께 선전에서 15일 만에 만든 공기질 측정기 Piaf",
+    "why": "Gemini로 회로를 설계하고, 모든 에이전트가 Git으로 관리하는 같은 설계 파일을 참조하게 한 구체적인 빌더 경험담입니다. 하드웨어에 AI를 활용하는 워크플로를 배울 수 있습니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "19102bbad65a1f62",
+    "source": "GeekNews",
+    "title": "AI 벤치마크 점수는 빙산의 일각, 어떤 모델에 일을 맡길 수 있을까?",
+    "summary": "Eugene Yan이 NeurIPS 2026 워크숍 기조연설에서 AI에 일을 맡길 때 매번 성공하는 과제가 얼마나 되는지 , 결과를 검토하고 고치는 데 사람의 시간이 얼마나 드는지 평가하자고 제안함 ThinkingBox에서 1회 평균 성공률은 GPT-5.4가 65%로 GPT-6 Astra의 58%보다 높았지만, 20회 모두 성공한 과제 는 각각 128개와 231개로 순위가 뒤집힘 평가 자체도 불안정해 LiveMCPBench의 95개 과제를 같은 에이전트와 채점 모델로 23회 평가했을 때 최저 58%, 최고 77%를 기록함 모델이 실수해도 채점기가 통과시키는 경우도 있음. 이메일에 완료 3건 …",
+    "link": "https://news.hada.io/topic?id=39282&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797645002,
+    "score": 8,
+    "title_ko": "벤치마크 점수는 빙산의 일각 — 어떤 모델에 일을 맡길 수 있나 (Eugene Yan)",
+    "why": "1회 성공률과 매번 성공하는 과제 수로 매긴 순위가 뒤집히는 데이터를 보여줍니다. 실무에서 모델을 고르는 기준을 다시 생각하게 합니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   },
+   {
+    "id": "760677d56b866fa8",
+    "source": "GeekNews",
+    "title": "Anthropic, 차기 Claude Opus부터 LLM 사전학습 연구 요청 차단",
+    "summary": "Anthropic이 차기 Claude Opus부터 대규모 언어 모델(LLM) 사전학습 연구 요청을 차단 한다고 발표함. 연구 대상 모델의 크기와 관계없이 모든 사용자에게 기본 적용함 사전학습 데이터, 토크나이저, 모델 아키텍처, 옵티마이저, 스케일링 연구가 대상이며, 강화학습과 커널 관련 작업 대부분 은 차기 Opus에서도 허용함 요청이 차단되면 사용자에게 알리고 Claude 앱에서는 이전 모델로 자동 전환 하며, API에서는 개발자가 전환 기능을 켤 수 있음 Claude Fable 5.2부터는 학습 단계에서 관련 지식의 범위도 제한해, LLM 연구개발 역량 이 …",
+    "link": "https://news.hada.io/topic?id=39291&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+    "ts": 1797658459,
+    "score": 8,
+    "title_ko": "Anthropic, 차기 Claude Opus부터 LLM 사전학습 연구 요청 차단",
+    "why": "AI 연구에 Claude를 쓰는 개발자의 사용 범위가 직접 바뀌는 정책입니다. HN에서도 큰 논쟁이 일어 업계 흐름을 파악하는 데 중요합니다.",
+    "stage1_by": "copilot·claude-haiku-5.5",
+    "by": "copilot·claude-opus-5.5"
+   }
+  ]
  }
 }
