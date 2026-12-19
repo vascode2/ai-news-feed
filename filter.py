@@ -9,7 +9,7 @@ Each stage tries providers in order and falls back on any failure:
     copilot (COPILOT_GITHUB_TOKEN)  ->  claude (CLAUDE_CODE_OAUTH_TOKEN)  ->  codex (CODEX_AUTH_JSON / ~/.codex/auth.json)
 A provider whose credential is missing is skipped.
 """
-import calendar, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, time
+import calendar, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
@@ -31,6 +31,8 @@ MAX_STAGE1_PER_RUN = 240
 KEEP_DIGEST_DAYS = 7
 NOW = time.time()
 UA = "Mozilla/5.0 (compatible; ai-news-feed/1.0)"
+# GeekNews answers 403 to non-browser user agents
+BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 MODELS = {  # provider -> (cheap, strong); "" = provider default
     "copilot": (os.environ.get("COPILOT_CHEAP", "claude-haiku-5.5"), os.environ.get("COPILOT_STRONG", "claude-opus-5.5")),
@@ -68,30 +70,134 @@ def clean(s, n):
     return re.sub(r"\s+", " ", s).strip()[:n]
 
 
+def feed_entries(url):
+    d = feedparser.parse(url, agent=UA)
+    for e in d.entries[:PER_FEED]:
+        t = e.get("published_parsed") or e.get("updated_parsed")
+        comments = e.get("comments") or ""
+        yield {"link": e.get("link") or "", "title": e.get("title"), "summary": e.get("summary"),
+               "ts": calendar.timegm(t) if t else NOW,
+               "thumb": (e.get("media_thumbnail") or [{}])[0].get("url"),
+               "discuss": comments if comments.startswith("http") and comments != e.get("link") else None}
+
+
+REDDIT_API = "https://arctic-shift.photon-reddit.com/api/posts/search"
+REDDIT_LAG_H = 36       # the archive refreshes scores ~1-2 days after posting
+REDDIT_MIN_SCORE = int(os.environ.get("REDDIT_MIN_SCORE", "20"))
+REDDIT_TOP = int(os.environ.get("REDDIT_TOP", "5"))  # per subreddit per window
+REDDIT_MEDIA = ("reddit.com", "redd.it")
+
+
+def reddit_entries(sub):
+    """Top posts of a subreddit via the Arctic Shift public archive (Reddit blocks anonymous RSS/JSON).
+    Window = the 24h ending REDDIT_LAG_H ago, so scores are real; overlapping runs are deduped by `seen`."""
+    end = int(NOW) - REDDIT_LAG_H * 3600
+    after, rows = end - 86400, []
+    for _ in range(10):
+        q = urllib.parse.urlencode({"subreddit": sub, "after": after, "before": end, "limit": 100, "sort": "asc"})
+        for attempt in (1, 2, 3):
+            try:
+                req = urllib.request.Request(f"{REDDIT_API}?{q}", headers={"User-Agent": UA, "Accept": "application/json"})
+                page = json.load(urllib.request.urlopen(req, timeout=40)).get("data") or []
+                break
+            except Exception:  # noqa: BLE001 - the archive answers 422/429/5xx under load
+                if attempt == 3:
+                    raise
+                time.sleep(3 * attempt)
+        rows += page
+        if len(page) < 100:
+            break
+        after = page[-1]["created_utc"]
+        time.sleep(0.3)
+    # automod_filtered = held for approval when archived (r/ClaudeAI holds every post); most are approved later
+    rows = [r for r in rows if r.get("title") and not r.get("over_18") and not r.get("stickied")
+            and r.get("removed_by_category") in (None, "automod_filtered") and (r.get("score") or 0) >= REDDIT_MIN_SCORE]
+    for r in sorted(rows, key=lambda r: -r["score"])[:REDDIT_TOP]:
+        permalink = "https://www.reddit.com" + r["permalink"]
+        url = r.get("url") or ""
+        external = url.startswith("http") and not r.get("is_self") and \
+            not any(urllib.parse.urlsplit(url).netloc.endswith(h) for h in REDDIT_MEDIA)
+        body = "" if re.fullmatch(r"\[(removed|deleted)\]", r.get("selftext") or "") else r.get("selftext") or ""
+        yield {"link": url if external else permalink, "key": permalink, "title": r["title"],
+               "summary": f"[r/{sub} ▲{r['score']} · 댓글 {r.get('num_comments', 0)}] {body}",
+               "ts": r["created_utc"], "thumb": None, "discuss": permalink if external else None}
+
+
 def collect(seen):
     out = []
     for name, url in feeds():
         try:
-            d = feedparser.parse(url, agent=UA)
+            entries = list(reddit_entries(url[7:]) if url.startswith("reddit:") else feed_entries(url))
         except Exception as e:  # noqa: BLE001
             print(f"[feed] {name}: {e}", file=sys.stderr)
             continue
-        for e in d.entries[:PER_FEED]:
-            link = e.get("link") or ""
-            if not link:
+        for e in entries:
+            link = e["link"]
+            if not link or "/shorts/" in link:
                 continue
-            iid = hashlib.sha1(link.encode()).hexdigest()[:16]
+            iid = hashlib.sha1((e.get("key") or link).encode()).hexdigest()[:16]
             if iid in seen:
                 continue
-            t = e.get("published_parsed") or e.get("updated_parsed")
-            ts = calendar.timegm(t) if t else NOW
-            if NOW - ts > MAX_AGE_H * 3600:
+            if NOW - e["ts"] > MAX_AGE_H * 3600:
                 seen[iid] = NOW
                 continue
-            out.append({"id": iid, "source": name, "title": clean(e.get("title"), 200),
-                        "summary": clean(e.get("summary"), 400), "link": link, "ts": ts})
-        print(f"[feed] {name}: {len(d.entries)} entries")
+            item = {"id": iid, "source": name, "title": clean(e["title"], 200),
+                    "summary": clean(e["summary"], 1000), "link": link, "ts": e["ts"]}
+            for k in ("thumb", "discuss"):
+                if e.get(k):
+                    item[k] = e[k]
+            out.append(item)
+        print(f"[feed] {name}: {len(entries)} entries")
     return out
+
+
+# ---------------------------------------------------------------- links
+def strip_tracking(url):
+    u = urllib.parse.urlsplit(url)
+    q = urllib.parse.parse_qsl(u.query, keep_blank_values=True)
+    if not any(k.startswith("utm_") for k, _ in q):
+        return url
+    return urllib.parse.urlunsplit(u._replace(query=urllib.parse.urlencode([(k, v) for k, v in q if not k.startswith("utm_")])))
+
+
+HADA_LIMITED = False  # GeekNews rate-limits bursts; stop for this run after a 429
+
+
+def resolve(item):
+    """Point the link at the original article so readers can open it / fetch its full text.
+    Google News links are redirects and GeekNews blocks non-browser fetchers, so both fail in RSS readers."""
+    global HADA_LIMITED
+    if item.get("resolved"):
+        return item
+    link, extra = item["link"], {}
+    host = urllib.parse.urlsplit(link).netloc
+    try:
+        if host == "news.google.com":
+            from googlenewsdecoder import gnewsdecoder
+            r = gnewsdecoder(link)
+            if not r.get("decoded_url"):  # usually a transient rate limit
+                time.sleep(5)
+                r = gnewsdecoder(link)
+            if not r.get("decoded_url"):
+                raise ValueError(r.get("message") or r)
+            link = r["decoded_url"]
+        elif host == "news.hada.io" and "/topic" in link:
+            if HADA_LIMITED:
+                return item
+            time.sleep(1.5)
+            req = urllib.request.Request(link, headers={"User-Agent": BROWSER_UA})
+            page = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+            m = re.search(r"""href=['"]([^'"]+)['"][^>]*topic-title-link""", page)
+            orig = html.unescape(m.group(1)) if m else ""
+            if orig.startswith("http") and "hada.io" not in orig:
+                extra["discuss"] = strip_tracking(link)
+                link = orig
+    except Exception as e:  # noqa: BLE001 - keep the original link, retry next run
+        if host == "news.hada.io" and "429" in str(e):
+            HADA_LIMITED = True
+        print(f"[link] could not resolve {link[:100]}: {str(e)[:160]}", file=sys.stderr)
+        return item
+    return {**item, "link": strip_tracking(link), "resolved": True, **extra}
 
 
 # ---------------------------------------------------------------- providers
@@ -246,10 +352,22 @@ def stage2(cands, profile):
 
 
 # ---------------------------------------------------------------- output
+def short_url(url, n=60):
+    u = urllib.parse.urlsplit(url)
+    s = u.netloc.removeprefix("www.") + u.path.rstrip("/")
+    return s if len(s) <= n else s[:n - 1] + "…"
+
+
+def discuss_label(url):
+    host = urllib.parse.urlsplit(url).netloc
+    return {"news.hada.io": "GeekNews 토론", "news.ycombinator.com": "HN 토론"}.get(
+        host, "Reddit 토론" if host.endswith("reddit.com") else "토론")
+
+
 def write_outputs(digests):
     os.makedirs(PUB, exist_ok=True)
     esc = html.escape
-    rss = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>',
+    rss = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>',
            "<title>AI 추천 뉴스</title><link>https://github.com/</link>",
            "<description>매일 아침 6시, AI가 고른 AI·테크 읽을거리</description>",
            f"<lastBuildDate>{format_datetime(datetime.now(timezone.utc))}</lastBuildDate>"]
@@ -259,12 +377,19 @@ def write_outputs(digests):
         rows = []
         for rank, i in enumerate(dg["picks"], 1):
             pub = datetime.fromtimestamp(dg["ts"] - rank, timezone.utc)  # keeps rank order in readers
-            desc = (f"<p><b>{esc(i['why'])}</b></p><p>{esc(i['source'])} · {esc(i['title'])}</p>"
-                    f"<p>{esc(i['summary'])}</p><p><small>{day} #{rank} · {esc(i['by'])}</small></p>")
-            rss.append(f"<item><title>{esc(i['title_ko'])}</title><link>{esc(i['link'])}</link>"
+            link = esc(i["link"])
+            img = f"<p><a href=\"{link}\"><img src=\"{esc(i['thumb'])}\" alt=\"\"></a></p>" if i.get("thumb") else ""
+            discuss = f" · <a href=\"{esc(i['discuss'])}\">{discuss_label(i['discuss'])}</a>" if i.get("discuss") else ""
+            orig = f"<a href=\"{link}\">🔗 원문: {esc(short_url(i['link']))}</a>"
+            desc = (f"{img}<p>{orig}{discuss}</p><p><b>{esc(i['why'])}</b></p><p>{esc(i['source'])} · {esc(i['title'])}</p>"
+                    f"<p>{esc(i['summary'])}</p><p>{orig}{discuss}</p>"
+                    f"<p><small>{day} #{rank} · {esc(i['by'])}</small></p>")
+            media = f"<media:thumbnail url=\"{esc(i['thumb'])}\"/>" if i.get("thumb") else ""
+            rss.append(f"<item><title>{esc(i['title_ko'])}</title><link>{link}</link>"
                        f"<guid isPermaLink=\"false\">{day}-{i['id']}</guid><category>{esc(i['source'])}</category>"
-                       f"<pubDate>{format_datetime(pub)}</pubDate><description>{esc(desc)}</description></item>")
-            rows.append(f"<li><a href=\"{esc(i['link'])}\">{esc(i['title_ko'])}</a> <small>{esc(i['source'])}</small>"
+                       f"<pubDate>{format_datetime(pub)}</pubDate>{media}<description>{esc(desc)}</description></item>")
+            thumb = f"<a href=\"{link}\"><img src=\"{esc(i['thumb'])}\" alt=\"\"></a><br>" if i.get("thumb") else ""
+            rows.append(f"<li>{thumb}<a href=\"{link}\">{esc(i['title_ko'])}</a> <small>{esc(i['source'])} · <a href=\"{link}\">{esc(short_url(i['link']))}</a>{discuss}</small>"
                         f"<br><span>{esc(i['why'])}</span></li>")
         sections.append(f"<h2>{day}</h2><ol>{''.join(rows)}</ol>")
     rss.append("</channel></rss>")
@@ -272,7 +397,7 @@ def write_outputs(digests):
     open(os.path.join(PUB, "index.html"), "w", encoding="utf-8").write(
         "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
         "<title>AI 추천 뉴스</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:44rem;margin:auto;padding:16px}"
-        "li{margin:0 0 14px}span{color:#666}@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}"
+        "li{margin:0 0 14px}span{color:#666}img{max-width:320px;width:100%;border-radius:6px}@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}"
         "a{color:#8ab4ff}span{color:#999}}</style>"
         f"<h1>AI 추천 뉴스</h1><p><a href=feed.xml>RSS</a></p>{''.join(sections)}")
 
@@ -299,6 +424,8 @@ def main():
 
     cutoff = NOW - KEEP_DIGEST_DAYS * 86400
     digests = {d: v for d, v in digests.items() if v["ts"] >= cutoff}
+    for dg in digests.values():
+        dg["picks"] = [resolve(i) for i in dg["picks"]]
     cands = {k: v for k, v in cands.items() if NOW - v["ts"] < 4 * 86400}
     seen = {k: v for k, v in seen.items() if NOW - v < 14 * 86400}
     save("seen.json", seen)

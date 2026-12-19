@@ -2,12 +2,15 @@
 
 LLM-filtered AI / tech news, delivered as one RSS feed with a daily morning digest.
 
-- `feeds.txt` — sources
+- `feeds.txt` — sources: news / newsletter RSS (incl. SemiAnalysis, Clouded Judgement, WSJ Tech), YouTube channel RSS (Shorts skipped), and `reddit:<subreddit>` lines
+  - Reddit blocks anonymous RSS/JSON, so `reddit:` lines use the free Arctic Shift archive: the 24h window ending 36h ago (scores are real by then), top `REDDIT_TOP` (5) posts with score ≥ `REDDIT_MIN_SCORE` (20)
+  - X has no free read access; AI chatter from X/Reddit is also covered by Latent Space's AINews recap
 - `profile.md` — what to keep / drop
 - `filter.py`
   - every run (4×/day): stage 1, cheap model scores new items 0–10 → score ≥ 6 become candidates
   - first run after 06:00 America/New_York: stage 2, strong model picks ≤ 10 from the day's candidates → digest
   - provider fallback per stage: Copilot CLI → Claude Code CLI → Codex CLI (missing credentials are skipped)
+- picked links are resolved to the original article (Google News redirects decoded, GeekNews → original URL) so RSS readers can open / fetch the full article; every item shows a visible `🔗 원문` link plus a GeekNews / HN / Reddit discussion link when there is one
 - `.github/workflows/feed.yml` — schedule + GitHub Pages deploy
 
 Secrets (all optional, at least one needed):
