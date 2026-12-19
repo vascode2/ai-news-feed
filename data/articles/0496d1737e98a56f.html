@@ -1,0 +1,82 @@
+<p dir="auto">A serverless web with search built into the network and optional identifiability.</p>
+    <p dir="auto">There are no central servers, no pools and no duplicate work. Indexing, ranking, verification and domain allocation are done by the network itself, sharded across nodes.</p>
+    <p><pre>.plain</pre> holds the official built-in pages. Anyone can publish unofficial <pre>.pwb</pre> sites, with decentralized search and domain registration built in. It is written in Rust.</p>
+    <p dir="auto">Most existing projects do one job. I2P, Yggdrasil and DN42 move packets. Freenet stores content. BitTorrent and IPFS move files. Namecoin only hands out names. PlainWeb tries to be the whole path from a name to a page: a name registry, a content store, an index and a browser that talks to peers directly. That makes it broader, and also less proven than any single project below. There are notes on each of them further down.</p>
+    <p>PlainWeb ships no built-in bootstrap list. A stranger joins from anywhere on the public internet by fetching the signed join descriptor (<pre>deploy/join.json</pre>) and dialing a seed, which is a long-running <pre>pwb-node</pre> with a public address.</p>
+    <p>That descriptor is live now. It lists 1 seed and is signed by <pre>137b303838f79e03eda3f26b4c62838d8c1cfca00ec6c113a0c89183f6add60a</pre>, so <pre>pwb-node</pre> with no flags joins the public seed by itself. You do not have to run a seed to use the network.</p>
+    <p dir="auto">Want to help? Running an extra seed is optional. One seed is enough to join. After that, peers gossip peer tables and the DHT takes over. An extra seed helps only when the single seed is overloaded or slow, or as a backup if it goes down.</p>
+    <p>Adding a seed now requires the release key, which the maintainers hold. If you run <pre>publish-join.sh</pre> yourself it signs with a different key, and clients that pin the current signer will reject it. So do not submit a re-signed <pre>deploy/join.json</pre> yourself. Do this instead:</p>
+    <ol>
+      <li>Run a seed node: follow <a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/docs/seed-node.md">docs/seed-node.md</a>. Open UDP
+<pre>7921</pre> on a public VPS, install the systemd unit, and grab the printed
+connection link (<pre>plain://nodes.plain?connect=host:7921/&lt;hex_pubkey&gt;</pre>).</li>
+      <li>Open a PR (or issue) with just the seed link. A maintainer re-runs
+<a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/deploy/publish-join.sh">deploy/publish-join.sh</a> with all seeds (existing
+<ul><li>yours) using the existing release key, and commits the updated
+<pre>deploy/join.json</pre>.</li></ul>
+</li>
+    </ol>
+    <p>Once that is merged, every new clone bootstraps from both seeds with no flags. The full procedure (rotation, withdrawal, emergency shutdown) is in <a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/docs/runbooks/publish-a-seed.md">docs/runbooks/publish-a-seed.md</a>.</p>
+    <p>PlainWeb replaces legacy URLs and central search engines with peer-to-peer system protocols: <pre>search.plain</pre>, <pre>register.plain</pre>, <pre>gossip.plain</pre>, <pre>nodes.plain</pre>, <pre>network.plain</pre>, <pre>chat.plain</pre>, <pre>help.plain</pre>, <pre>shortcuts.plain</pre>, and <pre>devtools.plain</pre>. The <pre>.plain</pre> TLD is the official namespace. It holds the browser-shipped system pages plus the built-in content pages <pre>welcome.plain</pre> and <pre>demo.plain</pre>. The unofficial namespace (<pre>.pwb</pre>, <pre>.non</pre>, <pre>.yep</pre>, <pre>.lam</pre>, <pre>.arch</pre>, <pre>.vio</pre>, <pre>.meh</pre>, <pre>.son</pre>, <pre>.isuearchbtw</pre>, <pre>.org</pre>, <pre>.net</pre>, <pre>.com</pre> — <a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/docs/tlds.md">full list</a>) holds user and network sites that participants claim with sparse credits.</p>
+    <p dir="auto">These are my readings of each project's own docs. If something is wrong, open an issue.</p>
+    <p dir="auto">I2P is a routing overlay. Routers build layered tunnels between key-based destinations, the netDb holds routing records, and names come from local address books. It carries other people's traffic and has years of hardening behind it. PlainWeb publishes and indexes pages instead, and its onion path is younger: no guard nodes, and cover traffic only when an operator turns it on.</p>
+    <p dir="auto">Freenet is an encrypted datastore that keeps what people request, under mostly opaque hash keys. The old codebase is Hyphanet now; the newer Freenet project stores WebAssembly contracts. PlainWeb keeps bundles in the clear under their BLAKE3 hash and indexes their text, so search is part of the protocol and not an app on top. Freenet has darknet mode and twenty years of adversarial use. PlainWeb has neither.</p>
+    <p dir="auto">DN42 is a VPN. Members tunnel to each other, run BGP, and share private address space and a private DNS root, so it carries any IP protocol. PlainWeb allocates no addresses and routes no IP. It resolves names through a gossip registry and fetches content by hash. DN42 is far more general and more mature. PlainWeb is easier to join, and it gives you only its own pages.</p>
+    <p>ZeroNet served sites from visitors' browsers over BitTorrent, signed with Bitcoin-style site keys and optionally named with Namecoin's <pre>.bit</pre>. Upstream stopped at 0.7.1 in 2019 and forks carry on. PlainWeb keeps the same idea, that whoever opens a page helps serve it, but uses its own UDP transport and DHT and adds a credit-priced name registry and keyword search. ZeroNet reached real users and had a working browser UI. PlainWeb is smaller and younger.</p>
+    <p dir="auto">Reticulum is a cryptography-first stack that runs over almost any link, including LoRa at a few bits per second, with self-configuring paths and destination hashes as addresses. It moves packets; sites and store-and-forward come from layers above it, such as LXMF and NomadNet. PlainWeb assumes UDP and puts its effort into pages, an index and names. Reticulum is transport-agnostic and has a stable wire format. PlainWeb's format still changes.</p>
+    <p>Namecoin is a Bitcoin-derived chain of key/value records, used mostly for <pre>.bit</pre> names through a resolver. Values cap at 520 bytes, names expire, and the project calls itself experimental. For PlainWeb, names are one part of a stack, and claims cost earned credits rather than proof of work. Namecoin has a globally ordered chain behind it. PlainWeb's registry is gossip-merged with funding rules that are newer and less tested, and it can diverge across a partition.</p>
+    <p dir="auto">Yggdrasil is a userspace IPv6 overlay. An address comes from the node's public key, peers connect over TCP, TLS, QUIC or WebSockets, and the network routes packets only. It calls itself an alpha research project. PlainWeb hands out no IP addresses; it maps names to content hashes and fetches bundles. Yggdrasil's routing is more mature and carries any IPv6 application. PlainWeb carries only its own pages.</p>
+    <p dir="auto">BitTorrent and IPFS are the file-sharing case. A torrent is named by its infohash and IPFS content by a CID. Their DHTs store peer locations rather than the files, and neither has keyword search. IPFS keeps data only while someone pins it, and public gateways do the fetching for you. PlainWeb names whole pages, indexes their text, and lets a search find a page whose hash you never had. Both are far more widely used and tested, and they move large files far better.</p>
+    <p>Privacy here is precise. Read the <a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/docs/security.md">security model</a> for what the onion design protects against, and what it does not.</p>
+    <ul>
+      <li><a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/pwb-web/README.md">pwb-web</a> — author <pre>.pml</pre>, <pre>.pss</pre>, and <pre>.pjs</pre> sites and bundle them into <pre>.pwb</pre> artifacts.</li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/pwb-browser/README.md">pwb-browser</a> — open <pre>.pwb</pre> bundles, build the DOM, run PlainJS, and render in a native window. To open sites it starts an embedded node: the node joins configured bootstrap peers, the published join descriptor, or LAN peers, and hosts and joins the network just enough to browse. Search, content fetch, and <pre>.pwb</pre> resolution go over onion circuits by default (<pre>--direct</pre> opts out).</li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/pwb-node/README.md">pwb-node</a> — run a full-fledged node: host sites, index search, hold credits, claim domains, relay onion cells, verify peers' work, and run LAN discovery beacons. See <a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/docs/production-readiness.md">production readiness</a> for the remaining operational gaps.</li>
+    </ul>
+    <p>Shared primitives live in <a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/pwb-core/README.md">pwb-core</a> (wire format, crypto, transport).</p>
+    <p>New here? <a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/docs/join-the-network.md">Join the network</a> is the short version: start a node, connect to a peer, serve a site, query it, and check that it worked.</p>
+    <p>Building a page? Start with <a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/pwb-web/docs/quickstart.md">Author a site</a> and the <a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/pwb-web/docs/language.md">PML/PSS reference</a>. Running a host? The <a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/pwb-node/docs/hosting-quickstart.md">node operator quickstart</a> covers deployment, systemd, claims, updates, and monitoring.</p>
+    <pre># Layer 1 — compile a site folder into a .pwb bundle (demo_site is generated if absent)
+cargo run -p pwb-web -- demo_site demo.pwb
+
+# Layer 2 — browse a native system domain. Search, content fetch, and .pwb
+# resolution run over onion circuits by default; --direct opts out (and
+# reveals this machine's address to the peer it talks to).
+cargo run -p pwb-browser -- "search.plain?q=untrackable"
+
+# Layer 2 — browse the built-in welcome page
+cargo run -p pwb-browser -- welcome.plain
+
+# Layer 3 — run a serverless node. With no join flags it fetches the published
+# join descriptor (deploy/join.json) and joins those seeds, so no hand-copied
+# link is needed. --no-join stays on LAN discovery; --bootstrap /
+# PWB_BOOTSTRAP pins a specific seed (a DNS name is fine). It prints its own
+# connection link and a scan-to-pair QR.
+cargo run -p pwb-node</pre>
+    <p>To join a peer: run a node as above, copy the <pre>plain://nodes.plain?connect=...</pre> link it prints, and dial it from a second terminal (replace the sample link with the one your peer printed):</p>
+    <pre>cargo run -p pwb-node -- --connect "plain://nodes.plain?connect=127.0.0.1:9000/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"</pre>
+    <p>Once you are paired, talk to that peer. Open <pre>chat.plain</pre> in the browser: sends are sealed, and they ride onion circuits when the browser runs in onion mode. Or reply from the daemon with an E2EE chat REPL over stdin. Transcripts persist under <pre>&lt;data&gt;/chat.json</pre>, and <pre>--chat-via direct|onion|auto</pre> picks how lines travel:</p>
+    <pre>cargo run -p pwb-node -- --connect "&lt;link&gt;" --chat 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef --chat-via direct</pre>
+    <p dir="auto">Every sent line is acknowledged: the page marks it confirmed when the peer answers within 8 seconds and unconfirmed when nothing does, and the REPL prints the same outcome.</p>
+    <p>Rooms are the public side of the same page. <pre>chat.plain</pre> lists them, and every node joins <pre>lobby</pre> by default. A post is signed by its author and flooded to the whole network through whatever peers are around: members keep the history, bystanders relay it. So anyone can read along at <pre>chat.plain?room=lobby</pre>, or from the daemon:</p>
+    <pre>cargo run -p pwb-node -- --connect "&lt;link&gt;" --room lobby</pre>
+    <p dir="auto">See the layer READMEs above for usage; each links into the protocol and design docs.</p>
+    <p dir="auto">PlainWeb is built by the people on this list.</p>
+    <ul>
+      <li>project lead</li>
+    </ul>
+    <ul>
+      <li>first contributor</li>
+    </ul>
+    <ul>
+      <li>stylesheet source-order fix</li>
+    </ul>
+    <ul>
+      <li>SymbolTable tests for pwb-core: interning, roundtrip, truncated decode</li>
+    </ul>
+    <p>Want to be on it? Read <a target="_blank" rel="noopener" href="https://github.com/plainprince/pwb/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> and open a PR — or
+run a seed and publish its join descriptor, as described at the top of this
+README. Every merged contribution earns a line here.</p>
+    <p dir="auto">This repo is not a dumping ground for AI slop.</p>
+    <p dir="auto">XMR: 88EFNu1r7W8YEMv6Zh2b9CKqxkrToEQEFhG4iNUMLmEEbfvdkz1Duisi86GN8GYsYcFBFMtvzGfev4ZaX5muk5gD2NUdn2K</p>
+    <p>Use Freebuff: <a target="_blank" rel="noopener" href="https://freebuff.com/?ref=ref-3563ea1e-5f87-4317-bb93-f41ed420bc90&amp;via=rewards_link">https://freebuff.com/?ref=ref-3563ea1e-5f87-4317-bb93-f41ed420bc90&amp;via=rewards_link</a></p>

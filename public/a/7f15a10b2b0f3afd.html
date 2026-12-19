@@ -1,0 +1,41 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>오픈AI &#x27;GPT-Live-1.2&#x27; — 영상까지 실시간으로 처리하는 전이중 음성 모델</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;margin:auto;padding:16px;color:#222}a{color:#1a5fd0}h1{font-size:1.5rem}h2{font-size:1rem;color:#888;margin:28px 0 10px}.card{display:block;padding:14px 16px;margin:0 0 12px;border:1px solid #e3e3e8;border-radius:10px;color:inherit;text-decoration:none}.card:hover{border-color:#1a5fd0}.card h3{margin:0 0 6px;font-size:1.08rem;line-height:1.4}.card p{margin:0;color:#444}.meta{font-size:.82rem;color:#888;margin-top:6px}.orig{display:block;padding:12px 14px;margin:0 0 18px;background:#eef3fc;border-radius:10px;font-weight:600;word-break:break-all}.sum{padding:12px 14px;border-left:3px solid #1a5fd0;background:#f6f6f8;margin:0 0 20px}article img{max-width:100%;height:auto}article pre{overflow:auto;background:#f4f4f6;padding:10px}article p pre{display:inline;padding:1px 4px}article table{display:block;overflow:auto}.video{position:relative;padding-top:56.25%}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.note{color:#888;font-size:.9rem}@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}.card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}article pre{background:#1e1e22}}</style><p><a href=../index.html>← 목록</a></p><a class=orig href="https://news.hada.io/topic?id=39253" target=_blank rel=noopener>🔗 원문 보기 · news.hada.io/topic</a><h1>오픈AI &#x27;GPT-Live-1.2&#x27; — 영상까지 실시간으로 처리하는 전이중 음성 모델</h1><p class=meta>전이중 비디오를 지원하는 GPT-Live-1.2</p><p class=meta>GeekNews · 2026-12-19</p><div class=sum>한 사용자가 PS5용 MCP를 만들어 GPT Live 1.2에 연결해 게임 중 영상 스트림을 받고 조작까지 맡겼다고 소개한다. 댓글들은 &#x27;전이중 영상&#x27;이라는 표현이 모델이 영상을 보내는 기능을 뜻하지 않아 오해를 부른다고 지적한다. 또한 최신 모델은 이전 음성 모델보다 대화 깊이와 지연 시간, 안정성이 떨어진다는 체감 평가가 나왔다.</div><article><ul>
+      <li>직접 만든 PS5용 MCP 덕분에 게임 중 노트북을 꺼내지 않고도 에이전트에게 “이제 어디로 가야 해?” 같은 질문을 할 수 있었음. 기존에는 화면 녹화본에서 프레임을 추출하고, 의사결정 모델로 빠르게 대략적인 판단을 내린 뒤 필요할 때만 LLM을 호출하는 구조였음.
+방금 MCP에 GPT Live 1.2를 연결했더니 제대로 된 게임 동료가 생김. H.264 영상 스트림 전체를 받아보며 언제든 호출할 수 있고, USB 컨트롤러로 작동하는 Raspberry Pi Zero나 Remote Play를 통해 직접 게임을 조작할 수도 있음.
+덕분에 아이템 파밍이나 캐릭터를 마을로 복귀시키는 반복 작업은 자동으로 맡길 수 있게 됨. 정말 미래에 살고 있다는 게 실감 남.</li>
+      <li>기술은 인상적이지만, 이러면 게임을 하는 의미가 좀 사라지지 않나? 이 정도면 차라리 치트를 만들어 달라고 하면 되지 않을까?</li>
+      <li>좀 더 자세한 자료나 데모 영상이 있을까? 아들에게 보여주고 싶음.</li>
+      <li>구현 난이도가 궁금함. PS5를 루팅해야 하나? 아니면 최신 펌웨어가 설치된 PS5에서도 사용할 수 있나?</li>
+      <li>반복 작업을 자동화하려는 이유는 이해하지만, 어쩌면 게임 설계가 잘못됐다는 징후 아닐까? 시간 쓰는 방식도 좀 이상해 보임. 게임이 너무 지루해서 로봇에게 대신 시킨다면 대체 왜 그 게임을 하는 걸까?</li>
+      <li>전이중 영상(full-duplex video) 이라는 표현을 보고 사람처럼 생긴 아바타의 영상 스트림이 추가된 줄 알았음. 전이중 음성이면 봇도 말을 할 수 있는 것처럼 말임.</li>
+      <li>이 댓글을 보기 전까지 나도 그렇게 이해했는데, 원래 그 용어가 그런 뜻이기 때문임. 특히 Nuance Labs처럼 실제 전이중 시청각 모델을 보유하고 사용한다고 홍보하는 회사도 이미 있음.</li>
+      <li>잘못 이해한 게 아니라고 봄. 전이중은 송신과 수신을 동시에 할 수 있다는 뜻이므로, 전이중 영상이라면 영상을 동시에 송수신할 수 있어야 함. 이번 발표에는 모델이 영상을 보낸다는 내용이 전혀 없음.
+이래서 아무도 OpenAI를 신뢰하지 않는 것임.</li>
+      <li>기술적으로 궁금한데, 이게 OpenAI Skydive의 기반 기술인가? 아니면 REA 저장소들처럼 의사결정 모델을 사용하는 건가?</li>
+      <li>지난 1년 반 동안 OpenAI 음성 모델을 많이 테스트했는데, 최신 모델에서 성능 저하가 상당히 크게 느껴짐.
+주로 쓰는 기능은 공식 앱의 라이브 모드임. 초기 버전은 인터넷 검색도 안 되고 지연 시간도 더 길었지만, 대화는 훨씬 자연스러웠음. 사업상의 문제를 정리하려고 한 시간씩 대화하기도 했는데, 완벽한 답보다는 꼼꼼하게 내 이야기를 들어주는 러버덕이 필요했고 그 역할을 잘해줌.
+최신 모델은 웹을 탐색하고 여러 작업을 수행하며 복잡한 추론은 다른 모델에 위임할 수도 있지만, 초기 모델의 대화 깊이와 이해력이 크게 부족함.
+API 품질도 꽤 떨어짐. 지금 당장 Astra에 여러 모델에 동시에 서로 다른 질문을 던질 수 있는 웹페이지를 만들어 달라고 하고, 각 모델에 지정한 색상의 도형을 표시하는 도구를 줘보면 됨. 이 정도 기본 테스트에서도 GPT Live는 상당히 버벅이고 실수도 잦으며 지연 시간이 터무니없이 김.
+내가 놓친 게 있다면 알고 싶지만, 이걸로 실제 활용 사례를 만들어 고객에게 시연하기는 어렵겠음.</li>
+      <li>공식 앱에서는 내부적으로 모델이 astra-6.3과 상호작용한다는 점을 놓친 듯함. 제대로 구현했다면 그 정도 간단한 테스트에서는 실수가 나오지 않을 것임.</li>
+      <li>오늘 전까지는 음성 모드에서 작업을 위임할 때 Sol을 쓴 것으로 보이는데, Astra와 비교할 만한 수준은 아님.</li>
+      <li>이걸 전이중 영상이라고 부르면 오해를 불러일으킬 듯함. 영상을 보내면서 동시에 영상을 받는 건 아니니까.</li>
+      <li>OpenAI는 제품 전략을 좀 더 이해하기 쉽게 풀어낼 필요가 있음. 모델 자체는 아마 훌륭하겠지만, 누구를 위한 제품이고 어떤 문제를 해결하는지 전혀 모르겠음.</li>
+      <li>발표문 맨 위에 “실시간 영상은 단계별 안내, 선제적 피드백, 문자 번역 등에 특히 유용함. 예를 들어 조립 중인 가구에 카메라를 비추면 단계마다 실시간 안내를 받을 수 있고, 해외여행 중에는 거리의 표지판을 번역할 수 있음”이라고 적혀 있음.
+데모 영상에서도 실제로 각자 겪는 문제를 해결하는 모습을 보여주는데, 어떤 부분이 불분명한가?</li>
+      <li>또 하나의 API 상품으로 보임. AI로 시청각 콘텐츠를 세밀하게 분석할 수 있다면 유용하게 쓸 기업이 많을 것임. 늘 관건은 비용 대비 효과가 얼마나 되느냐임.</li>
+      <li>실시간 전화 상담 에이전트에 쓸 수 있음.</li>
+      <li>비전공자도 이해할 수 있게 홍보 영상에서 보여준 능력을 LLM이 어떻게 갖추는지 설명해 줄 수 있을까? 케이크 반죽이 너무 묽다는 걸 알아차리거나 머리카락을 자르는 올바른 순서를 아는 게 어떻게 가능한가?
+LLM은 결국 학습 데이터를 바탕으로 작동하는 것 아닌가? 케이크 반죽의 농도를 눈으로 판별하는 법이 학습 데이터에 어떻게 들어가는지 궁금함. 묽은 반죽과 되직한 반죽 등의 사진이나 영상이 실제로 학습 데이터에 들어 있었다는 건가?</li>
+      <li>모델이 뭘 할 수 있는지 제대로 깨닫기 전에는 다들 그런 의심을 거친다는 게 재미있음. 모델은 케이크 반죽의 적절한 농도도, 머리카락을 자르는 올바른 순서도 확실히 알고 있음.
+최신 Qwen 4를 내려받아 몇 가지 질문을 해보길 권함. 용량은 20GB밖에 안 됨. 인터넷 연결 수단은 전혀 주지 말고 모델의 매개변수에 내재된 지식에만 의존해 보면, 20GB짜리 파일이 얼마나 많은 걸 알고 있는지 깜짝 놀랄 것임. 온 세상의 지식이 담긴 셈임. 1980년대 뉴질랜드의 아주 작은 지역 부동산 시세처럼 잘 알려지지 않은 정보도 물어봤는데 놀랄 만큼 정확했음.
+진짜 비결은 전통적인 의미의 추론 능력임. 모델의 가중치 덕분에 서로 관련된 데이터에서 다른 사실을 상당히 정확하게 추론할 수 있음. 완벽하지는 않지만 놀라울 정도로 잘해냄.</li>
+      <li>YouTube에 케이크 만드는 영상이 얼마나 많은가? 학습할 데이터는 널려 있음.</li>
+      <li>매일 Instagram이나 TikTok에 올라오는 영상도 아마 전부 학습 데이터에 들어갈 것임. 확보할 수 있는 데이터를 모조리 수집하지 않을 거라고 가정할 이유가 있을까?</li>
+      <li>Gemini Live는 이미 1년 넘게 음성과 영상 기능을 모두 지원해 옴. Gemini 앱 안에서 사용할 수 있지만 버튼을 눌러 라이브 모드를 켜야 함.</li>
+      <li>게다가 머리카락을 어디서 잘라야 하는지, 자동차 차체 어디에 잭을 받쳐야 하는지 등을 알려주는 시각적 안내를 화면에 직접 표시해 줌.</li>
+      <li>멋진 기능이고 전이중 음성을 지원하는 멀티모달 모델인 건 맞지만, 전이중 영상은 아니지 않나?
+상대편에서 아바타나 시각화 화면 같은 걸 보여줄 줄 알았는데, 그것도 조만간 나오긴 할 듯함.</li>
+      <li>OpenAI 특유의 마케팅 용어일 뿐임. 영상을 입력으로 받아 “듣고, 말하고, 보는 일을 모두 동시에” 할 수 있는 전이중 대화 모드이지, 통상적인 의미의 전이중 영상, 즉 양방향 영상을 지원하는 건 아님.</li>
+      <li>정말 멋진 기능이지만 무료 Copilot에도 오래전부터 있었고, 몇 달 전 앱을 개편하면서 빠진 기능임.
+2025년 초여름에 뭔가 문제가 생겨서 Copilot과 영상 통화를 하며 해결한 적이 있음. 문제도 해결해 줬지만, 한쪽 발에 의료용 보행 부츠를 신고 있는 것까지 알아보고 빨리 낫길 바란다고 해준 게 정말 놀라웠음.</li>
+    </ul></article><hr><a class=orig href="https://news.hada.io/topic?id=39253" target=_blank rel=noopener>🔗 원문 보기 · news.hada.io/topic</a>

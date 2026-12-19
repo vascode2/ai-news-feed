@@ -211,5 +211,77 @@
   "title_ko": "Anthropic, 안전을 이유로 AI 연구를 제한하는가 — 아니면 경쟁사를 견제하려는 것인가?",
   "why": "AI 연구 접근 제한 정책과 업계 경쟁 구도를 다뤄 시장 판도 파악에 참고할 만하지만, 깊이 있는 기술 내용은 제한적임.",
   "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "57ecbe2aa7baa2cd": {
+  "id": "57ecbe2aa7baa2cd",
+  "source": "G뉴스 엔비디아",
+  "title": "엔비디아, 2027년 성장 제동 걸리나…AI 데이터센터 투자 전망 40% 급감 - 제민일보",
+  "summary": "엔비디아, 2027년 성장 제동 걸리나…AI 데이터센터 투자 전망 40% 급감 제민일보",
+  "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBaeWM1emVoeG11a0tTeEgxM2tZcG5OQXZ2UVQ0YTZTNlRTTTFtUDFBamlwaHhyVjZDVmU5TG1pWTNSakJxM1ZmZHU4aS1xNlRMSm41eXFpRkdZNWtpZktIQzJ1TTZfRkU?oc=5",
+  "ts": 1797717983,
+  "score": 7,
+  "title_ko": "엔비디아, 2027년 성장 제동 걸리나…AI 데이터센터 투자 전망 40% 급감 - 제민일보",
+  "why": "AI 데이터센터 투자 전망 변화로 반도체·AI 시장 흐름에 직접 영향을 주는 뉴스",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "bbc5bb7a87e2b81a": {
+  "id": "bbc5bb7a87e2b81a",
+  "source": "Simon Willison",
+  "title": "Quoting Maciej Cegłowski",
+  "summary": "There was a sharp divide between participants who used AI coding assistants in their work, and those who had only interacted with them in text. Anyone who wrote code or massaged data with AI help was completely persuaded that AI was a transformative technology, while participants in the humanities and social sciences were more inclined to dismiss AI as an overhyped engine for turning mass copyright violations into bad student writing. It was hard to argue across this code/text divide without sounding condescending or like a cult member. — Maciej Cegłowski , Notes From Atop the AI Summit Tags: maciej-ceglowski , coding-agents , generative-ai , ai , llms",
+  "link": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+  "ts": 1797717204,
+  "score": 6,
+  "title_ko": "Maciej Cegłowski 인용: AI 코딩 도구 사용자와 인문학 참여자의 인식 차이",
+  "why": "AI 코딩 도구를 실제로 써본 사람들의 체감 차이를 다뤄 실사용 관점에서 흥미로움",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "572ce1d186a2160f": {
+  "id": "572ce1d186a2160f",
+  "source": "G뉴스 AI",
+  "title": "오픈AI, 처음 접한 반도체 성능 97% 구현…28시간 만에 추론 코드 개발 - 제민일보",
+  "summary": "오픈AI, 처음 접한 반도체 성능 97% 구현…28시간 만에 추론 코드 개발 제민일보",
+  "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE16NUxJeEJxaVdzck9TNnNtUmt3OHB2VXVKNE81THNIV2x3WU12eHpLaXUyYm9sWEVwMEgwZjVZV19FV3BCaUZOWnQ5ZEFVSE1kY0R1eHViMjlZYVFEME1wUmNuV1FjS1k?oc=5",
+  "ts": 1797716693,
+  "score": 8,
+  "title_ko": "오픈AI, 처음 접한 반도체 성능 97% 구현…28시간 만에 추론 코드 개발 - 제민일보",
+  "why": "낯선 반도체에서 28시간 만에 추론 코드를 구현한 엔지니어링 성과로 기술 깊이가 있음",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "067a30193341ff44": {
+  "id": "067a30193341ff44",
+  "source": "GeekNews",
+  "title": "Google에서 AI 해석 가능성 팀을 3년간 이끌고 오늘 사임했습니다",
+  "summary": "Google에서 사임한 Neel Nanda 는 AI 발전 속도 가 지나치게 빠르다고 판단함 현재 추세로는 AI 안전성과 해석 가능성 문제를 제때 해결하기 어렵다고 봄 AI 개발 속도 를 늦추는 일이 시급하다고 판단함 동시에 AI 안전성 확보 에 더 속도를 내야 한다고 봄 앞으로는 시간을 확보하는 일 에 집중하기로 함 Google 사임과 AI 안전성에 대한 우려 Neel Nanda 는 Google에서 AI 해석 가능성(interpretability) 팀 을 3년간 이끌었으며 오늘 사임함 AI가 지나치게 빠르게 발전하고 있어 현재 추세로는 AI 안전성과 해석 가능성 문제 를 제때 해결하기 …",
+  "link": "https://news.hada.io/topic?id=39322&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1797712676,
+  "score": 6,
+  "title_ko": "Google에서 AI 해석 가능성 팀을 3년간 이끌고 오늘 사임했습니다",
+  "why": "AI 해석 가능성 분야의 핵심 인물 사임과 안전성 우려로 업계 흐름에 의미가 있음",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "6de8046f97afdbcd": {
+  "id": "6de8046f97afdbcd",
+  "source": "GeekNews",
+  "title": "Tell HN: Opus 5.5가 ‘생물학과 조금이라도 관련된’ 코드 작업을 전부 거부합니다",
+  "summary": "며칠 전부터 Opus 5.5 가 내 생물학 연구용 머신러닝 코드 작업을 전부 거부하고, 안전장치가 세션을 차단했다는 메시지와 Details: [bio] 만 표시함 소속 연구팀은 인간 혈액 세포 를 컴퓨터로 분석하고 자체 데이터로 딥러닝 모델을 정기적으로 학습시킴 분석 대상은 건강한 기증자의 정상 상태(steady-state) 데이터 뿐이라 생물안전 측면에서 차단할 이유가 없다고 봄 범용 생물정보학 도구 개발에 필요한 컴퓨팅 자원을 요청하는 연구비 신청서용 자료 조사에도 Opus 5.5가 실패함 Fable 5.2 는 아직 같은 작업을 수행할 수 있음 의생명 …",
+  "link": "https://news.hada.io/topic?id=39320&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1797709029,
+  "score": 6,
+  "title_ko": "Tell HN: Opus 5.5가 ‘생물학과 조금이라도 관련된’ 코드 작업을 전부 거부합니다",
+  "why": "AI 모델 안전장치가 실사용 연구 코드를 과도하게 차단하는 문제를 보여줘 실무 관점에서 유용함",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "3359e6438431ab9b": {
+  "id": "3359e6438431ab9b",
+  "source": "GeekNews",
+  "title": "Show GN: Insightshub - OpenDART, SEC, 한국은행 데이터를 한 화면에서 보는 주식/경제 대시보드",
+  "summary": "Insightshub는 여러 매체의 경제 뉴스를 같은 이슈끼리 묶어서, 요약과 호재 요인, 악재 요인, 관련 종목을 보여주는 웹 서비스입니다. 가입 없이 https://insightshub.app 에 접속하면 바로 실시간 속보 목록을 볼 수 있고, 이슈를 누르면 요약과 관련 종목이 나옵니다. 제가 직접 만들었습니다. 만든 이유 경제 뉴스를 보다 보면 같은 사건이 매체마다 따로 올라와서 같은 내용을 여러 번 읽게 됩니다. 그 뉴스가 내가 보는 종목에 어떤 영향인지는 다시 따로 찾아봐야 했습니다. 이슈 단위로 묶고 종목 영향을 바로 옆에 두면 이 과정 …",
+  "link": "https://news.hada.io/topic?id=39319&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1797707716,
+  "score": 8,
+  "title_ko": "Show GN: Insightshub - OpenDART, SEC, 한국은행 데이터를 한 화면에서 보는 주식/경제 대시보드",
+  "why": "개인이 만든 경제 뉴스 묶음·종목 영향 대시보드로 빌더 사례이자 관심 분야에 부합",
+  "stage1_by": "copilot·claude-haiku-5.5"
  }
 }

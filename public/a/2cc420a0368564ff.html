@@ -1,0 +1,87 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>LlamaIndex OCRia Nano 1.5: GPU 없이 CPU로 돌리는 3,200만 파라미터 문서 인식 모델</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;margin:auto;padding:16px;color:#222}a{color:#1a5fd0}h1{font-size:1.5rem}h2{font-size:1rem;color:#888;margin:28px 0 10px}.card{display:block;padding:14px 16px;margin:0 0 12px;border:1px solid #e3e3e8;border-radius:10px;color:inherit;text-decoration:none}.card:hover{border-color:#1a5fd0}.card h3{margin:0 0 6px;font-size:1.08rem;line-height:1.4}.card p{margin:0;color:#444}.meta{font-size:.82rem;color:#888;margin-top:6px}.orig{display:block;padding:12px 14px;margin:0 0 18px;background:#eef3fc;border-radius:10px;font-weight:600;word-break:break-all}.sum{padding:12px 14px;border-left:3px solid #1a5fd0;background:#f6f6f8;margin:0 0 20px}article img{max-width:100%;height:auto}article pre{overflow:auto;background:#f4f4f6;padding:10px}article p pre{display:inline;padding:1px 4px}article table{display:block;overflow:auto}.video{position:relative;padding-top:56.25%}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.note{color:#888;font-size:.9rem}@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}.card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}article pre{background:#1e1e22}}</style><p><a href=../index.html>← 목록</a></p><a class=orig href="https://huggingface.co/llamaindex/OCRia-nano" target=_blank rel=noopener>🔗 원문 보기 · huggingface.co/llamaindex/OCRia-nano</a><h1>LlamaIndex OCRia Nano 1.5: GPU 없이 CPU로 돌리는 3,200만 파라미터 문서 인식 모델</h1><p class=meta>LlamaIndex OCRia Nano 1.5 - GPU 없이 CPU에서 실행하는 3,200만 파라미터 문서 인식 모델</p><p class=meta>GeekNews · 2026-12-17 · <a href="https://news.hada.io/topic?id=39147" target=_blank rel=noopener>GeekNews 토론</a></p><div class=sum>LlamaIndex의 OCRia-nano-1.5는 CPU에서 실행되는 3,200만 파라미터 문서 파싱 모델 파이프라인으로, 텍스트 인식기와 표·레이아웃 모델(LayoutNet)을 결합했다. ParseBench-2에서 63.1, OmniParseBench에서 78.3의 정확도를 기록했으며, 이는 OCRia-nano-1.0보다 텍스트 기준 5~8점 높은 수치다. 16 vCPU 기계에서 초당 26페이지 이상을 처리하며, LiteParse를 통해 pip, npm, cargo로 설치해 사용한다.</div><article><p><a target="_blank" rel="noopener" href="https://huggingface.co/collections/llamaindex/ocria-1-parsing-models">The v1 family of our OCRia parsing models for converting documents into structured markdown and other representations. • 6 items • Updated  •  8</a></p><p>
+  <img src="https://huggingface.co/llamaindex/OCRia-nano/resolve/main/assets/llamaindex-logo.png" alt="LlamaIndex"/>
+</p><h1>OCRia-nano-1.5</h1><p>
+  <a target="_blank" rel="noopener" href="https://www.llamaindex.ai/blog/introducing-ocria-nano-1-5">Blog post</a> ·
+  <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.38018">Technical report</a> ·
+  <a target="_blank" rel="noopener" href="https://developers.llamaindex.ai/liteparse/guides/ocria-nano/">Docs</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/run-llama/liteparse">LiteParse</a> ·
+  <a target="_blank" rel="noopener" href="https://huggingface.co/llamaindex/OCRia-1">OCRia-1</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/run-llama/ParseBench">ParseBench</a>
+</p><p>OCRia-nano-1.5 is a 32M-parameter model pipeline for document parsing on CPU from <a target="_blank" rel="noopener" href="https://www.llamaindex.ai">LlamaIndex</a>.
+It pairs a detector–recognizer OCR stack with LayoutNet, a joint table and layout model, and it runs inside
+<a target="_blank" rel="noopener" href="https://github.com/run-llama/liteparse">LiteParse</a>, the open-source local document parser.</p><ul><li>Accuracy: 63.1 on <a target="_blank" rel="noopener" href="https://github.com/run-llama/ParseBench">ParseBench-2</a> and 78.3 on OmniParseBench. Compared
+with OCRia-nano-1.0, that is 5 to 8 points more on text across both benchmarks, 6 points more on ParseBench-2 tables,
+and nearly 11 points more on arXiv math pages in olmOCR-Bench. See <a target="_blank" rel="noopener" href="https://huggingface.co/llamaindex/OCRia-nano#benchmarks">Benchmarks</a>.</li><li>Speed: over 26 pages per second on a 16-vCPU machine, on CPU alone. See <a target="_blank" rel="noopener" href="https://huggingface.co/llamaindex/OCRia-nano#speed-and-cost">Speed and cost</a>.</li><li>Tables and layout: LayoutNet reads a 768×768 render of the page through an HGNetV2-B0 backbone to find tables, classify layout blocks (headings, lists, captions, page headers and footers) and set the reading order. An axial-attention head predicts each table's rows, columns, spanning headers and multi-line cells, including borderless grids.</li><li>Scripts: a router sends each text line to one of four recognizers: Latin, CJK, right-to-left (Arabic, Hebrew), and a world-script model for about 17 more scripts. The recognizers read 48 px text crops and were retrained on a broader multilingual data mix.</li><li>CPU runtime, everywhere LiteParse runs: the CLI, Python and Node.js on Linux, macOS and Windows, and the browser and edge runtimes through WebAssembly.</li></ul><blockquote>
+<p>These are the model files LiteParse runs; they are not a standalone model with its own inference script. LiteParse
+renders the page, runs the detector, router and recognizers, merges the OCR text with the PDF text layer, runs
+LayoutNet, and writes Markdown or JSON with bounding boxes. Use them through LiteParse (see <a target="_blank" rel="noopener" href="https://huggingface.co/llamaindex/OCRia-nano#quickstart">Quickstart</a>).</p>
+</blockquote><p>
+  <img src="https://huggingface.co/llamaindex/OCRia-nano/resolve/main/assets/benchmarks_1_5.png" alt="Overall scores on ParseBench-2, OmniParseBench and olmOCR-Bench for LiteParse with OCRia-nano-1.5 and 1.0 on CPU, and PaddleOCR-VL-1.8 and Granite-Docling-v2-500M on GPU"/>
+</p><p>Every example is a real document, parsed by LiteParse with OCRia-nano-1.5.</p><p>Several tables on one page, including spanning columns and multi-row headers, each with its grid reconstructed. The overlay shows the detected rows, columns and cells (a ParseBench-2 page, table score 0.99):</p><p>
+  <img src="https://huggingface.co/llamaindex/OCRia-nano/resolve/main/assets/tables_1_5.png" alt="Table structure on an insurance expense form: three tables with multi-level spanning headers, each cell outlined and labelled with its row and column index"/>
+</p><p>Text detection on degraded scans, a stained form and a handwritten letter, with every text line boxed (OmniParseBench pages, both passing every test):</p><p>
+  <img src="https://huggingface.co/llamaindex/OCRia-nano/resolve/main/assets/text_detection_1_5.png" alt="Text detection on a heavily stained immigration form and a scanned handwritten letter"/>
+</p><p>A multi-column document. LayoutNet labels each text block (headings, paragraphs, lists, page footers) and numbers them in reading order:</p><p>
+  <img src="https://huggingface.co/llamaindex/OCRia-nano/resolve/main/assets/layout_1_5.png" alt="LayoutNet on a two-column citizenship guide: 47 blocks labelled and numbered in reading order"/>
+</p><p>Install LiteParse (<pre>pip install liteparse</pre>, <pre>npm i -g @llamaindex/liteparse</pre> or <pre>cargo install liteparse</pre>), then pull
+the models once. <pre>lit models pull</pre> downloads this repository's files and ONNX Runtime and checks every file against
+its pinned sha256; after that, OCRia-nano-1.5 is LiteParse's OCR backend by default. LiteParse 2.23 and later run
+OCRia-nano-1.5; if you used OCRia-nano-1.0 before, run <pre>lit models pull ocria-nano</pre> again after upgrading.</p><pre><pre>lit models pull ocria-nano                    # once: about 60 MB of models, plus ONNX Runtime
+lit parse scan.pdf --format markdown          # OCR, tables and layout with OCRia-nano-1.5
+lit parse scan.pdf --ocr-backend tesseract    # force Tesseract for one run
+</pre></pre>
+
+<pre><pre>from liteparse import LiteParse, models
+
+models.pull("ocria-nano")
+result = LiteParse(ocr_backend="ocria-nano", output_format="markdown").parse("scan.pdf")
+print(result.text)
+</pre></pre>
+
+<pre><pre>import { LiteParse, models } from "@llamaindex/liteparse";
+
+await models.pull("ocria-nano");
+const result = await new LiteParse({ ocrBackend: "ocria-nano", outputFormat: "markdown" }).parse("scan.pdf");
+console.log(result.text);
+</pre></pre>
+
+<p>WASM and edge runtimes fully support OCRia-nano. You can also control which models download to minimize download sizes.</p><pre><pre>import init, { LiteParse, OcriaNano } from "@llamaindex/liteparse-wasm";
+await init();
+
+const ocria = await OcriaNano.fromUrl();   // or { scripts: ["latin"], layout: false } for about 7 MB of models
+const parser = LiteParse.withOcriaNano({ ocrEnabled: true, outputFormat: "markdown" }, ocria);
+const result = await parser.parse(pdfBytes);
+</pre></pre>
+
+<ul><li>PDFs, images and Office documents (through LiteParse's conversion)</li><li>Pages render at 250 DPI for OCR by default (<pre>--dpi</pre> changes it).</li><li>Language detection is automatic, the router in OCRia-nano picks a recognizer per line.</li></ul><p>LiteParse's Markdown, text or JSON. With OCRia-nano-1.5:</p><table><tr><th>Content</th><th>How it is written</th></tr><tr><td>Tables</td><td>Markdown tables, or HTML with <pre>colspan</pre> / <pre>rowspan</pre> for spanning cells</td>
+</tr><tr><td>Headings and lists</td><td>Markdown headings and list items, from LayoutNet's layout classes</td></tr><tr><td>Page headers and footers</td><td>removed from the Markdown by default, kept with <pre>--keep-headers-footers</pre></td>
+</tr><tr><td>Layout blocks</td><td>with <pre>--extract-blocks</pre>, JSON blocks (heading, paragraph, table, figure, ...) with boxes and links to their text items</td>
+</tr><tr><td>Words and lines</td><td>JSON text items with bounding boxes and OCR confidence</td></tr></table><table><tr><th>Model</th><th>File</th><th>Role</th><th>Parameters</th></tr><tr><td>Line detector</td><td><pre>det.onnx</pre></td>
+<td>segmentation map of text lines, RepVGG-style FPN</td><td>0.45M</td></tr><tr><td>Script router</td><td><pre>router.onnx</pre></td>
+<td>picks a recognizer per line crop, and detects upside-down lines</td><td>0.04M</td></tr><tr><td>Latin recognizer</td><td><pre>rec_latin.onnx</pre></td>
+<td>CTC over 48 px crops, int8, supports 818 characters</td><td>4.62M</td></tr><tr><td>World-script recognizer</td><td><pre>rec_world.onnx</pre></td>
+<td>CTC, about 17 scripts</td><td>10.61M</td></tr><tr><td>RTL recognizer</td><td><pre>rec_rtl.onnx</pre></td>
+<td>CTC, Arabic and Hebrew</td><td>4.43M</td></tr><tr><td>CJK recognizer</td><td><pre>rec_cjk.onnx</pre></td>
+<td>CTC, Chinese, Japanese and Korean</td><td>5.18M</td></tr><tr><td>Recognizers for x86 without VNNI</td><td><pre>rec_latin.u8.onnx</pre>, <pre>rec_world.u8.onnx</pre>, <pre>rec_rtl.u8.onnx</pre>, <pre>rec_cjk.u8.onnx</pre></td>
+<td>the same four recognizers with uint8 weights, identical output; LiteParse loads them on x86-64 CPUs without VNNI, where int8 weights lose accuracy to 16-bit saturation</td><td>(same)</td></tr><tr><td>LayoutNet</td><td><pre>tablenet.onnx</pre></td>
+<td>HGNetV2-B0 image backbone + 6-layer transformer over text units: table, layout-block and reading-order relations, 13 layout classes</td><td>6.28M</td></tr><tr><td>LayoutNet table grid head</td><td><pre>tablenet_axial.bin</pre></td>
+<td>axial-attention head: rows, columns, spanning headers and multi-line cells per table</td><td>0.43M</td></tr><tr><td>Total</td><td/><td/><td>32.0M</td></tr></table><p>The OCR stack is 25.3M parameters. LiteParse runs the ONNX models on ONNX Runtime natively and on
+<a target="_blank" rel="noopener" href="https://github.com/sonos/tract">tract</a> in WebAssembly.</p><p>We report every category rather than one overall score: parsers are good at different things. The two GPU vision-language models are 18–31x larger and are a reference point for what much larger models reach, not like-for-like competitors. Bold marks the best CPU score.</p><table><tr><th/><th>LiteParse + OCRia-nano-1.5</th><th>LiteParse + OCRia-nano-1.0</th><th>PaddleOCR-VL-1.8 (reference)</th><th>Granite-Docling-v2-500M (reference)</th></tr><tr><td>Runs on</td><td>CPU</td><td>CPU</td><td>GPU</td><td>GPU</td></tr><tr><td>Parameters</td><td>32M</td><td>8.2M</td><td>0.99B¹</td><td>577M</td></tr><tr><td>Size</td><td>55 MB</td><td>31 MB</td><td>2.05 GB¹</td><td>1.15 GB</td></tr><tr><td>ParseBench-2</td><td/><td/><td/><td/></tr><tr><td>overall</td><td>63.14</td><td>60.76</td><td>74.54</td><td>62.64</td></tr><tr><td>text</td><td>74.77</td><td>69.49</td><td>77.31</td><td>71.23</td></tr><tr><td>tables</td><td>67.74</td><td>61.42</td><td>80.79</td><td>67.89</td></tr><tr><td>layout</td><td>74.19</td><td>72.76</td><td>74.81</td><td>78.66</td></tr><tr><td>forms</td><td>73.96</td><td>72.77</td><td>74.33</td><td>79.41</td></tr><tr><td>formatting</td><td>84.67</td><td>84.99</td><td>79.60</td><td>77.35</td></tr><tr><td>charts</td><td>3.50</td><td>3.14</td><td>60.41</td><td>1.28</td></tr><tr><td>OmniParseBench</td><td/><td/><td/><td/></tr><tr><td>overall</td><td>78.31</td><td>74.06</td><td>84.25</td><td>72.51</td></tr><tr><td>text</td><td>65.41</td><td>57.23</td><td>72.41</td><td>58.67</td></tr><tr><td>tables</td><td>76.72</td><td>73.97</td><td>88.86</td><td>66.39</td></tr><tr><td>layout</td><td>92.80</td><td>90.97</td><td>91.47</td><td>92.47</td></tr><tr><td>olmOCR-Bench</td><td/><td/><td/><td/></tr><tr><td>overall</td><td>64.0</td><td>61.2</td><td>81.7</td><td>71.5</td></tr><tr><td>arxiv_math</td><td>64.5</td><td>53.7</td><td>84.3</td><td>60.5</td></tr><tr><td>baseline</td><td>99.7</td><td>99.5</td><td>99.6</td><td>97.2</td></tr><tr><td>headers_footers</td><td>88.7</td><td>87.8</td><td>95.8</td><td>89.6</td></tr><tr><td>long_tiny_text</td><td>81.7</td><td>76.9</td><td>81.4</td><td>76.7</td></tr><tr><td>multi_column</td><td>73.5</td><td>71.8</td><td>82.6</td><td>71.5</td></tr><tr><td>old_scans</td><td>28.1</td><td>25.7</td><td>48.9</td><td>35.4</td></tr><tr><td>old_scans_math²</td><td>0.0</td><td>0.0</td><td>75.5</td><td>62.4</td></tr><tr><td>table_tests</td><td>75.9</td><td>74.6</td><td>85.6</td><td>78.7</td></tr></table><p>¹ The full pipeline: a 0.96B VLM plus the PP-DocLayoutV4 layout model (~34M). ² LiteParse writes math as LaTeX by reading a PDF's embedded fonts. Scanned pages have no fonts to read, so it doesn't yet recognize math on scans.</p><p>Benchmarks: ParseBench-2 (dataset v2.11, parse-bench 2.2.4), OmniParseBench v1.10.11, olmOCR-Bench (olmocr 0.4.27).
+LiteParse was run with each benchmark's official adapter on a desktop CPU (<pre>parse-bench run liteparse_ocria_nano</pre>
+reproduces our ParseBench-2 row); the OCRia-nano-1.0 column is LiteParse 2.22, the release that shipped it. On
+ParseBench-2, the VLM scores are their official published outputs, re-scored on the same data; on OmniParseBench and
+olmOCR-Bench they were served on NVIDIA L4 GPUs with each benchmark's reference server. Failed pages count as zero:
+PaddleOCR-VL 2 and Granite-Docling 54 on OmniParseBench, Granite-Docling 36 on olmOCR-Bench.</p><p>Throughput on Modal CPU containers over 500 documents, half needing OCR and half born-digital:</p><table><tr><th>Modal container</th><th>Workers</th><th>Pages/s</th><th>$ per 1M pages</th></tr><tr><td>2 vCPU / 4 GiB</td><td>4</td><td>5.24</td><td>$6.70</td></tr><tr><td>4 vCPU / 8 GiB</td><td>8</td><td>12.28</td><td>$5.71</td></tr><tr><td>8 vCPU / 16 GiB</td><td>16</td><td>18.48</td><td>$7.59</td></tr><tr><td>16 vCPU / 32 GiB</td><td>32</td><td>26.40</td><td>$10.63</td></tr></table><p>The weights are released under the <a target="_blank" rel="noopener" href="https://huggingface.co/llamaindex/OCRia-nano/tree/main/LICENSE">OCRia-nano Model License</a>, based on the AI Pubs Open RAIL-M license:</p><ul><li>Free for research: academic and non-profit research, teaching, evaluation and benchmarking by anyone (including publishing the results), and internal R&amp;D that does not reach a product or production workflow.</li><li>Free for personal use, and for commercial use by organizations under $2M in annual revenue and under $2M in total funding.</li><li>Commercial license needed above those thresholds, and for any use in a document parsing, OCR or extraction product or service that competes with LlamaParse or LlamaCloud, whatever your size.</li></ul><p>Licensing: anyone interested in licensing OCRia-nano may contact LlamaIndex at
+<a target="_blank" rel="noopener" href="https://www.llamaindex.ai/contact">https://www.llamaindex.ai/contact</a>.</p><p>You own your outputs. <a target="_blank" rel="noopener" href="https://github.com/run-llama/liteparse">LiteParse</a>, which runs the models, is open source under
+the Apache License 2.0 and is not covered by this license; ONNX Runtime (MIT), which LiteParse downloads to run them,
+keeps its own license. See Attachment B of the license.</p><pre><pre>@misc{ocrianano1,
+      title={OCRia-nano-1: Fast, Accurate CPU Parsing with 8.1M Parameters}, 
+      author={Logan Markewich and Simon Suo},
+      year={2026},
+      eprint={2611.38018},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2611.38018}, 
+}
+</pre></pre>
+<ul><li>Downloads last month</li><li>66,538</li></ul></article><hr><a class=orig href="https://huggingface.co/llamaindex/OCRia-nano" target=_blank rel=noopener>🔗 원문 보기 · huggingface.co/llamaindex/OCRia-nano</a>

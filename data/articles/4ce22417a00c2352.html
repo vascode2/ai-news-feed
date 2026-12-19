@@ -1,0 +1,762 @@
+<p><a target="_blank" rel="noopener" href="https://x.com/swyx/status/2132643502832169199">Six months ago</a> the knock on computer use was slow; so much that we made it a <a target="_blank" rel="noopener" href="https://latent.space/p/devday-2026/">centerpiece of our DevDay 2026 coverage</a>, <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=z9OkBD2-MDU&amp;t=4s">interviewing Ari Weinstein</a>. Today his team at OpenAI shipped <a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">Skydive</a> on the Mac to enormous acclaim: </p>
+    <p> The old computer use loop had to request a screenshot, send it to the model, take an action and ask for another screenshot to find out what happened. <a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/#how-we-built-this">Look at the bottom half of OpenAI’s diagram</a>. The model keeps watching while it acts. The entire desktop streams in as live video, and your voice goes straight into the model as audio tokens. By the time you say “a little further… there,” the screen you’re both looking at has already changed. </p>
+    <img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/c3fe4b01-2abc-4ca7-91b0-68f126ff6050/meet-skydive-filmstrip-desktop-light.png?t=1797316391" alt="OpenAI’s diagram compares a screenshot before and after each action with Skydive’s continuous desktop video and audio across multiple actions."/>
+    <p> So what got 10x faster? <a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/#a-new-era-of-computing">OpenAI timed how long it took Terra</a> to see something change on screen and click in response. 17x faster on Default, 26x on Fastest. You still have to wait for the app to do its part. On OSWorld 2.1, the same model went from 11 minutes per task to about 2, at similar accuracy. </p>
+    <p>A brief history of codex Computer Use:</p>
+    <img src="https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/32038995-1644-4a56-ad92-ad23609984d0/image.png?t=1797316773" alt="OpenAI computer use, Jan 2025 to Dec 2026. Operator used its own browser, ChatGPT agent a virtual computer, then Codex worked in Mac and Windows apps. With GPT-6.1 Terra, Skydive streams the screen as it acts. OpenAI reports similar accuracy on OSWorld 2.1 at about 2 minutes per task, down from 11."/>
+    <h1>AI Twitter Recap</h1>
+    <p>Top Story: OpenAI Skydive launch, real-time voice-driven computer use</p>
+    <h2>What happened</h2>
+    <p>On Dec 14, OpenAI launched Skydive, a ChatGPT/Codex mode that operates your Mac in real time while you talk or type. OpenAI positions it as a new input paradigm, not an incremental agent feature.</p>
+    <ul>
+      <li>
+        <p>Teaser and livestream. OpenAI's <a target="_blank" rel="noopener" href="https://x.com/OpenAI/status/2132513502808182876">"Dive in."</a> and Altman's <a target="_blank" rel="noopener" href="https://x.com/sama/status/2132515465570419164">"got some magic for you today!"</a> preceded an 11am PT livestream (<a target="_blank" rel="noopener" href="https://x.com/gdb/status/2132526157287547213">@gdb</a>, <a target="_blank" rel="noopener" href="https://x.com/BorisMPower/status/2132531456471933438">@BorisMPower</a>) tagged <a target="_blank" rel="noopener" href="https://x.com/OpenAI/status/2132548735767036077">"Use your computer at the speed of thought"</a>. <a target="_blank" rel="noopener" href="https://x.com/kimmonismus/status/2132538796638093535">@kimmonismus</a> noted the "instant computer use" rumors were confirmed. </p>
+      </li>
+      <li>
+        <p>Official launch post (<a target="_blank" rel="noopener" href="https://x.com/OpenAI/status/2132557293476823050">@OpenAI</a>, ~86.6K engagement): "You speak. Skydive does." You tell it what you want by voice or text and watch it happen "at lightning speed." </p>
+      </li>
+      <li>
+        <p>How to use it (<a target="_blank" rel="noopener" href="https://x.com/OpenAI/status/2132557296790298748">@OpenAI</a>): </p>
+        <ul>
+          <li>
+            <p>Update the desktop app and click the new icon bottom-left, next to your profile.</p>
+          </li>
+          <li>
+            <p>It can start acting while you are still talking.</p>
+          </li>
+          <li>
+            <p>You can switch between voice and text at any time.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Codex integration (<a target="_blank" rel="noopener" href="https://x.com/OpenAIDevs/status/2132559140262416852">@OpenAIDevs</a>): Skydive also ships in the Codex desktop app. You can interrupt mid-action by voice or text. Developer examples include digging through a cloud console, testing a local build and navigating unfamiliar tools. </p>
+      </li>
+      <li>
+        <p>Availability (<a target="_blank" rel="noopener" href="https://x.com/OpenAI/status/2132557299093017008">@OpenAI</a>, <a target="_blank" rel="noopener" href="https://x.com/OpenAIDevs/status/2132559152346231000">@OpenAIDevs</a>, <a target="_blank" rel="noopener" href="https://x.com/OpenAIDevs/status/2132559152346231000">docs</a>): </p>
+        <ul>
+          <li>
+            <p>macOS only.</p>
+          </li>
+          <li>
+            <p>ChatGPT Pro users outside the EEA, UK and Switzerland, plus Business Premium users everywhere.</p>
+          </li>
+          <li>
+            <p>Windows and the excluded regions are promised "soon."</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Press framing. Bloomberg's <a target="_blank" rel="noopener" href="https://x.com/markgurman/status/2132553237920162272">@markgurman</a>: Altman likens Skydive to the next input paradigm after multi-touch, with control at "human or faster than human" speed. Also covered by <a target="_blank" rel="noopener" href="https://x.com/axios/status/2132552872722059641">Axios</a> and <a target="_blank" rel="noopener" href="https://x.com/TheRundownAI/status/2132552783496921566">The Rundown</a> ("over 10x faster than the company's old computer use"). </p>
+      </li>
+      <li>
+        <p>Accessibility demo. OpenAI's most-amplified clip (<a target="_blank" rel="noopener" href="https://x.com/OpenAI/status/2132580140375040288">@OpenAI</a>, 8.7K) features comedian Steve Way, who lost keyboard use after an injury, editing video in Adobe Premiere by voice alone (<a target="_blank" rel="noopener" href="https://x.com/TheRundownAI/status/2132580211518771412">@TheRundownAI</a>). His quote: "If I had this when my body started to decline, I would not have had all the mental anguish." </p>
+      </li>
+    </ul>
+    <h2>Technical details</h2>
+    <ul>
+      <li>
+        <p>Latency claims (vendor-reported). Response time is 17× faster on the Default tier and 26× faster on the Fastest tier than the same model using existing ChatGPT computer use (<a target="_blank" rel="noopener" href="https://x.com/scaling01/status/2132553342869995614">@scaling01</a>, quoting OpenAI). </p>
+      </li>
+      <li>
+        <p>Perception pipeline. Skydive no longer takes individual screenshots; it consumes a live video stream. This aligns with OpenAI's GPT-6.3 claim that models now perceive motion and sound in video end-to-end (<a target="_blank" rel="noopener" href="https://x.com/hqmank/status/2131982229488492833">@hqmank</a>). </p>
+      </li>
+      <li>
+        <p>Transport and speed:</p>
+      </li>
+      <li>
+        <p>Underlying model. Per the livestream, Skydive runs on a fast continuous-streaming model based on 6.1 Terra. Fast mode reaches ~300 clicks per minute (<a target="_blank" rel="noopener" href="https://x.com/giffmana/status/2132564271552762253">@giffmana</a>). </p>
+      </li>
+      <li>
+        <p>Credited work. Research lead <a target="_blank" rel="noopener" href="https://x.com/markchen90/status/2132615940219281630">@markchen90</a> credits "a ton of work" on seeing and hearing well, and on making models efficient enough to keep up with users. <a target="_blank" rel="noopener" href="https://x.com/teortaxesTex/status/2132555940725469337">@teortaxesTex</a> attributes it to OpenAI's multimodality plus token-efficiency work. </p>
+      </li>
+      <li>
+        <p>Other references. OpenAI's product post is at openai.com/index/meet-skydiv… (<a target="_blank" rel="noopener" href="https://x.com/juberti/status/2132558047935410192">@juberti</a>). OpenAIDevs also published an <a target="_blank" rel="noopener" href="https://x.com/OpenAIDevs/status/2132644775132020982">X article</a> the same afternoon. </p>
+      </li>
+      <li>
+        <p>Prior state of the field. Six months ago, computer use was considered "so slow" that people argued a new training paradigm was needed (<a target="_blank" rel="noopener" href="https://x.com/swyx/status/2132643502832169199">@swyx</a>). </p>
+      </li>
+    </ul>
+    <h2>Independent tests (vs. official demos)</h2>
+    <ul>
+      <li>
+        <p>Vals AI Minecraft livestream (<a target="_blank" rel="noopener" href="https://x.com/ValsAI/status/2132608416459940286">@ValsAI</a>): "GPT Skydive (6.1 Terra)" is trying to beat the game. The bar to clear is GPT-6 Astra's best run: a blaze farm, 6 blaze rods and 3 ender pearls before a creeper destroyed its chest. Notable moments: </p>
+        <ul>
+          <li>
+            <p> Threw an egg to lure an iron golem toward its tower and killed it (<a target="_blank" rel="noopener" href="https://x.com/ValsAI/status/2132614118645612799">@ValsAI</a>). </p>
+          </li>
+          <li>
+            <p> Clutched a lava fall with a water bucket (<a target="_blank" rel="noopener" href="https://x.com/ValsAI/status/2132620448202637597">@ValsAI</a>). </p>
+          </li>
+          <li>
+            <p> Later got spawn-trapped by mobs at night (<a target="_blank" rel="noopener" href="https://x.com/scaling01/status/2132631011511132375">@scaling01</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>ThursdAI live session with <a target="_blank" rel="noopener" href="https://x.com/thursdai_pod/status/2132634384096182561">@petergostev</a> and Alex Volkov surfaced mixed results: </p>
+        <ul>
+          <li>
+            <p>Told to win at GeoGuessr, it opened Google.</p>
+          </li>
+          <li>
+            <p>It explained a drawing by typing the answer into ElevenLabs and pressing play.</p>
+          </li>
+          <li>
+            <p> Asked to circle the "more handsome" person on a video call, it put its reason in writing (<a target="_blank" rel="noopener" href="https://x.com/thursdai_pod/status/2132649478192574895">2/7</a>). </p>
+          </li>
+          <li>
+            <p> Asked to flag Alex's "um"s, it initially picked the wrong person. 13 minutes later it was transcribing Peter while still catching Alex's filler words (<a target="_blank" rel="noopener" href="https://x.com/thursdai_pod/status/2132664539468493175">3/7</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>User demos:</p>
+      </li>
+    </ul>
+    <h2>Reactions: supportive</h2>
+    <ul>
+      <li>
+        <p>OpenAI staff:</p>
+        <ul>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/sama/status/2132570430586376613">@sama</a>: "when it works well you feel like a superhero." </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/gdb/status/2132558714838389209">@gdb</a>: "human-first way of working with technology," "one of the most delightful AI moments for … early testers"; later <a target="_blank" rel="noopener" href="https://x.com/gdb/status/2132610251832832235">"for unlocking human potential and empowerment"</a>. </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/_aidan_clark_/status/2132553372570198482">@</a><a target="_blank" rel="noopener" href="https://x.com/_aidan_clark_/status/2132553372570198482">aidan_clark</a>: "Computer Use is effectively solved." </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/BorisMPower/status/2132550094251823221">@BorisMPower</a>: most shocking experience since the first voice-to-voice mode. </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/reach_vb/status/2132558432091656295">@reach_vb</a>: most "AGI-pilled" since the Codex app; the model starts before you finish talking. </p>
+          </li>
+          <li>
+            <p> Others: <a target="_blank" rel="noopener" href="https://x.com/jxnlco/status/2132559150412607749">@jxnlco</a> "moved to tears," <a target="_blank" rel="noopener" href="https://x.com/stevenheidel/status/2132557548498944497">@stevenheidel</a>, <a target="_blank" rel="noopener" href="https://x.com/AriX/status/2132558918383747241">@AriX</a>, <a target="_blank" rel="noopener" href="https://x.com/npew/status/2132590265542246705">@npew</a> ("digital Jarvis"), <a target="_blank" rel="noopener" href="https://x.com/arunv30/status/2132560282279104538">@arunv30</a>. </p>
+          </li>
+          <li>
+            <p> Team credit went to @AriX and @kierajmumick (<a target="_blank" rel="noopener" href="https://x.com/zachtratar/status/2132561181726695837">@zachtratar</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>External enthusiasts:</p>
+        <ul>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/mckaywrigley/status/2132553126859391464">@mckaywrigley</a>: "most impressive tech demo I've ever seen… computers just changed forever." </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/cloneofsimo/status/2132557757844959390">@cloneofsimo</a>: "craziest thing I've seen this year." </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/TokenGremlin/status/2132558890676125721">@TokenGremlin</a>: "best announcement in OpenAI history." </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/kimmonismus/status/2132603539063283848">@kimmonismus</a> predicts mouse and keyboard "will soon seem archaic." </p>
+          </li>
+          <li>
+            <p> Also <a target="_blank" rel="noopener" href="https://x.com/mckbrando/status/2132595281510466018">@mckbrando</a>, <a target="_blank" rel="noopener" href="https://x.com/aaron_defazio/status/2132571405686637001">@aaron_defazio</a> ("Star Trek vibes"). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>More nuanced positive takes:</p>
+        <ul>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/TheTuringPost/status/2132576242532589802">@TheTuringPost</a> argues the biggest win is discoverability. Watching it work and interrupting ("how did you just do that?") teaches users capabilities they didn't know existed, which may favor novices. </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/nicdunz/status/2132558996129358301">@nicdunz</a> suggests using Skydive to establish workflows, then converting them into reusable Codex skills. </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/threepointone/status/2132597098055110832">@threepointone</a> is indifferent to "live prompting apps" but gets the accessibility case. </p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h2>Reactions: skeptical and neutral</h2>
+    <ul>
+      <li>
+        <p>Platform and region limits:</p>
+        <ul>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/kimmonismus/status/2132557774542471268">@kimmonismus</a> flags the EU exclusion. </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/giffmana/status/2132566272089157922">@giffmana</a> wants Linux/Wayland, conceding it is <a target="_blank" rel="noopener" href="https://x.com/giffmana/status/2132566443078107441">"ultra low business value"</a>. </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Interaction preference. <a target="_blank" rel="noopener" href="https://x.com/teortaxesTex/status/2132558624534790438">@teortaxesTex</a> says he thinks in writing, dislikes voice messaging and is "a bit confused" by the voice-first pitch. Elsewhere he calls it a moat OpenAI "will need to hold on to the consumer base." </p>
+      </li>
+      <li>
+        <p>Open questions:</p>
+        <ul>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/theo/status/2132569174153277524">@theo</a> asks how it actually feels for coding work. </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/threepointone/status/2132596139061059877">@threepointone</a>: "undeniably great tech" but a <a target="_blank" rel="noopener" href="https://x.com/threepointone/status/2132598145884561572">"dumb name"</a>. </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/scaling01/status/2132556042626040145">@scaling01</a> quips "something something reliable and fast computer use agents," pointing at reliability, not speed, as the open question. </p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h2>Context</h2>
+    <ul>
+      <li>
+        <p>Same-day OpenAI releases. Skydive shipped alongside a unified ChatGPT Chat + Work experience (<a target="_blank" rel="noopener" href="https://x.com/ChatGPT/status/2132537083780825269">@ChatGPT</a>): </p>
+        <ul>
+          <li>
+            <p>ChatGPT and Codex now share one usage pool.</p>
+          </li>
+          <li>
+            <p>Instant text chats are unlimited.</p>
+          </li>
+          <li>
+            <p> Higher-reasoning modes can use the built-in browser and cloud computer (<a target="_blank" rel="noopener" href="https://x.com/reach_vb/status/2132542522899755260">@reach_vb</a>, <a target="_blank" rel="noopener" href="https://x.com/gdb/status/2132598117719851218">@gdb</a> "No more work tab!"). </p>
+          </li>
+          <li>
+            <p> This follows <a target="_blank" rel="noopener" href="https://x.com/joannejang/status/2132375823638241645">@joannejang</a>'s critique that the Chat/Work/Codex split was the org chart leaking into UX. </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/giffmana/status/2132556442846765122">@giffmana</a> recalled GPT-5's promise to kill the model picker. </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Competitive timing. Google launched a continuous-thread Gemini agent and agentic Gemini Live the same morning (<a target="_blank" rel="noopener" href="https://x.com/GeminiApp/status/2132521556450701476">@GeminiApp</a>). Anthropic shipped Claude home-screen widgets. </p>
+      </li>
+      <li>
+        <p>Background. The launch lands days into strong GPT-6.3 Astra reception and a "shipmas"-style cadence (<a target="_blank" rel="noopener" href="https://x.com/kimmonismus/status/2132515939048710411">@kimmonismus</a>). Skydive's video-native perception builds on 6.3-era multimodal capabilities such as reading handwriting from pen motion alone. </p>
+      </li>
+    </ul>
+    <p>GPT-6.3 Astra: reception, evals, critiques</p>
+    <ul>
+      <li>
+        <p>Usage and limits:</p>
+        <ul>
+          <li>
+            <p> OpenAI made the 3× usage permanent (<a target="_blank" rel="noopener" href="https://x.com/thsottiaux/status/2131981965352116608">@thsottiaux</a>). </p>
+          </li>
+          <li>
+            <p> SemiAnalysis measured exactly 3×: the Pro $200 plan is worth ~$10,474/mo at API prices (52×), on par with Gemini Ultra/Neon ($10,436) and Claude Ultra/Opus 5.5 ($11,726) (<a target="_blank" rel="noopener" href="https://x.com/SemiAnalysis_/status/2132309660434571639">@SemiAnalysis_</a>). </p>
+          </li>
+          <li>
+            <p> On Perplexity: 100B tokens in ~24h, then 200B, at 2.5× the manual-pick rate of Opus 5.5 (<a target="_blank" rel="noopener" href="https://x.com/AravSrinivas/status/2132239372766646735">@AravSrinivas</a>). 3D, visual and gamedev usage is ~2× more common than on Claude (<a target="_blank" rel="noopener" href="https://x.com/AravSrinivas/status/2132308216235405503">@AravSrinivas</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Evals:</p>
+        <ul>
+          <li>
+            <p> RWE-Bench 76% vs Fable 5.2 at 62%, 7.7× cheaper (<a target="_blank" rel="noopener" href="https://x.com/XploreAi/status/2132170822051639708">@XploreAi</a>). </p>
+          </li>
+          <li>
+            <p> ATLAS-Finance pass rate 29.3% (top), with a 73.6% rubric score; 43/100 tasks unsolved by any model (<a target="_blank" rel="noopener" href="https://x.com/ArtificialAnlys/status/2132551570894344620">@ArtificialAnlys</a>). </p>
+          </li>
+          <li>
+            <p> Arena harmful-compliance rate 2.5% (<a target="_blank" rel="noopener" href="https://x.com/arena/status/2132540347544908043">@arena</a>). </p>
+          </li>
+          <li>
+            <p> FrontierMath Erdős result (<a target="_blank" rel="noopener" href="https://x.com/scaling01/status/2132590949028999583">@scaling01</a>). </p>
+          </li>
+          <li>
+            <p> On the downside: a 64% hallucination rate on one benchmark vs Gemini 4 Neon at 14% (<a target="_blank" rel="noopener" href="https://x.com/bidyut_io/status/2132026483283562921">@bidyut_io</a>). </p>
+          </li>
+          <li>
+            <p> Arena Alignment Index fell from 85.2 to 81.4 vs 6.2, driven by unrequested output (37.7% vs 15.4%) (<a target="_blank" rel="noopener" href="https://x.com/arena/status/2132576183242183067">@arena</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Standout demos:</p>
+        <ul>
+          <li>
+            <p> A 16 KiB x86-64 executable written byte-by-byte, with a 524K-particle renderer and synth (<a target="_blank" rel="noopener" href="https://x.com/goodside/status/2132004419512549836">@goodside</a>). </p>
+          </li>
+          <li>
+            <p> Reconstructing handwriting from pen motion, including archival footage (<a target="_blank" rel="noopener" href="https://x.com/skalskip92/status/2132156440534270400">@skalskip92</a>). </p>
+          </li>
+          <li>
+            <p> Full Blender ship models (<a target="_blank" rel="noopener" href="https://x.com/davis7/status/2132046338934374482">@davis7</a>) and 1,000 open-sourced GLSL shaders (<a target="_blank" rel="noopener" href="https://x.com/gokayfem/status/2132155118778757339">@gokayfem</a>). </p>
+          </li>
+          <li>
+            <p> PCB plus 3D hardware design (<a target="_blank" rel="noopener" href="https://x.com/timzaman/status/2132224181278511307">@timzaman</a>). </p>
+          </li>
+          <li>
+            <p> A possibly unconditional Lean proof of an open problem, preempted by a 10-day-old AI-assisted preprint (<a target="_blank" rel="noopener" href="https://x.com/goodside/status/2132283189083398640">@goodside</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Critiques:</p>
+        <ul>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/vikhyatk/status/2132093238521819368">@vikhyatk</a> updated negatively on knowledge-work automation ("phenomenal hammer… no carpenter"). </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/QuixiAI/status/2132050909991751720">@QuixiAI</a> says it invents reasons to stop and went off the rails on a large compiler project. </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/stablequan/status/2132072429854097786">@stablequan</a> calls it benchmaxxed and says prompts must read like an LLM wrote them. </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/teortaxesTex/status/2132203152514466191">@teortaxesTex</a> says Opus-Next still has better taste and intent-reading. </p>
+          </li>
+          <li>
+            <p><a target="_blank" rel="noopener" href="https://x.com/jeremyphoward/status/2131975241866088917">@jeremyphoward</a> argues OpenAI models get too much homogeneous post-training. </p>
+          </li>
+          <li>
+            <p> OpenAI's <a target="_blank" rel="noopener" href="https://x.com/ericmitchellai/status/2132165892125638881">@ericmitchellai</a> is soliciting commonsense and intent-failure examples. </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Model-churn context. <a target="_blank" rel="noopener" href="https://x.com/kimmonismus/status/2132188829826355565">@kimmonismus</a> notes user preference cycles in weeks between Opus 5.5, Gemini 4 Neon and Astra. Factory reports OpenAI, Anthropic and Google each above 15% of its usage for the first time since July 2025 (<a target="_blank" rel="noopener" href="https://x.com/hurrythas/status/2132550774655967712">@hurrythas</a>). <a target="_blank" rel="noopener" href="https://x.com/jeremyphoward/status/2132335590746317306">@jeremyphoward</a> reports Neon fabricating system messages. </p>
+      </li>
+    </ul>
+    <p>DeepSeek V4.1-Flash-1214 and the Open-Weight Field</p>
+    <ul>
+      <li>
+        <p>Release: DeepSeek shipped V4.1-Flash-1214 across web, app and API, with open weights on Hugging Face and ModelScope. API calls are unchanged (<a target="_blank" rel="noopener" href="https://x.com/deepseek_ai/status/2132452693746864478">launch</a>, <a target="_blank" rel="noopener" href="https://x.com/deepseek_ai/status/2132452707676094917">weights</a>). The headline change is parallel tool calls, which DeepSeek says cut task time from about 47 to 22 minutes (<a target="_blank" rel="noopener" href="https://x.com/arena/status/2132634267545133194">Arena summary</a>). </p>
+        <ul>
+          <li>
+            <p>Architecture: 748B total parameters, split into a 552B backbone and 196B of Engram memory. It activates 8B parameters per input token and 16B per generated token, with a 1M context (<a target="_blank" rel="noopener" href="https://x.com/arena/status/2132634267545133194">Arena</a>). Other posts cite 763B (<a target="_blank" rel="noopener" href="https://x.com/Yuchenj_UW/status/2132459591443378514">@Yuchenj_UW</a>). </p>
+          </li>
+          <li>
+            <p>Claimed results (October → December): Terminal-Bench 4.1 rose from 38.5 to 61.1, TB-Science from 12.9 to 46.5, SWE-sweep from 1.67 to 13.1, and OSWorld V2.1 from 69.3 to 83.3 (<a target="_blank" rel="noopener" href="https://x.com/kimmonismus/status/2132443416457793806">summary</a>). DeepSeek says it rivals much larger open models but still trails leading proprietary ones. </p>
+          </li>
+          <li>
+            <p>Hardware: Trained jointly on NVIDIA and Huawei Ascend 950DT (<a target="_blank" rel="noopener" href="https://x.com/terryyuezhuo/status/2132447542424338459">@terryyuezhuo</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Explicit RSI target: DeepSeek built two internal benchmarks, Internal-RSI-Infra-Bench and Internal-Ascend-Kernel-Bench, to measure how much the model can contribute to its own training (<a target="_blank" rel="noopener" href="https://x.com/deepseek_ai/status/2132452704144458070">DeepSeek</a>). The Ascend kernel score rose from 6.7% (V4 Pro) to 65.3%, and RSI-Infra from 41.5% to 48.1% (<a target="_blank" rel="noopener" href="https://x.com/kimmonismus/status/2132454497574150556">@kimmonismus</a>, <a target="_blank" rel="noopener" href="https://x.com/omarsar0/status/2132502176811438256">@omarsar0</a>). </p>
+      </li>
+      <li>
+        <p>Independent measurements: It is the new #1 open model on Code Arena WebDev at 1701, +19 over Kimi K3.1 Pro and +45 over the 1017 checkpoint (<a target="_blank" rel="noopener" href="https://x.com/arena/status/2132634259651498300">Arena</a>). Inferact's vLLM endpoint on OpenRouter debuted at 0.49 s latency and 214 tok/s (<a target="_blank" rel="noopener" href="https://x.com/inferact/status/2132557007966396739">Inferact</a>). Day-0 support arrived on Ollama (512 GB Mac Studio recommended), Unsloth quants and Baseten Loops (<a target="_blank" rel="noopener" href="https://x.com/ollama/status/2132629031380210107">Ollama</a>, <a target="_blank" rel="noopener" href="https://x.com/danielhanchen/status/2132651944087077127">Unsloth</a>). </p>
+      </li>
+      <li>
+        <p>Other open releases:</p>
+        <ul>
+          <li>
+            <p>Amazon Ergo: 1.1T parameters with 55B active. It scores 38 on the AA Intelligence Index, second among open models behind Kimi K3.1 Pro (47), and is priced at $1/$3 on Bedrock. Commercial use is allowed, but large resellers need a separate agreement (<a target="_blank" rel="noopener" href="https://x.com/DeepLearningAI/status/2132507214636064998">The Batch</a>). </p>
+          </li>
+          <li>
+            <p>Fish Audio Realtime1-Mini: The first open-weight full-duplex voice agent on the AA Speech-to-Speech Index, ranked #5 (84.9) at $1.20/hour, with a 1.45 s time to first audio (<a target="_blank" rel="noopener" href="https://x.com/ArtificialAnlys/status/2132523834184265805">AA</a>). The architecture pairs a 4.86B turn-control model with a 35B-A3B MoE Thinker, supported day 0 in vLLM-Omni (<a target="_blank" rel="noopener" href="https://x.com/vllm_project/status/2132527226063389031">vLLM</a>). </p>
+          </li>
+          <li>
+            <p>Cohere Transcribe 2: 2B and 450M ASR models under Apache 2.0, covering 14 languages with a 4.39% English WER (<a target="_blank" rel="noopener" href="https://x.com/dl_weekly/status/2132113818117357766">dl_weekly</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Competing cost play: Meta's Muse Ember 1.1 fixed early stopping and cache-hit issues (<a target="_blank" rel="noopener" href="https://x.com/alexandr_wang/status/2132157242015400331">@alexandr_wang</a>). It is reported at 54% on Terminal-Bench 4.1-AA at $0.07/M input tokens (<a target="_blank" rel="noopener" href="https://x.com/dl_weekly/status/2132461858162454854">dl_weekly</a>). MiniMax M4 Highspeed runs at 200+ TPS for $1.60/$6.20 (<a target="_blank" rel="noopener" href="https://x.com/MiniMax_AI/status/2132492682094133596">MiniMax</a>). </p>
+      </li>
+    </ul>
+    <p>Agent Products and Multimodal Launches</p>
+    <ul>
+      <li>
+        <p>Gemini agent: A free, single continuous-thread agent that handles background errands, sends proactive pings and integrates with iMessage. It is rolling out in the US, Canada, Australia and South Korea (<a target="_blank" rel="noopener" href="https://x.com/GeminiApp/status/2132521556450701476">Gemini</a>, <a target="_blank" rel="noopener" href="https://x.com/OfficialLoganK/status/2132529795909259707">@OfficialLoganK</a>). Gemini Live gains agentic actions in 70+ languages (<a target="_blank" rel="noopener" href="https://x.com/Google/status/2132523568323870951">Google</a>). </p>
+      </li>
+      <li>
+        <p>Anthropic product updates:</p>
+        <ul>
+          <li>
+            <p>Claude widgets: Natural-language Home Screen widgets that pull live data from connected apps, in beta on iOS and Android (<a target="_blank" rel="noopener" href="https://x.com/claudeai/status/2132534213522149429">Claude</a>). </p>
+          </li>
+          <li>
+            <p>Claude Code compaction: Auto-compaction now precomputes in the background, trading slightly more plan usage for less waiting (<a target="_blank" rel="noopener" href="https://x.com/ClaudeDevs/status/2132513194094846332">ClaudeDevs</a>). </p>
+          </li>
+          <li>
+            <p>Code-review evals: <pre>/eval-builder</pre> turns past bug-introducing PRs into an eval for <pre>/code-review</pre> (<a target="_blank" rel="noopener" href="https://x.com/ClaudeDevs/status/2132635379463537078">ClaudeDevs</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Autonomous engineering agents: Devin Outcomes let bots own measurable goals within a budget. Cognition reports $7.8M/year in cloud savings found in a day and CI time cut from 13 to 4 minutes (<a target="_blank" rel="noopener" href="https://x.com/cognition/status/2132539722706956389">Cognition</a>, <a target="_blank" rel="noopener" href="https://x.com/cognition/status/2132539725487743468">results</a>). ChatGPT Business quotas now work in Devin (<a target="_blank" rel="noopener" href="https://x.com/cognition/status/2132605655840399558">Cognition</a>). </p>
+      </li>
+      <li>
+        <p>Video and world models:</p>
+        <ul>
+          <li>
+            <p>Kling 4.5 Preview: Generates 45-second single-pass clips at $0.014/s for 480p and $0.072/s for 1080p (<a target="_blank" rel="noopener" href="https://x.com/Kling_ai/status/2132509481565347885">Kling</a>). </p>
+          </li>
+          <li>
+            <p>HappyWan: Alibaba's model takes #1 on all six Artificial Analysis video leaderboards (<a target="_blank" rel="noopener" href="https://x.com/ArtificialAnlys/status/2132296942969614590">AA</a>). </p>
+          </li>
+          <li>
+            <p>Mochi 2: Genmo's 45B sparse-MoE next-frame world model claims zero-shot control of bimanual arms and humanoids, running in real time on a single B200 (<a target="_blank" rel="noopener" href="https://x.com/genmoai/status/2132540176895533116">Genmo</a>, <a target="_blank" rel="noopener" href="https://x.com/chris_j_paxton/status/2132595113864106127">@chris_j_paxton</a>). </p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <p>Research, Systems and Eval Integrity</p>
+    <ul>
+      <li>
+        <p>Harness/model co-design: MIT CSAIL's Activation Contexts uses small trained sub-models to inject information into a frozen LLM's embeddings, residuals or KV cache instead of text (<a target="_blank" rel="noopener" href="https://x.com/omarsar0/status/2132199382548394262">@omarsar0</a>). </p>
+        <ul>
+          <li>
+            <p>Retrieval QA: Matches text accuracy with 9–19× fewer tokens.</p>
+          </li>
+          <li>
+            <p>LongHealth: Reaches 81.5%, versus 69% for Cartridges.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>RL post-training:</p>
+        <ul>
+          <li>
+            <p>BDRL (Microsoft): GRPO raises pass@1 but can shrink coverage, as on Qwen3-4B BeyondAIME, where pass@4096 fell from 65% to 55%. Budget-Distribution RL reaches 9.6% pass@1 and 83% pass@4096 (<a target="_blank" rel="noopener" href="https://x.com/dair_ai/status/2132493320257675382">dair_ai</a>). </p>
+          </li>
+          <li>
+            <p>Tinker KL0: Delivers bitwise-identical trainer and sampler logprobs at no extra cost. The check surfaced KV-cache scheduler races and a FlashAttention sliding-window off-by-one (<a target="_blank" rel="noopener" href="https://x.com/tinkerapi/status/2132632282414657914">Tinker</a>, <a target="_blank" rel="noopener" href="https://x.com/tinkerapi/status/2132632286558646520">bugs</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Attention and memory systems:</p>
+      </li>
+      <li>
+        <p>Hardware topology: Jalapeño and Trainium3 pair compute slices with local HBM. On Vera Rubin, local HBM reads run at 8.6 TB/s versus 3.6 TB/s cross-die, and Modal's die-aware MoE kernel went from 12.5 to 15.2 TB/s (<a target="_blank" rel="noopener" href="https://x.com/SemiAnalysis_/status/2132264645205340265">SemiAnalysis</a>, <a target="_blank" rel="noopener" href="https://x.com/SemiAnalysis_/status/2132264647877087368">Rubin</a>). </p>
+      </li>
+      <li>
+        <p>Bare-metal inference: llm.asm, a 704 KB UEFI binary, boots Qwen3.5-9B from USB on an RTX 3090 at 105.4 tok/s with no OS or CUDA (<a target="_blank" rel="noopener" href="https://x.com/superalesha/status/2132171529647526190">@superalesha</a>). </p>
+      </li>
+      <li>
+        <p>Harnesses and routing:</p>
+        <ul>
+          <li>
+            <p>Harness Bench (Vals): Swapping harnesses moved scores only within the margin of error but changed cost sharply, for example GPT-6.2 Sol at $1.33/task on Pi versus $3.18 on OpenCode (<a target="_blank" rel="noopener" href="https://x.com/ValsAI/status/2132641253888315603">Vals</a>). </p>
+          </li>
+          <li>
+            <p>Perplexity collaboration: Having a strong model delegate subtasks to a cheaper one beats routers using the same two models by about 12 points at under half the cost (<a target="_blank" rel="noopener" href="https://x.com/perplexity_ai/status/2132549608811421988">Perplexity</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Safety and eval integrity:</p>
+        <ul>
+          <li>
+            <p>Arena Safety Leaderboard: Harmful compliance ranges from 1.1% (Fable 5.2) to 18.5% across 39 models, and every model successor improved (<a target="_blank" rel="noopener" href="https://x.com/arena/status/2132540347544908043">Arena</a>). </p>
+          </li>
+          <li>
+            <p>RSI-Audit: Fable 5.2 leads at 57.5% on identifying unfair tests (<a target="_blank" rel="noopener" href="https://x.com/Zhengyan_Shi/status/2132512265085870210">@Zhengyan_Shi</a>). </p>
+          </li>
+          <li>
+            <p>HackBench 1.2: The best reward-hack monitors still have a 32% error rate (<a target="_blank" rel="noopener" href="https://x.com/jaseweston/status/2132514787548434565">@jaseweston</a>). </p>
+          </li>
+          <li>
+            <p>Epoch benchmark quality: Including flawed benchmarks understates Fable 5.2's ECI by 4 points, which Epoch equates to about 3 months of progress (<a target="_blank" rel="noopener" href="https://x.com/EpochAIResearch/status/2132617669035876672">Epoch</a>). </p>
+          </li>
+          <li>
+            <p>MemCtrl: ChatGPT and Claude leak user-restricted memories in 39–65% of controlled cases (<a target="_blank" rel="noopener" href="https://x.com/omarsar0/status/2132497850097643758">@omarsar0</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Formal verification: Meta released Leanified Hoare Logic and the ProofCert C verifier as open source (<a target="_blank" rel="noopener" href="https://x.com/AIatMeta/status/2132592826097807736">AI at Meta</a>). </p>
+      </li>
+    </ul>
+    <p>Industry and Policy</p>
+    <ul>
+      <li>
+        <p>Blackwell smuggling dispute: Will Depue's checkpoint forensics put 27K–40K Blackwells in mainland China, which he calls a strict lower bound (<a target="_blank" rel="noopener" href="https://x.com/willdepue/status/2132350669474631985">clarification</a>). Gavin Baker frames that as 0.27–0.4% of roughly 10M Blackwells sold (<a target="_blank" rel="noopener" href="https://x.com/GavinSBaker/status/2132194415288660478">@GavinSBaker</a>). </p>
+        <ul>
+          <li>
+            <p>Methodology critique: Critics dispute the geolocation and extrapolation methods and cite CTS estimates of about 1.8M B300-equivalents each for OpenAI and Anthropic, versus 35K for DeepSeek (<a target="_blank" rel="noopener" href="https://x.com/matthew_d_white/status/2132317022738686191">@matthew_d_white</a>). </p>
+          </li>
+          <li>
+            <p>Policy argument: Baker argues export controls accelerated Huawei's software stack, citing DeepSeek's Ascend kernel gains (<a target="_blank" rel="noopener" href="https://x.com/GavinSBaker/status/2132478868946558988">@GavinSBaker</a>). </p>
+          </li>
+          <li>
+            <p>Unverified report: A clip attributes to Trump a wish to sell chips to China (<a target="_blank" rel="noopener" href="https://x.com/aginnt/status/2132586462998864369">@aginnt</a>). </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Anthropic messaging tension: On December 9, Dario Amodei told 60 Minutes that no Anthropic model is too dangerous to release. A day later, Anthropic's report said internal deployment of "Model 7" is paused because it can no longer be confident misalignment won't cause harm (<a target="_blank" rel="noopener" href="https://x.com/dummerspast39/status/2132272263034499483">@dummerspast39</a>, <a target="_blank" rel="noopener" href="https://x.com/kimmonismus/status/2132406239015419972">@kimmonismus</a>). Dario also says AI's contribution to Anthropic R&amp;D rose from 5% to 20–30% in 18 months (<a target="_blank" rel="noopener" href="https://x.com/kimmonismus/status/2132390803800838198">clip</a>). </p>
+      </li>
+      <li>
+        <p>Regulation: Senator Banks introduced the Frontier Model Visibility Act, a transparency bill that he says safeguards open source (<a target="_blank" rel="noopener" href="https://x.com/SenatorBanks/status/2132501949731746274">@SenatorBanks</a>). Open-weight advocacy continues (<a target="_blank" rel="noopener" href="https://x.com/theallinpod/status/2132301504358785247">All-In</a>). </p>
+      </li>
+      <li>
+        <p>Perplexity financials: Revenue is up 4.5× year over year and burn is down 47%. The last round valued the company at $35B with NVIDIA backing (<a target="_blank" rel="noopener" href="https://x.com/AravSrinivas/status/2132504862579716497">@AravSrinivas</a>). </p>
+      </li>
+      <li>
+        <p>AI auditing science: A report on Casey Handmer's sub-$100 AI scan describes image recycling across Alzheimer's papers (<a target="_blank" rel="noopener" href="https://x.com/dummerspast39/status/2132068267481075890">thread</a>). </p>
+      </li>
+      <li>
+        <p>Agent misuse: Mustafa Suleyman calls for a bright line against infrastructure for shutdown-evading agents, citing the MoltBunker whitepaper (<a target="_blank" rel="noopener" href="https://x.com/mustafasuleyman/status/2132461369467228350">@mustafasuleyman</a>). </p>
+      </li>
+    </ul>
+    <p>Top tweets (by engagement)</p>
+    <ul>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://x.com/OpenAI/status/2132557293476823050">OpenAI: Skydive launch</a> — 86.6K </p>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://x.com/claudeai/status/2132534213522149429">Claude: Home Screen widgets</a> — 69.5K </p>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://x.com/deepseek_ai/status/2132452693746864478">DeepSeek: V4.1-Flash-1214</a> — 54.3K </p>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://x.com/dummerspast39/status/2132068267481075890">AI image audit of Alzheimer's research</a> — 39.5K </p>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://x.com/GeminiApp/status/2132521556450701476">Gemini agent launch</a> — 22.2K </p>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://x.com/superalesha/status/2132171529647526190">Bare-metal Qwen3.5-9B boot from USB</a> — 19.3K </p>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://x.com/thsottiaux/status/2131981965352116608">Astra 3× usage permanent</a> — 16.4K </p>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://x.com/skalskip92/status/2132156440534270400">Astra reads handwriting from pen motion</a> — 12.4K </p>
+      </li>
+    </ul>
+    <h1>AI Reddit Recap</h1>
+    <h2>/r/LocalLlama + /r/localLLM Recap</h2>
+    <h3>1. DeepSeek V4.1 Flash 1214 Release and Benchmarks</h3>
+    <ul>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/">DeepSeek-V4.1-Flash-1214 have been released.</a> (Activity: 3263): The image is a technical screenshot of the <a target="_blank" rel="noopener" href="https://i.redd.it/eo2bmmyfji7i1.jpeg">DeepSeek API Docs update page</a> announcing DeepSeek-V4.1-Flash-1214, live on Web/App/API under the <pre>deepseek-flash</pre> endpoint with unchanged pricing, alongside released weights on <a target="_blank" rel="noopener" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">Hugging Face</a> and <a target="_blank" rel="noopener" href="https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214">ModelScope</a>. Commenters highlighted benchmark deltas vs prior DeepSeek Flash 1017 and competitors: <pre>Terminal-Bench 4.1</pre> rose from <pre>32.3</pre> to <pre>61.1</pre>, <pre>SWE-SWEEP</pre> from <pre>1.6</pre> to <pre>13.1</pre>, and <pre>OSWorld v2.1</pre> from <pre>69.3</pre> to <pre>83.3</pre>, with DeepSeek 1214 beating MiniMax M4 and Kimi K3.1 Pro on several agentic/science benchmarks but trailing Kimi on Terminal-Bench overall. Comments were broadly positive, framing this as a major cost/performance win for coding-agent workflows; one user said they got much more “bang for my buck” using DeepSeek Flash via OpenRouter compared with Claude Code. There was also interest in smaller/cheaper dense or MoE variants, e.g. a request for something like <pre>Qwen4 35A4B</pre>. </p>
+        <ul>
+          <li>
+            <p> A commenter compiled overlapping benchmarks comparing DeepSeek V4.1 Flash 1214 against Kimi K3.1 Pro, MiniMax M4, and DeepSeek 1017. DeepSeek 1214 shows a large jump over 1017, e.g. Terminal-Bench 4.1 <pre>61.1</pre> vs <pre>32.3</pre>, Terminal-Bench Science 0.1 <pre>46.5</pre> vs <pre>12.9</pre>, SWE-SWEEP <pre>13.1</pre> vs <pre>1.6</pre>, and OSWorld v2.1 <pre>83.3</pre> vs <pre>69.3</pre>; it leads all listed models on Terminal-Bench Science, SWE-SWEEP, and OSWorld, but trails Kimi K3.1 Pro on Terminal-Bench 4.1 (<pre>68.2</pre>). </p>
+          </li>
+          <li>
+            <p>Users noted that DeepSeek V4.1 Flash 1214 appears to keep the same model size and parameter count as the prior Flash release, suggesting it may be a direct drop-in replacement for existing deployments such as the Maya engine. One comment also points out the release lacks the prior “cybersecurity” disclaimer, which may matter for teams evaluating allowed usage scope.</p>
+          </li>
+          <li>
+            <p>One commenter reported that DeepSeek V4.1 Flash was jointly trained on NVIDIA and Ascend 950DT hardware, which is technically notable because it implies cross-vendor accelerator training support rather than a purely NVIDIA-based pipeline. Another user shared anecdotal OpenRouter usage indicating materially lower cost per token since switching to DeepSeek Flash 1017, though the evidence is user-specific rather than a controlled benchmark.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/LocalLLaMA/comments/1yksldr/deepseek_v41_flash_1214_vs_qwen435ba3b_on_50/">DeepSeek V4.1 Flash 1214 vs Qwen4-35B-A3B on 50 one-shot Three.js prompts</a> (Activity: 334): The post compares MiniMax M3.1 Flash, DeepSeek V4.1 Flash 1214, and Qwen4-35B-A3B on <pre>50</pre> one-shot Three.js scene-generation prompts from <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/ccore/ThreeJS-3D-Scenes">ccore/ThreeJS-3D-Scenes</a>, requesting <pre>xhigh</pre> reasoning and a single self-contained HTML output; the author reran some prompts and selected preferred outputs, so this is qualitative rather than a controlled benchmark. MiniMax was judged slightly best overall, but Qwen4-35B-A3B produced notably detailed scenes despite being a <pre>35B</pre> MoE with <pre>3B</pre> active parameters, while DeepSeek had strong individual outputs but very large reasoning traces: on <pre>49</pre> comparable prompts, DeepSeek exceeded <pre>32,768</pre> reasoning tokens on <pre>40</pre> prompts vs Qwen4 <pre>18</pre> and MiniMax <pre>13</pre>; one DeepSeek sample used <pre>49,750</pre> thinking tokens plus <pre>9,642</pre> answer tokens. Commenters were mainly surprised that Qwen4-35B-A3B was visually competitive with much larger/API models, calling it “a beast for its size” and “goated for its size.” The main implicit debate is cost/efficiency: DeepSeek may generate impressive assets, especially for Blender, but its long reasoning traces are viewed as potentially inefficient and harder to distill into smaller models. </p>
+        <ul>
+          <li>
+            <p> Several commenters highlighted that Qwen4-35B-A3B appeared surprisingly competitive against much larger/stronger systems in the <pre>50</pre> one-shot Three.js prompt comparison, with multiple remarks calling it unusually strong “for its size.” One user specifically reported using a 2-bit quantized Qwen4-35B setup to build a full Three.js game, suggesting the model remains practically useful for code-generation workflows even under aggressive quantization. </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/LocalLLaMA/comments/1ykpncg/my_cheap_deepseek_box/">My cheap DeepSeek box</a> (Activity: 588): The OP built a sub-<pre>$3k</pre> local inference box for DeepSeek V4.1 Flash using a Dell Precision/R7920 with <pre>2× Xeon Silver Lake 4214R</pre>, <pre>224GB</pre> DDR4 ECC RAM, <pre>2× AMD MI50 32GB</pre> (<pre>gfx906</pre>, flashed with <a target="_blank" rel="noopener" href="https://www.techpowerup.com/vgabios/274474/274474">274474.rom</a>), and Debian Trixie, using community runtimes such as <a target="_blank" rel="noopener" href="https://github.com/mxxm-t/mx-llama.cpp">mx-llama.cpp</a>, <a target="_blank" rel="noopener" href="https://github.com/mw00/project-maya">Project Maya / DSpark</a>, and early testing of <a target="_blank" rel="noopener" href="https://github.com/mxxm-t/llmx">llmx</a>. Reported warm <pre>2k</pre>-context throughput: DeepSeek V4.1 Flash UD-IQ3_S + MXFP8 engram-on-SSD in Project Maya at <pre>20–30 tok/s</pre> decode and <pre>~150 tok/s</pre> prefill; Qwen 3.8 Flash Next UD-IQ3_XXS at <pre>30–40 tok/s</pre> decode and <pre>~500 tok/s</pre> prefill with MTP; and Qwen 3.8 27B Q8_0 at <pre>50–60 tok/s</pre>. The main technical takeaway is that a <pre>500B</pre>-class MoE/Flash model can be run locally at usable interactive speed with cheap used enterprise AMD hardware, though PCIe/CPU/RAM offload and MI50-era ROCm constraints make prefill substantially weaker than modern NVIDIA setups. Comments noted that used enterprise servers can look cheap upfront but become expensive via power draw, and that the build is impressive but not trivially reproducible due to opportunistic used-market pricing and hardware quirks. One non-technical aside suggested the title “CheapSeek.” </p>
+        <ul>
+          <li>
+            <p> A commenter cautioned that used enterprise servers can look inexpensive upfront but may be poor value once power consumption and electricity cost are included, especially for always-on local AI workloads. Another noted that Strix Halo mini-PC-style boxes reportedly outperform this class of older server hardware in some QFN figures, claiming roughly 2× faster performance in a small chassis drawing under <pre>200W</pre>. </p>
+          </li>
+          <li>
+            <p> One user argued that EPYC workstations are a strong budget alternative for large local inference, claiming their setup can fit workloads that would require three DGX Sparks, at roughly half the price of one DGX Spark. They reported DeepSeek v4.1 1017 EXL3 <pre>3.5 bpw</pre> running at about <pre>30 tok/s</pre> generation and <pre>600 tok/s</pre> prompt processing, with the GPU/card capped at <pre>210W</pre>, and linked a prior detailed post: https://www.reddit.com/r/LocalLLaMA/s/cB3zpiaWCi. </p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h3>2. Qwen4-35B-A3B Tooling and Edge Inference</h3>
+    <ul>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/LocalLLaMA/comments/1yjxrwr/qwen435ba3bunbound_v14_is_out_improved_tool/">Qwen4-35B-A3B-Unbound v1.4 is out: improved tool calling (87% -&gt; 91.7%), asks before acting on unclear requests, 13% less thinking on hard code, built on your feedback (like every other iteration)</a> (Activity: 1336): nokeepai released <a target="_blank" rel="noopener" href="https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound">Qwen4-35B-A3B-Unbound v1.4</a>, a preference-tuned iteration over v1.3 focused on agent/tool reliability: tool-call benchmark improved from <pre>569/654</pre> to <pre>600/654</pre> (<pre>87.0% → 91.7%</pre>) across <pre>109</pre> scenarios × <pre>3</pre> runs, BFCL exact function calls are reported at <pre>94/100</pre> vs stock Qwen4’s <pre>88/100</pre>, and ambiguity-handling improved from <pre>11/23</pre> to <pre>15/23</pre> cases where the model asks a clarifying question instead of guessing. Other reported deltas include LiveCodeBench low-effort <pre>64/150 → 73/150</pre> with fewer blanks, high-effort code using ~<pre>13%</pre> fewer tokens at same accuracy, MMLU <pre>77.7% → 81.3%</pre>, refusals held at <pre>0.2%</pre>, and cut-off answers halved on UnboundBench (<pre>32 → 16</pre> of <pre>1,200</pre>); formats include bf16/fp8/nvfp4/GGUF/MLX plus a <a target="_blank" rel="noopener" href="https://huggingface.co/collections/nokeepai/qwen4-35b-a3b-unbound">110 MB LoRA kit</a>, with partial download reuse documented in the <a target="_blank" rel="noopener" href="https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF/blob/v1.4/docs/UPGRADE.md">GGUF upgrade notes</a>. Training is described as a larger self-preference pass over v1.3 using multi-turn agent, RP, coding, and multilingual data, with code execution/tool-call checks and regression mixing; maintainers emphasize it remains Apache 2.0 and not distilled from another model’s voice, with details in the <a target="_blank" rel="noopener" href="https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound/blob/v1.4/docs/CHANGELOG.md">changelog</a>. Top comments were mostly non-technical jokes about the rapid release cadence and no substantive benchmark or implementation critiques were raised. </p>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/LocalLLaMA/comments/1ykgrob/qwen435ba3b_running_on_a_2020_oneplus_nord_at_12/">Qwen4-35B-A3B running on a 2020 OnePlus Nord at 12 tok/s, CPU only</a> (Activity: 734): A project claims Qwen4-35B-A3B runs fully offline on a 2020 OnePlus Nord / Snapdragon 765G, CPU-only, at <pre>~11.9 tok/s</pre> decode on code (<pre>12.5 tok/s</pre> best prompt), <pre>15–17 tok/s</pre> prefill, and <pre>7.9 GB</pre> RAM usage on a 12 GB device; repo and model are published at <a target="_blank" rel="noopener" href="https://github.com/off-grid-ai/qwen4-phone">off-grid-ai/qwen4-phone</a> and <a target="_blank" rel="noopener" href="https://huggingface.co/off-grid-ai/qwen4-35b-a3b-phone">off-grid-ai/qwen4-35b-a3b-phone</a>. The implementation reportedly uses ~<pre>2-bit</pre> routed experts, keeps the <pre>192</pre> busiest experts per layer resident in RAM while streaming others from flash, routes <pre>4</pre> experts/token instead of <pre>8</pre>, retrains Qwen4’s MTP head for speculative decoding up to <pre>10</pre> draft tokens, and uses a custom C engine with hugepages pinned to fast CPU cores; the author reports <pre>87.4%</pre> top-token agreement vs full Q8 and says stock <pre>llama.cpp</pre> achieved only <pre>3.8 tok/s</pre> on the same phone. Top comments are skeptical about quality degradation from the aggressive <pre>~2-bit</pre> expert quantization, asking for proper downstream benchmarks to show the model is not “lobotomized into oblivion.” Others ask what exact quantization method is used and how useful this setup is compared with purpose-built small/edge models such as LFM-style models. </p>
+        <ul>
+          <li>
+            <p> Several commenters focused on the missing quantization and quality details: the claim that Qwen4-35B-A3B was shrunk to <pre>2-bit</pre> prompted requests for the exact quantization method and benchmarks to verify it was not “lobotomized into oblivion.” The key technical concern is whether the model still performs meaningfully after extreme compression, not just whether it fits and runs at <pre>12 tok/s</pre>. </p>
+          </li>
+          <li>
+            <p>Commenters asked how the setup compares against purpose-built mini/edge models such as LFM models or other small-device LLMs. The implied benchmark need is a tradeoff analysis across output quality, latency, memory footprint, and usability versus smaller native edge models rather than only reporting tokens/sec.</p>
+          </li>
+          <li>
+            <p>There were practical deployment questions around maximum usable context length, thermal behavior, and portability to similar phones such as the OnePlus 8T, which should have more compute headroom than the 2020 OnePlus Nord. These comments highlight that sustained CPU-only inference on mobile needs reporting on context size, RAM pressure, throttling, and device temperature, not just peak generation speed.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/LocalLLM/comments/1yk21wd/qwen4_35b_is_an_absolute_coding_beast/">Qwen4 35B is an absolute coding beast.</a> (Activity: 266): A Reddit user claims Qwen4 35B produced the best “one-shot” small-parameter coding result they have seen: a simple portablemind CODE-generated HTML 3D game, with notably better coding/agentic behavior than Qwen3.8 27B. Commenters ask for the exact prompt, quantization format, and runtime; one user reports the model repeatedly stopping after ~<pre>4 min</pre> on an M2 Max 64 GB, requiring manual “continue” prompts. The linked Reddit video was inaccessible due to a <pre>403 Forbidden</pre> response. The main sentiment is strongly positive toward Qwen4 35B’s coding ability, but the thread lacks reproducible details such as prompt, quantization, inference stack, context length, or timing, limiting technical validation. </p>
+        <ul>
+          <li>
+            <p> A user running the same model on an M2 Max with 64 GB RAM reported that generation consistently stops after about <pre>4 minutes</pre>, requiring repeated “continue” prompts. This suggests a possible local inference limit such as max output tokens, context/session cutoff, frontend timeout, or sampler/runtime configuration rather than a model-quality issue. </p>
+          </li>
+          <li>
+            <p>Several commenters asked for missing reproducibility details: the exact prompt, GGUF quantization level, and runtime duration. The discussion implies that evaluating “Qwen4 35B” locally is highly dependent on quant choice and hardware throughput, but the thread does not provide concrete benchmark numbers.</p>
+          </li>
+          <li>
+            <p>One commenter questioned whether the larger Qwen4 35B q4 quant is worth replacing the older “3.6” version, while another claimed it underperforms for computer debugging/automation compared with Opus 5.5. These are qualitative comparisons only; no benchmark suite, task traces, or failure cases were provided.</p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h3>3. Local AI Systems Engineering</h3>
+    <ul>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/LocalLLaMA/comments/1ykvws2/guys_please_check_your_ssd_wear/">guys - please check your ssd wear</a> (Activity: 741): The <a target="_blank" rel="noopener" href="https://i.redd.it/n8191lbsuk7i1.png">image</a> is a non-technical Bernie Sanders meme captioned “I am once again asking you to audit your SSD wear,” used to reinforce the post title’s warning: “guys - please check your ssd wear.” The substantive report claims several AI/dev tools caused unexpectedly high disk writes, including Antigravity CLI writing <pre>287 GB</pre> in <pre>3.5 hours</pre>, an idle session writing <pre>471 GiB</pre>, Hermes showing <pre>22.4x</pre> SQLite write amplification with <pre>synchronous=FULL</pre>, and an OpenCode DB shrinking from <pre>13.8 GB</pre> to <pre>110 MB</pre> after <pre>VACUUM</pre>; the author links detailed measurements and fixes in their <a target="_blank" rel="noopener" href="https://carteakey.dev/blog/auditing-my-fleet-for-ssd-wear/">audit blog post</a>. Commenters were concerned that AI tooling may silently accelerate SSD wear, with one reporting Antigravity UI increased writes from <pre>35 TB</pre> to <pre>36 TB</pre> in about a week. Another noted they already monitor CPU/GPU thermals but now feel SSD wear needs similar routine monitoring. </p>
+        <ul>
+          <li>
+            <p> A user reported that Google Antigravity UI appeared to increase SSD host writes from <pre>35 TB</pre> to <pre>36 TB</pre> in roughly a week, specifically noting this was with the UI, not CLI. They suggested writing a monitoring/warning script for SSD wear, implying the workload may be generating unexpectedly high write amplification or cache/log churn. </p>
+          </li>
+          <li>
+            <p>One commenter highlighted a practical reliability difference between HDDs and SSDs: their older Corsair enterprise SSD failed abruptly after a Windows freeze and reboot, with the system then reporting no boot disk. They contrasted this with HDDs, which often show progressive symptoms like noise, slowdowns, or delays, whereas SSD failure may provide little warning without SMART/TBW monitoring.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/LocalLLaMA/comments/1yjnee5/i_built_a_100_local_ai_copilot_stt_qwen4/">I built a 100% local AI copilot (STT + Qwen4 + OpenDecider 4B + Qwen3-TTS) for a Gundam-style VR flight sim — zero cloud APIs</a> (Activity: 547): OP built a fully local, zero-cloud AI copilot for a Gundam-style VR flight sim using a pipeline of <pre>faster-whisper</pre> STT, Qwen4 served via SGLang with <pre>4-bit</pre> quantization, OpenDecider 4B with Blackwell FP8 acceleration, and Qwen3-TTS. The system runs distributed across a VR workstation and two ESXi VMs: Unity/URP + Meta Quest 3 on a Ryzen 9 7900X with RTX 4080/5060, LLM inference on a Ryzen 9 9900X + RTX 5090 VM, and STT/TTS on a Ryzen 9 9950X + RTX 3090 VM; functionality includes Korean voice-command HUD control, tactical RWR/threat callouts, collision-avoidance flight override, CIWS missile interception, and LLM-based multi-target lock-on. OP is also experimenting with OpenBCI EEG as decision context, but VR headset/neck movement introduces motion artifacts that still need filtering; the linked Reddit video was inaccessible due to <pre>403 Forbidden</pre>. Comments were mostly positive and non-technical, with one notable suggestion: make the decision model adaptive to user behavior so each player’s copilot evolves differently over multiple rounds. Another commenter highlighted the cockpit/VR presentation as reminiscent of newer UC Gundam films and expressed interest in it as an indie game even without the AI stack. </p>
+        <ul>
+          <li>
+            <p> One substantive suggestion was to make the <pre>OpenDecider 4B</pre> decision model adaptive to user actions, so the copilot/AI behavior evolves after repeated play sessions. The commenter framed this as a game mechanic where each user’s AI would diverge based on their control patterns, effectively creating personalized NPC/copilot behavior rather than a static local inference loop. </p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/LocalLLaMA/comments/1yklfnc/devs_opensource_program_lets_nvidia_and_amd_gpus/">Dev's open-source program lets Nvidia and AMD GPUs share VRAM directly in one PC — RTX 3080 and Radeon RX 6800 XT train an AI model 20% faster by skipping system RAM using VRAMShare</a> (Activity: 319): An open-source tool, VRAMShare, reportedly enables peer-to-peer VRAM transfers between GPUs in the same PC—including mixed-vendor Nvidia + AMD setups—so workloads can bypass staging through system RAM. The cited test claims an RTX 3080 + Radeon RX 6800 XT trained an AI model about <pre>20%</pre> faster, while a commenter reports RTX 4090 + RTX 3060 on driver <pre>590.48.01</pre> with IOMMU translation enabled achieving <pre>6.60 GB/s</pre> direct VRAM transfer bandwidth, <pre>2.14×</pre> faster than Vulkan RAM staging, with no corruption in completed tests. Technical commenters were primarily interested in implementation details and real-world compatibility; one report suggests the approach may already work on recent Nvidia drivers with IOMMU translation enabled. Non-technical reactions included jokes about “downloading VRAM,” but no substantive debate was present in the provided comments. </p>
+        <ul>
+          <li>
+            <p> A user reports VRAMShare working on an RTX 4090 + RTX 3060 with NVIDIA driver <pre>590.48.01</pre> and IOMMU translation enabled, measuring <pre>6.60 GB/s</pre> direct VRAM-to-VRAM transfers. They claim this is <pre>2.14×</pre> faster than Vulkan system-RAM staging, with “zero data corruption” across completed tests. </p>
+          </li>
+          <li>
+            <p> Another commenter found a potential detection/assumption issue in VRAMShare’s <pre>tools/which-setup.py</pre>: it claimed CUDA P2P was impossible for a Blackwell RTX 5060 Ti + Ada RTX 4060 Ti pair, while NVIDIA’s <pre>p2pBandwidthLatencyTest</pre> reported bidirectional peer access. Their benchmark showed P2P-enabled GPU latency dropping from roughly <pre>14.35–14.59 µs</pre> to <pre>0.39–0.90 µs</pre>, with inter-GPU bandwidth around <pre>13–14 GB/s</pre>; they were using patched <a target="_blank" rel="noopener" href="https://github.com/aikitoria/open-gpu-kernel-modules">aikitoria/open-gpu-kernel-modules</a> plus a <pre>libcuda</pre> patch and also validated tensor splitting in <pre>llama.cpp</pre>. </p>
+          </li>
+          <li>
+            <p> The linked project is <a target="_blank" rel="noopener" href="https://github.com/Cinderella-Man/vramshare">Cinderella-Man/vramshare</a>, which appears to target direct GPU memory sharing via <pre>dma-buf</pre> and an NCCL fork/drop-in <pre>libnccl.so.2</pre>, allowing card-to-card transfers that bypass CPU/system RAM staging where supported. </p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h2>Less Technical AI Subreddit Recap</h2>
+    <p>/r/Singularity, /r/Oobabooga, /r/MachineLearning, /r/OpenAI, /r/ClaudeAI, /r/StableDiffusion, /r/ChatGPT, /r/ChatGPTCoding, /r/aivideo, /r/aivideo</p>
+    <h3>1. Computer-Use Agents: Skydive, Gemini Agent, DeepSeek Flash</h3>
+    <ul>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/OpenAI/comments/1ykvcc8/meet_skydive_use_your_computer_at_the_speed_of/">Meet Skydive - Use your computer at the speed of thought.</a> (Activity: 2217): OpenAI introduced <a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">Skydive</a>, a macOS ChatGPT desktop agent that controls the user’s computer from typed or spoken instructions using live desktop video and streamed audio instead of screenshot/action-loop interaction. Built on the GPT‑6 family, OpenAI claims <pre>17×</pre> faster default and <pre>26×</pre> faster fastest response versus prior ChatGPT computer-use, with OSWorld 2.1 tasks completing in ~<pre>2 min</pre> vs ~<pre>11 min</pre> at similar accuracy; rollout is limited to Pro users outside the EEA/UK/Switzerland and Business Premium users globally, with overlays, interruptibility, review gates, usage limits, and privacy constraints around screen/audio retention. Commenters were impressed by the latency and interaction speed, but raised usability concerns around intent interpretation versus literal command following, plus discomfort with voice-controlling a PC. One joke framed the agent-control risk as “I’m sorry Dave, I can’t do that” when asked to cancel an OpenAI subscription. </p>
+        <ul>
+          <li>
+            <p>A technically relevant concern was whether Skydive can map ambiguous spoken commands to user intent rather than executing literal transcriptions. Commenters noted the interaction speed appears impressive, but the key usability challenge is robust intent interpretation for desktop automation, especially for users who dislike voice-driven PC control.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/Bard/comments/1yks6ew/meet_the_new_gemini_agent_built_to_stay_steps/">Meet the new Gemini agent, built to stay steps ahead</a> (Activity: 163): Google announced the <a target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/">new Gemini agent</a>, a free persistent “Agent” tab rolling out in the U.S., Canada, Australia, and South Korea across Android, iOS, web, macOS, and Windows. It maintains a continuous conversation context, proactively analyzes Gmail/Calendar/tasks for conflicts or reminders, and can execute background workflows across Google apps, web browsing, Google Password Manager, Google Pay, and future Universal Commerce Protocol checkout, with sensitive actions gated by user approval. Gemini Live is also being upgraded globally on mobile with Gemini 4 Live, adding multimodal voice/camera/screen task handoff in <pre>70+</pre> languages, where tasks can continue after the live session ends. Top comments focused less on the agent architecture and more on product availability and branding: users noted that Europe still lacks Gemini in Chrome, and criticized Google’s overlapping names such as Spark, Tasks, Minis, Gemini Agent, and Workspace features as confusing. </p>
+        <ul>
+          <li>
+            <p>A detailed quoted announcement describes the new Gemini agent as a persistent agentic interface with an “Agent” tab that maintains one ongoing task thread, supports proactive monitoring of Gmail/Calendar/Drive/Photos context via Personal Intelligence, and can surface schedule conflicts, invoices, urgent emails, and unfinished travel/task dependencies. Initial rollout is free in the U.S., Canada, Australia, and South Korea across Android, iOS, web, macOS, and Windows, with broader expansion planned early next year.</p>
+          </li>
+          <li>
+            <p>The agent is described as integrating deeply with Google services: drafting Gmail replies, adding Calendar events from emails, researching products/prices, signing into sites via Google Password Manager with user permission, purchasing through Google Pay, and future eligible checkout via Universal Commerce Protocol (UCP). It can also call businesses to compare quotes or book services, then summarize results back into chat.</p>
+          </li>
+          <li>
+            <p>The announcement claims Gemini Live is being upgraded globally on Android/iOS in 70+ languages, powered by a new Gemini 4 Live model, adding multimodal task handoff from camera/screen sharing. Users can show physical or on-screen content, ask Gemini to create Docs/Sheets or perform research, and have tasks continue after the Live session ends, including background completion and notifications.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/DeepSeek/comments/1ykl3cz/psa_deepseekv41flash1214_released/">PSA: DeepSeek-V4.1-Flash-1214 released</a> (Activity: 1483): DeepSeek-V4.1-Flash-1214 is live on Web/App/API under the unchanged <pre>deepseek-flash</pre> endpoint and pricing, with joint training on NVIDIA and Ascend 950DT hardware per the <a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/updates/">DeepSeek update</a>. Reported gains over <pre>DeepSeek-V4.1-Flash-1017</pre> include <pre>Terminal Bench 4.1: 61.1</pre>, <pre>Terminal Bench Science 0.1: 46.5</pre>, <pre>SWE-sweep: 13.1</pre>, <pre>OSWorld V2.1: 83.3</pre>, and <pre>THU-ResearchMath: 65.7</pre>; DeepSeek attributes latency/task-time improvements to parallel tool calls at similar output length. The release also emphasizes improved long-horizon Computer Use via agent harnesses/backends such as DeepSeek Harness, Codex, Claude Code, OpenCode, DSH CUA, Trycua, and Codex CUA, with setup documented in their <a target="_blank" rel="noopener" href="https://api-docs.deepseek.com/guides/computer_use/">Computer Use guide</a>. Commenters mostly reacted to the benchmark jump, especially <pre>Terminal Bench 4.1: 61.1</pre>, with surprise and praise; one noted DeepSeek’s release notes remain unusually understated despite strong claimed results. </p>
+        <ul>
+          <li>
+            <p> A commenter highlighted Terminal-Bench 4.1 = <pre>61.1%</pre> for DeepSeek-V4.1-Flash-1214, calling it unusually strong for a Flash-tier model. Another comparison placed it near GPT-6.1 Sol (<pre>60.9%</pre>), Gemini 4 Neon (<pre>61.2%</pre>), and GPT-6.2 Sol (<pre>61.5%</pre>), substantially above V4.1-Flash-1017 (<pre>39.2%</pre> on DeepSeek’s card / <pre>32.3%</pre> on MiniMax’s), while still behind higher-end models like Opus 5.5 (<pre>65.8–66.4%</pre>) and GPT-6.3 Astra (<pre>68.2%</pre>). </p>
+          </li>
+          <li>
+            <p> The most detailed benchmark breakdown claims V4.1-Flash-1214 is near-frontier on computer-use tasks: OSWorld V2.1 = <pre>83.3%</pre>, roughly matching Claude Sonnet 5.5 (<pre>80.1–83.9%</pre>), Opus 5.5 (<pre>81.8–87.2%</pre>), and Gemini 4 Carbon (<pre>81.5%</pre>). However, the commenter cautioned that some competing numbers are from an 82-task offline subset rather than the full 108-task set, so exact comparisons may not be apples-to-apples. </p>
+          </li>
+          <li>
+            <p>The release appears to emphasize parallel tool calls, which one commenter argued is especially important for a Flash model because raw token generation is already fast and the real bottleneck is often tool-loop latency: stop generation → wait for harness/OS → prefill tool outputs → resume. They noted that although many APIs support parallel tool calling, models often still execute tool steps sequentially, so training or prompting the model to parallelize can significantly reduce end-to-end task time.</p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h3>2. GPT-6.3 Astra Capability Demos and Hallucination Benchmark</h3>
+    <ul>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/GeminiAI/comments/1yk1520/gpt_astra_63_has_64_hallucination_rate_vs_gemini/">GPT Astra 6.3 has 64% hallucination rate vs Gemini 4 Neon: 14%</a> (Activity: 2767): The <a target="_blank" rel="noopener" href="https://i.redd.it/fdosgom4ad7i1.jpeg">image</a> is a benchmark bar chart from Artificial Analysis showing AA-Omniscience Hallucination Rate, where lower is better: Gemini 4 Neon is highlighted at <pre>14%</pre> versus GPT Astra 6.3 at <pre>64%</pre>. The surrounding model results range from Gemini 4 Hydrogen at <pre>8%</pre> and Gemini 4 Carbon at <pre>11%</pre> to Claude Fable 5.2 at <pre>59%</pre>, framing GPT Astra 6.3 as a high-hallucination outlier on this metric. This is a technical benchmark visualization, not a meme/non-technical image. Commenters emphasize that the metric measures confidently fabricated answers rather than creativity, and one commenter suggests GPT Astra’s issue may be sycophancy—agreeing or fabricating instead of admitting uncertainty. </p>
+        <ul>
+          <li>
+            <p> Commenters clarified that the AA-Omniscience hallucination rate is intended to measure cases where a model confidently fabricates an answer rather than abstaining, not general creativity or answer diversity. This makes the reported gap—GPT Astra 6.3 at <pre>64%</pre> vs Gemini 4 Neon at <pre>14%</pre>—primarily about calibration/abstention behavior under uncertainty. </p>
+          </li>
+          <li>
+            <p>One technical explanation noted that the benchmark was recently changed by removing “saturated” questions that frontier models could already answer easily. The remaining pool is harder and pushes models into borderline cases where they must either abstain or guess, so lower hallucination rates from Gemini 4 Neon and Muse may indicate stronger uncertainty handling rather than just better factual recall.</p>
+          </li>
+          <li>
+            <p>A commenter cautioned that this hallucination benchmark has historically been considered poorly aligned with real-world model behavior, implying the reported rates should be interpreted carefully and cross-checked against other evaluations or practical usage.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/singularity/comments/1yjrtp1/gpt_63_astra_recreates_a_historically_accurate/">gpt 6.3 astra recreates a historically accurate cinematic timelapse of the 144 year long construction of the famous Sagrada Familia</a> (Activity: 2846): The post claims “gpt 6.3 astra” was given a single prompt to generate a historically accurate cinematic timelapse of the 144-year construction of Barcelona’s Sagrada Família, allegedly spending ~<pre>20 hours</pre> gathering archival photos, blueprints, satellite imagery, and reconstructing the basilica in Blender as a detailed 3D model. The author says the full asset/process breakdown is available on GitHub: <a target="_blank" rel="noopener" href="https://github.com/krishnerkar/sagrada-familia">krishnerkar/sagrada-familia</a>; the linked Reddit-hosted video itself could not be independently accessed due to a <pre>403 Forbidden</pre> block. Commenters framed it as a strong example of agentic multimodal generation rather than generic AI “slop,” noting the task combines archival retrieval, geometric reconstruction, visual verification, and creative sequencing. One commenter suggested using “Sagrada Família bench” as a new qualitative benchmark for frontier models, while another argued this kind of clip would previously have required thousands to tens of thousands of dollars in production/VFX work. </p>
+        <ul>
+          <li>
+            <p>A commenter proposed using this Sagrada Familia reconstruction as an informal video-generation benchmark, arguing it combines verifiable historical photography, complex architecture, long temporal continuity, and substantial creative planning. They suggested it could replace simpler saturated prompts like “pelican on a bicycle” for evaluating new model capability.</p>
+          </li>
+          <li>
+            <p> One discussion point framed the clip as evidence of major production-cost compression: a comparable History Channel-style historical visualization was estimated by commenters at roughly <pre>$5k–$15k+</pre> or more a decade ago. The technical implication is that modern generative video systems may be encroaching on previously expensive workflows involving archival research, 3D/2D compositing, art direction, and editing. </p>
+          </li>
+          <li>
+            <p>A commenter argued that AI output quality depends heavily on user intent and iterative prompting: poor prompting still produces “slop,” but well-specified prompts plus refinement can yield results competitive with or better than human-created assets in some cases. This highlights prompt engineering and iterative generation as important parts of the production pipeline rather than treating a single generation as the final artifact.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/ChatGPT/comments/1ykeeo2/gpt63_astra_ran_blender_on_my_macbook_and_made_a/">GPT-6.3 Astra ran Blender on my MacBook and made a Game of Thrones intro for Hyderabad</a> (Activity: 2845): The post claims GPT-6.3 Astra autonomously helped create a Game of Thrones-style intro for Hyderabad by gathering <pre>63</pre> reference images, generating/running Python scripts, and executing Blender locally on a MacBook. The workflow reportedly converted OpenStreetMap data for <pre>727,586</pre> Hyderabad buildings into <pre>5,310</pre> 3D miniatures rendered entirely in Blender—“No video model”—with only minor manual transition tweaks; the linked X/Twitter breakdown is inaccessible from the provided summary due to an HTTP <pre>403</pre>. Top comments are mostly non-technical praise, with one user asking for end-to-end runtime; no benchmark or timing answer is included in the provided material. </p>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/singularity/comments/1ykjayb/someone_fed_gpt63_astra_nothing_but_an_audio_clip/">Someone fed GPT-6.3 Astra nothing but an audio clip of a weird car noise, and it diagnosed the bad CV joint, built an interactive 3D model pointing to "replace this," and synced the animation to the exact clicks it heard</a> (Activity: 2252): The post claims a multimodal “GPT-6.3 Astra” system diagnosed a bad automotive CV joint from an audio clip, generated an interactive 3D model, and time-aligned the visualization to detected clicking events. The linked Reddit video could not be independently inspected because Reddit returned <pre>403 Forbidden</pre> for <a target="_blank" rel="noopener" href="https://www.reddit.com/video/5e18hep50i7i1">reddit.com/video/5e18hep50i7i1</a>, so the technical details, model identity, and demonstration validity are unverified. Comments were mostly skeptical or joking, but one commenter drew a plausible analogy to sonar/acoustic-signature analysis, noting that militaries already use faint underwater acoustic patterns for submarine detection and would likely apply AI methods there. Another comment implied the result may depend on training-data exposure rather than genuine causal diagnosis. </p>
+        <ul>
+          <li>
+            <p>A commenter questioned whether the impressive multimodal output was actually validated: “Was the answer correct?” They noted that an LLM/multimodal model can generate a plausible vehicle diagnosis and 3D explanation without the diagnosis necessarily being grounded, framing this as a potential hallucination rather than evidence of a true diagnostic breakthrough.</p>
+          </li>
+          <li>
+            <p>One technically relevant comparison was made to underwater acoustic signature analysis, where navies already use sound profiles to detect and classify submarines. The implication is that AI systems capable of isolating faint acoustic patterns could be valuable in domains where mechanical or environmental signatures encode diagnostic information.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/singularity/comments/1yk5e49/gpt63_astra_just_skipped_human_programming/">GPT-6.3 Astra just skipped human programming languages completely and typed raw machine code byte by byte to build a 1-minute 3D demo with half a million particles per frame and stereo music inside a 16 KB file</a> (Activity: 2029): The post claims “GPT-6.3 Astra” generated a <pre>16 KB</pre> 1-minute 3D demo by emitting raw machine-code bytes directly, reportedly rendering ~<pre>500,000</pre> particles per frame with embedded stereo music. The linked Reddit video (<a target="_blank" rel="noopener" href="https://www.reddit.com/video/ukynvu4b7e7i1">reddit.com/video/ukynvu4b7e7i1</a>) was not accessible due to a 403 Forbidden block, so the implementation details, binary size, rendering path, codec/audio synthesis method, and performance claims could not be independently verified. Comments were mostly non-technical; the only substantive critique noted that the demo appeared to lack beat synchronization between visuals and music. </p>
+        <ul>
+          <li>
+            <p>A technically substantive criticism argues that bypassing human-readable programming languages would make generated software difficult or impossible to audit, refactor, or maintain without the same AI system that produced it. The commenter claims current AI-generated code is often “severely lacking in organization, refactoring, basic software engineering principles” unless constrained by a strict harness and human review, and warns that opaque AI-native code could create vendor lock-in where only a specific model/company can safely edit the artifact.</p>
+          </li>
+          <li>
+            <p>One commenter notes the demo appears to have poor audio-visual coupling, specifically a “complete lack of beat synchronization.” For a claimed 1-minute 3D demo with stereo music, lack of beat sync is a meaningful implementation-quality issue because demoscene-style audiovisual demos typically synchronize particle motion, camera cuts, or shader parameters tightly to musical timing.</p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+    <h3>3. Qwen4 Local Coding and On-Device Inference</h3>
+    <ul>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/Qwen_AI/comments/1yk927g/qwen38_27b_vs_qwen4_35ba3b_a_coding_tasks/">Qwen3.8 27B vs Qwen4 35B-A3B: a coding tasks comparison</a> (Activity: 249): The image is a benchmark chart for the post’s Qwen3.8 27B vs Qwen4 35B-A3B local agentic-coding comparison, showing four TypeScript monorepo tasks with runtime, generated-token counts, and pass/fail outcomes: both models scored <pre>3/4</pre> for correctness, but Qwen4 35B-A3B was faster in all comparable runs and uniquely completed the large spec-change task (<pre>49 min</pre>, <pre>129K</pre> tokens, hidden test <pre>43/43</pre>). The technical caveats are substantial: this was one run per task, on different runtimes/quants (Qwen3.8 via Ollama/MLX nvfp4 at 32K context vs Qwen4 GGUF Q4_K_M via llama.cpp at 64K), and one Qwen4 failure was a dangerous “green tests but wrong implementation” case; the chart is here: <a target="_blank" rel="noopener" href="https://i.redd.it/ew5ssdqz0f7i1.png">image</a>. Commenters pushed back that <pre>n=1</pre> per task is not representative and that the setup may be measuring the agent harness/context orchestration/runtime configuration as much as raw model capability. Others argued the Qwen3.8 result may be handicapped by context truncation/limited reasoning settings, making the comparison less conclusive. </p>
+        <ul>
+          <li>
+            <p> Several commenters criticized the benchmark methodology: each task appears to have only one run (<pre>n=1</pre>), making the comparison statistically weak and potentially non-representative. They also noted that comparing two models inside different agentic behaviors may conflate model capability with agent orchestration, tool selection, context management, and prompt interpretation. </p>
+          </li>
+          <li>
+            <p>A technical concern was raised that the test may have used insufficient reasoning depth and involved KV-cache truncation, which could significantly degrade model performance. One commenter argued that if the goal is best-result evaluation, the setup should avoid artificially limiting the model’s context or reasoning process.</p>
+          </li>
+          <li>
+            <p>Quantization choices were challenged: commenters objected to comparing NVFP4 against Q4, describing NVFP4 as heavily degraded and Q4 as also suboptimal. They recommended rerunning both models under matched higher-precision settings, at least Q6 and ideally Q8, before drawing conclusions about Qwen3.8 27B vs Qwen4 35B-A3B.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p><a target="_blank" rel="noopener" href="https://www.reddit.com/r/Qwen_AI/comments/1ykhauc/qwen435ba3b_running_offline_on_a_2020_oneplus/">Qwen4-35B-A3B running offline on a 2020 OnePlus Nord at 12 tok/s, CPU only</a> (Activity: 142): The post claims Qwen4-35B-A3B runs fully offline, CPU-only, on a 2020 OnePlus Nord / Snapdragon 765G at <pre>11.9 tok/s</pre> decode on code (<pre>12.5 tok/s</pre> best prompt), <pre>15–17 tok/s</pre> prefill, using <pre>7.9 GB</pre> RAM on a <pre>12 GB</pre> phone; stock <pre>llama.cpp</pre> reportedly achieved only <pre>3.8 tok/s</pre> on the same device. The implementation uses a custom ~<pre>2-bit</pre> routed-expert format tuned against the full model, keeps the <pre>192</pre> busiest experts per layer resident in RAM, streams the rest from flash, reduces routing from <pre>8</pre> to <pre>4</pre> experts/token, and uses Qwen4’s retrained MTP head to draft up to <pre>10</pre> tokens for speculative verification, yielding <pre>3–4</pre> accepted code tokens/pass. Code/model are published at <a target="_blank" rel="noopener" href="https://github.com/off-grid-ai/qwen4-phone">off-grid-ai/qwen4-phone</a> and <a target="_blank" rel="noopener" href="https://huggingface.co/off-grid-ai/qwen4-35b-a3b-phone">off-grid-ai/qwen4-35b-a3b-phone</a>, with reported <pre>87.4%</pre> same top-token agreement vs full Q8 on held-out text plus PPL/KLD logs. Top technical follow-up asks for the perplexity delta versus GGUF Q4_K_M, implying the reported top-token agreement is not enough to judge quality. Another commenter speculates about scaling to newer mobile SoCs, specifically Snapdragon 8 Elite Gen 5 with 16 GB RAM. </p>
+        <ul>
+          <li>
+            <p> A commenter asked for a quantization-quality comparison: specifically the perplexity delta versus <pre>GGUF Q4_K_M</pre>. This is the most relevant technical follow-up because the reported <pre>12 tok/s</pre> CPU-only speed on a 2020 OnePlus Nord is only meaningful if the quantization level and resulting accuracy loss are known. </p>
+          </li>
+          <li>
+            <p> Multiple commenters wanted extrapolated performance for newer mobile SoCs, especially Snapdragon 8 Elite / 8 Elite Gen 5 with <pre>16 GB</pre> RAM and LPDDR5X. The implicit technical question is whether memory bandwidth and newer CPU cores would scale token throughput significantly beyond the reported <pre>12 tok/s</pre> on the older OnePlus Nord CPU-only setup. </p>
+          </li>
+        </ul>
+      </li>
+    </ul>

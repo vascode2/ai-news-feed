@@ -1,0 +1,424 @@
+<p>
+  <img src="https://github.com/saadkamal/opensky/raw/main/docs/social.png" alt="Opensky — Your computer, by voice. Open source. Use your ChatGPT plan, your own key or local AI."/>
+</p>
+    <p>Opensky is a free AI desktop agent for macOS, Windows and Linux. Tell it what to do by voice or text. It can open apps, point to buttons, click, scroll and type across windows. Sign in with ChatGPT, use your own API key, or <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/local.md">keep everything on your computer</a>. Voice works as soon as you install it on Mac and Windows.</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#download">Download Opensky</a> · <a target="_blank" rel="noopener" href="https://saadkamal.github.io/opensky/#demo">33-second demo</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#quick-start">Quick start</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#opensky-vs-openai-skydive">Compare with Skydive</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#frequently-asked-questions">FAQ</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/README.md">74 languages</a></p>
+    <p>📣 <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/ANNOUNCEMENT.md">Thank you, and where I want to take Opensky</a>. A note from Saad to everyone who’s using Opensky or helping to build it.</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/discussions">Community discussions</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/ROADMAP.md">Roadmap and where to help</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/PRODUCT.md">Product guide</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/design/SCREENS.md">Every screen</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/CONTRIBUTING.md">Contributing</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md">Security and privacy</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/GOVERNANCE.md">How decisions are made</a></p>
+    <p>
+  <img src="https://github.com/saadkamal/opensky/raw/main/docs/demo/opensky.gif" alt="Asked to pull up reviews for a pink camera, Opensky opens the review and spots that it covers the white version."/>
+</p>
+    <p>“Can you pull up the reviews?” I was shopping for a pink camera. Opensky found the only review and pointed out that it was for the white version. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#shopping-by-voice">How I recorded it</a>.</p>
+    <p>
+  <img>
+  </img><img>
+  </img><img>
+  </img><img>
+</img></p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/releases/tag/v0.9.4">Opensky 0.9.4</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/releases/download/v0.9.4/SHA256SUMS">SHA-256 checksums</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#build-from-source">Build from source</a></p>
+    <table>
+      <tr>
+        <th>Desktop</th>
+        <th>Download</th>
+        <th>First launch</th>
+      </tr>
+      <tr><td>macOS · Apple Silicon</td><td><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/releases/download/v0.9.4/Opensky-0.9.4-mac-arm64.dmg">Mac installer (.dmg)</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/releases/download/v0.9.4/Opensky-0.9.4-mac-arm64.zip">ZIP</a></td>
+<td>Open the DMG and drag Opensky to Applications.</td></tr>
+      <tr><td>Windows · x64</td><td><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/releases/download/v0.9.4/Opensky-0.9.4-win-x64-Setup.exe">Windows installer (.exe)</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/releases/download/v0.9.4/Opensky-0.9.4-win-x64.zip">ZIP</a></td>
+<td>Run Setup. For the ZIP, extract the whole folder and open <pre>Opensky.exe</pre>.</td>
+</tr>
+      <tr><td>Linux · x64</td><td><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/releases/download/v0.9.4/Opensky-0.9.4-linux-x64.AppImage">AppImage</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/releases/download/v0.9.4/Opensky-0.9.4-linux-x64.tar.gz">tar.gz</a></td>
+<td>Install the <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/linux.md">desktop tools</a> and make the AppImage executable. For tar.gz, extract it and run <pre>./opensky</pre>.</td>
+</tr>
+    </table>
+    <p dir="auto">The Mac and Windows downloads are signed. Apple also notarized the Mac app and disk image.</p>
+    <p dir="auto">Updating from 0.8.0 or earlier? Your AI, keys and settings stay. The app looks different and setup is new, so you may want to run Settings → More → Set up again. Leave Smart App Control enabled on Windows.</p>
+    <p>Try it without an account or API key. When setup asks you to choose an AI, press Decide later and finish. Type <pre>label Hello</pre> in the bar and press Enter. A label appears on your screen. Next, type <pre>open downloads</pre> to open your Downloads folder. Both commands run on your computer.</p>
+    <p>Voice is included on Mac and Windows. Setup asks for your microphone and tries it with you. By default, speech becomes text on your computer. With a live conversation, your voice goes to the AI you chose. Settings → Voice shows who hears you, so check it before you speak. If you said no to the microphone, open Settings → Access → Microphone. On Linux, <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/local.md#add-voice-with-whisper">add Whisper yourself</a> or let an AI that understands speech hear you.</p>
+    <p>Using Omarchy? Follow the <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/linux.md">Hyprland guide</a> to float the bar and bind shortcuts to show and stop it. Use one active display on Hyprland. X11 uses <pre>xdotool</pre>.</p>
+    <p>Using GNOME on Wayland? <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/linux.md#gnome-on-wayland">Set up the desktop portal</a>. Approve GNOME’s permission dialog when it opens.</p>
+    <p>Using niri or Sway? Try the <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/linux.md#niri-and-sway">experimental mode</a> for <pre>scroll</pre>, <pre>screenshot</pre>, <pre>open</pre> and <pre>label</pre> on one active display. Keyboard commands, voice and model requests are disabled.</p>
+    <p dir="auto">Opensky keeps itself up to date. Once a day, it gets new versions from GitHub in the background, about 130 to 190 MB each, and installs them when you quit. If you’d rather not wait, press Restart when the bar says an update is ready. It never restarts by itself. Before the first check, a message tells you about this and lets you turn it off. You can change it under Settings → More → Updates, or choose Check for updates there or in the menu bar or tray.</p>
+    <p dir="auto">On 0.9.0 or earlier, choose Check for updates once to get this. If you’re on Windows 0.6.0, quit Opensky from the tray and run the latest installer once.</p>
+    <p dir="auto">Keep the AppImage in a folder you can write to. The Windows ZIP, the Linux archive and an app that runs from the disk image can’t replace themselves, so Opensky shows you a link to the new version.</p>
+    <p dir="auto">Open Opensky and follow setup. It tries your microphone, helps you choose an AI, turns on what your computer needs to allow and lets you practice three short requests.</p>
+    <p>
+  <img src="https://github.com/saadkamal/opensky/raw/main/docs/screenshots/setup-ai.png" alt="Choose your AI: use ChatGPT, keep it on this Mac, use an API key or connect your own server"/>
+</p>
+    <table>
+      <tr>
+        <th>Choose</th>
+        <th>What it means</th>
+      </tr>
+      <tr>
+        <td>Use ChatGPT</td>
+        <td>Sign in with the account you have. Requests count toward your plan. Best for most people.</td>
+      </tr>
+      <tr>
+        <td>Keep it on this Mac or this PC</td>
+        <td>Private and free after one 1.9 GB download. Nothing you say or show leaves your computer. On Mac and Windows.</td>
+      </tr>
+      <tr>
+        <td>Use an API key</td>
+        <td>Paste a key from OpenAI, Google, OpenRouter, Vercel, DeepSeek or TrustedRouter. Opensky recognizes whose it is. You pay that company.</td>
+      </tr>
+      <tr>
+        <td>Connect your own server</td>
+        <td>Enter the address of Ollama, MonstarX Studio, LM Studio, vLLM, Azure OpenAI or anything else that speaks the OpenAI API.</td>
+      </tr>
+    </table>
+    <p><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#choose-a-connection">More about each one</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#what-does-it-cost">Costs</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#inside-opensky">Screenshots</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md#what-leaves-your-computer">What each company receives</a></p>
+    <p dir="auto">Press Ctrl + Space (⌃ Space on a Mac) or choose Ask Opensky from the menu bar or tray. It starts listening, so just talk. Or type, and it stops listening. Drag the bar to move it. Point at it to see the settings button. If another app already uses the shortcut, press a new one under Settings → Shortcut.</p>
+    <p>On Mac and Windows, choose Settings → More → Screen to share until you quit to use a second display. You can <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/commands.md#your-mouse-and-opensky">keep typing in another app</a> while Opensky reads the screen or presses a supported button.</p>
+    <p dir="auto">To have Opensky ready when you sign in, turn on Settings → Open at login. It starts quietly and waits for the shortcut. Starting at login doesn’t turn on the microphone or screen sharing, and Opensky doesn’t listen until you open the bar. To close it completely, choose Quit Opensky in the menu bar or tray.</p>
+    <p>To open Opensky from a fully closed state, use an OS launcher shortcut. On Windows and Mac, the Start menu or Applications folder already has Opensky; pin it or make a desktop shortcut if you want one. On Linux, see <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/linux.md#4-open-opensky-from-a-launcher">launcher shortcuts</a>. The Omarchy binding below runs <pre>opensky</pre> too.</p>
+    <p class="markdown-alert-title" dir="auto">Important</p>
+    <p>Press or say Stop to end what Opensky is doing. A live conversation shares your mic and the selected screen with that company, even when you’re silent. Opensky listens as soon as you open the bar, and stops when you hide it. On Mac and Windows, your speech is turned into text on your computer. A live conversation waits for you to press the microphone, unless you turn on Settings → Voice → Start listening when Opensky opens. Close private windows and watch each action. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md">What leaves your computer?</a></p>
+    <p>Where global shortcuts work, press Esc during a task to stop. Press it again within a second to hide the bar. On Hyprland, use the <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/packaging/omarchy/opensky.lua">stop shortcut</a> or run <pre>opensky --stop</pre>.</p>
+    <p>Try “point to the Search button.” Opensky checks the active window locally first. When it finds a matching control, it can point without sending a new screenshot to the model. For supported buttons, it can perform a requested click without moving your mouse. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/commands.md#how-opensky-checks-a-target">How targeting works</a></p>
+    <p>When does it ask first? Before it sends, buys, deletes, moves or records something, Opensky shows exactly what it’s about to do. Press or say Allow, or the other button. Paying and deleting need a click or a key. Prefer to approve every click and keystroke? Choose that under Settings → Ask before. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md#when-opensky-asks-first">What it asks about</a></p>
+    <p>Prefer to choose by number? On Mac, Windows or X11, type <pre>show numbers</pre> to label the controls in the active window. If the one you want has a 2 beside it, type <pre>click 2</pre> and check the preview before approving. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/commands.md#choose-a-control-by-number">Choose a control by number</a></p>
+    <p>Doing the same thing every day? <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/commands.md#save-and-replay-a-workflow">Save a workflow</a> to repeat a short sequence of local commands. For example, save the steps for searching a page, then tell Opensky what to find each time.</p>
+    <p>Want to use your mouse while it works? Go ahead. On Mac and Windows, Opensky shows its own blue pointer, and moving your mouse doesn’t stop it. Typing does, and so does Stop. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/commands.md#your-mouse-and-opensky">How it shares the mouse</a></p>
+    <p>
+  <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/es.md">Español</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/fr.md">Français</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/de.md">Deutsch</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/pt-BR.md">Português</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/ar.md">العربية</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/sw.md">Kiswahili</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/hi.md">हिन्दी</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/bn.md">বাংলা</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/zh.md">简体中文</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/ja.md">日本語</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/ko.md">한국어</a> ·
+  <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/README.md">All languages →</a>
+</p>
+    <p dir="auto">Onboarding, settings, and the main controls follow your operating system’s preferred language, with English as the fallback. The app includes English, Korean, Simplified Chinese and Traditional Chinese.</p>
+    <p>For Chinese, an explicit script (<pre>zh-Hans</pre> or <pre>zh-Hant</pre>) takes priority. Otherwise Taiwan, Hong Kong, and Macao use Traditional Chinese and other Chinese locales use Simplified Chinese.</p>
+    <p dir="auto">Settings → Voice → Language controls commands and replies independently. Changing the interface language does not change built-in command syntax or which languages a model understands.</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/languages/README.md">Read Opensky’s README in 74 languages</a>. Each guide covers installation, permissions, choosing a model, local voice control, latency, costs and troubleshooting. I kept the setting names in English so you can find them in the app.</p>
+    <p>Does a sentence sound awkward in your language? <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/discussions/176">Suggest a correction in a comment</a>. You can reply in your own language.</p>
+    <p dir="auto">Open Settings → Voice → Language. Leave it on Automatic to switch languages, or pick one for short voice commands and replies.</p>
+    <p>Try typing <pre>Desplázate hacia abajo</pre>, <pre>مرر للأسفل</pre>, <pre>Sogeza chini</pre> or <pre>向下滚动</pre> in Automatic mode. All four scroll down locally. More complex requests depend on your model. The speech model in the Mac and Windows apps understands many languages. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/benchmarks/whisper.md">See which commands it recognized and how long they took</a>.</p>
+    <p dir="auto">Both apps let you control your desktop by voice or text. With Opensky, you choose the model and whether it processes your screen and audio locally or in the cloud.</p>
+    <table>
+      <tr>
+        <th/>
+        <th>Opensky</th>
+        <th>OpenAI Skydive</th>
+      </tr>
+      <tr><td>Desktop</td><td><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#download">macOS, Windows and Linux downloads</a></td>
+<td>ChatGPT desktop app for macOS 26 or later</td></tr>
+      <tr><td>Access</td><td>Free under the <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/LICENSE">MIT license</a>. Built-in commands need no account. Hosted models can cost extra.</td>
+<td>Eligible ChatGPT Pro plans and Business Premium seats</td></tr>
+      <tr><td>Voice and screen</td><td><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/local.md">Speech on your computer</a>, screenshots on demand, or a live conversation with Gemini or OpenAI</td>
+<td>Live screen video and microphone audio in voice mode</td></tr>
+      <tr><td>Models</td><td><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#choose-a-connection">ChatGPT, Gemini, OpenAI Realtime, OpenRouter, TrustedRouter, local models and compatible APIs</a></td>
+<td>OpenAI models in ChatGPT</td></tr>
+    </table>
+    <p>Skydive availability varies by region. See <a target="_blank" rel="noopener" href="https://learn.chatgpt.com/docs/features/skydive">OpenAI’s access guide</a> and <a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">launch announcement</a> for the December 2026 details.</p>
+    <p><a target="_blank" rel="noopener" href="https://tokenstrom.com/posts/skydive-for-free-the-open-source-clones-compared-and-where-local-hits/">Tokenstrom’s comparison of open-source Skydive alternatives</a> recommends Opensky for Windows and Linux. You can <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#how-fast-is-it">check the latency measurements</a> and <a target="_blank" rel="noopener" href="https://saadkamal.github.io/opensky/inside-opensky/">inspect the test setup</a>.</p>
+    <p dir="auto">I asked Opensky to open Chrome, find a pink Instax Mini 13 at JB Hi-Fi and check the review. Then I asked it to add the camera to my cart and show me the result. I stopped before checkout.</p>
+    <p>
+      <img src="https://github.com/saadkamal/opensky/raw/main/docs/demo/shopping-preview.jpg" alt="Watch the 33-second Opensky demo of shopping by voice on Linux"/>
+    </p>
+    <p><a target="_blank" rel="noopener" href="https://saadkamal.github.io/opensky/#demo">Watch with captions · 33 seconds</a> · <a target="_blank" rel="noopener" href="https://saadkamal.github.io/opensky/demo/shopping.mp4">Download the MP4</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#how-fast-is-it">Latency tests</a></p>
+    <p dir="auto">I recorded this on Linux with ChatGPT and GPT-6.3 Astra in Fast mode. The run took 73 seconds. I trimmed the pauses and added a generated voiceover and music.</p>
+    <p dir="auto">“Hey Opensky, can you open Chrome?” I play a few moves, hand over the game, then ask Opensky to put a screenshot of the board beside a poem in LibreOffice. We plan a night of stargazing in Excalidraw and pick a new desktop background from the Webb gallery.</p>
+    <p>
+      <img src="https://github.com/saadkamal/opensky/raw/main/docs/demo/stargazing-preview.jpg" alt="Play the 3 minute 40 second Opensky desktop demo on Linux"/>
+    </p>
+    <p><a target="_blank" rel="noopener" href="https://saadkamal.github.io/opensky/#stargazing">Watch with captions · 3 min 40 s</a> · <a target="_blank" rel="noopener" href="https://saadkamal.github.io/opensky/demo/stargazing.mp4">MP4</a> · <a target="_blank" rel="noopener" href="https://saadkamal.github.io/opensky/#recording">How I recorded it and image credits</a></p>
+    <p>I edited together several real Linux runs, shortened the waits and added a voiceover. For unedited timings, see <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#how-fast-is-it">the latency tests</a>.</p>
+    <table>
+      <tr>
+        <td>
+          <img src="https://github.com/saadkamal/opensky/raw/main/docs/screenshots/bar-typing.png" alt="The small bar with a typed question about a budget"/>
+        </td>
+        <td>
+          <img src="https://github.com/saadkamal/opensky/raw/main/docs/screenshots/bar-reply.png" alt="The bar with a short answer below it"/>
+        </td>
+      </tr>
+      <tr>
+        <td>Type or say what you want</td>
+        <td>Read the answer and ask more</td>
+      </tr>
+      <tr>
+        <td>
+          <img src="https://github.com/saadkamal/opensky/raw/main/docs/screenshots/setup-welcome.png" alt="Setup opens on a night sky over mountains"/>
+        </td>
+        <td>
+          <img src="https://github.com/saadkamal/opensky/raw/main/docs/screenshots/setup-access.png" alt="Setup shows what Opensky is allowed to do"/>
+        </td>
+      </tr>
+      <tr>
+        <td>Set up by voice</td>
+        <td>Stay in control of what it can do</td>
+      </tr>
+      <tr>
+        <td>
+          <img src="https://github.com/saadkamal/opensky/raw/main/docs/screenshots/settings-main.png" alt="Settings inside the bar, with your AI, voice, when to ask, access and the shortcut"/>
+        </td>
+        <td>
+          <img src="https://github.com/saadkamal/opensky/raw/main/docs/screenshots/settings-ask.png" alt="Choose when Opensky asks: only when it matters, every click and keystroke, or never"/>
+        </td>
+      </tr>
+      <tr>
+        <td>Change one thing at a time</td>
+        <td>Decide when it asks first</td>
+      </tr>
+    </table>
+    <p>These screenshots show Opensky on macOS with sample data. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/design/SCREENS.md">See every screen</a>.</p>
+    <p dir="auto">“Scroll down” took 266 ms on my Mac with local Whisper and my ChatGPT subscription connected. I measured from the last voiced audio block to the first changed pixels in an offscreen Electron window. I picked GPT-6.1 Terra for harder requests. The scroll itself used zero screenshots, zero model calls and no OpenAI API key. With just Whisper, the median was 267 ms.</p>
+    <p dir="auto">All 20 warm scrolls went the right way in 262–271 ms. I used generated speech on an M3 Max. A real microphone, OS input and physical display add work. Finding a button or finishing a task takes a different test.</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/fast-voice.md">Get the same setup, see how it works and rerun the test →</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/benchmarks/README.md">Raw data</a> · <a target="_blank" rel="noopener" href="https://saadkamal.github.io/opensky/inside-opensky/">Engineering blog</a></p>
+    <table>
+      <tr>
+        <th>I want to…</th>
+        <th>I’d start with</th>
+        <th>What I measured</th>
+      </tr>
+      <tr><td>Get started with live screen sharing</td><td>A <a target="_blank" rel="noopener" href="https://aistudio.google.com/apikey">Google AI Studio key</a> with Live conversation turned on. One connection handles voice and screen updates.</td>
+<td>1.31 s to request a label after a color change.</td></tr>
+      <tr>
+        <td>Navigate quickly with my ChatGPT plan</td>
+        <td>ChatGPT, with Turn speech into text on this computer on. Select Terra if your account offers it.</td>
+        <td>266 ms to see a scroll in the test window. A request that needs ChatGPT takes longer.</td>
+      </tr>
+      <tr><td>Keep speech and images on my computer</td><td>Keep it on this Mac or this PC, which uses Qwen3-VL 2B. I timed the same model in <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/local.md#ollama">Ollama</a>.</td>
+<td>1.14 s for the 2B model to point at a control from a screenshot. Built-in scroll commands skip the vision model.</td></tr>
+    </table>
+    <p>Those are three different tasks. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md">How I timed each one</a></p>
+    <p dir="auto">I asked Gemini Live to label the background color on a simulated desktop. Halfway through the voice clip, I switched the screen from blue to red. All eight runs came back red, four per model.</p>
+    <table>
+      <tr>
+        <th>Live model</th>
+        <th>Time to connect</th>
+        <th>End of speech to first action request</th>
+      </tr>
+      <tr>
+        <td>Gemini 4 Live · Google AI Studio</td>
+        <td>0.83 s</td>
+        <td>1.31 s</td>
+      </tr>
+      <tr>
+        <td>Gemini 3.8 Live · OpenRouter</td>
+        <td>3.47 s</td>
+        <td>1.16 s</td>
+      </tr>
+    </table>
+    <p>These are medians from real API calls with generated speech. Setup happens once per session. The second timer starts at the end of the clip and stops when an action is ready, before any click or keystroke. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md">See all eight runs and try the test yourself</a>.</p>
+    <p>I asked each model to point at seven controls in the <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/benchmarks/screenshots">original screenshots</a>. The clock starts with an image in memory and stops when Opensky has checked the proposed mark. Every attempt counts, including misses.</p>
+    <table>
+      <tr>
+        <th>Vision model</th>
+        <th>Median wait</th>
+        <th>Points inside the control</th>
+      </tr>
+      <tr>
+        <td>Qwen3-VL 2B · Ollama</td>
+        <td>1.14 s</td>
+        <td>7/7</td>
+      </tr>
+      <tr>
+        <td>Gemma 3 4B · Ollama</td>
+        <td>1.58 s</td>
+        <td>1/7</td>
+      </tr>
+      <tr><td>Qwen4 35B-A3B · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/monstarx-studio">MonstarX Studio</a></td>
+<td>1.77 s</td><td>7/7</td></tr>
+      <tr>
+        <td>Qwen3-VL 4B · Ollama</td>
+        <td>2.33 s</td>
+        <td>7/7</td>
+      </tr>
+      <tr>
+        <td>Qwen3-VL 8B · Ollama</td>
+        <td>4.94 s</td>
+        <td>7/7</td>
+      </tr>
+    </table>
+    <p dir="auto">MiniCPM Live answered a different question. I changed the color of a circle while speaking. It named the new color in all six warm trials, with a median wait of 1.31 s for text. Studio’s Memory Saver reduced the server’s sampled peak from 11.47 to 9.89 GiB in a separate session. MiniCPM can answer questions on its own. For desktop actions, choose a vision model and Whisper.</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/local.md">Run locally</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md#local-models">How I timed each task and corrected a scoring error</a> · <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/benchmarks">Raw results</a></p>
+    <p><a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">OpenAI’s Skydive</a> streams screen video and voice to the model while it works. Opensky’s closest option is Gemini Live. It streams speech and checks for screen changes about once a second. A change immediately after a frame can take nearly a second to show up.</p>
+    <p dir="auto">For “scroll down” I took a shortcut. Whisper starts transcribing while Opensky waits for the pause at the end of the command. If you keep talking, Opensky throws away that early transcript. If you stop and the command matches, it can scroll immediately.</p>
+    <p><a target="_blank" rel="noopener" href="https://openai.com/index/meet-skydive/">OpenAI’s speed test</a> starts with new information on screen and ends with a click. My scroll test starts with the end of speech and measures a page moving. The results can’t establish which app is faster.</p>
+    <p>Choose an AI in setup, or change it later under Settings → Your AI. The one you have stays until the new one works. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/fast-voice.md">Compare three setups</a></p>
+    <table>
+      <tr>
+        <th>In setup</th>
+        <th>How it works</th>
+        <th>What you need</th>
+      </tr>
+      <tr><td>Use ChatGPT</td><td>On Mac and Windows, speech becomes text on your computer by default, and simple navigation stays there. Other requests send the text and a screenshot. If <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#who-hears-my-voice">speech to text is off</a>, as it is at first on Linux, ChatGPT gets your voice clip instead.</td>
+<td>A ChatGPT account. Opensky gets OpenAI’s sign-in program for you if you don’t have Codex.</td></tr>
+      <tr>
+        <td>Keep it on this Mac or this PC</td>
+        <td>Qwen3-VL 2B and speech recognition both run on your computer.</td>
+        <td>A 1.9 GB download, once. Mac and Windows.</td>
+      </tr>
+      <tr><td>API key · OpenAI</td><td>Sends text and a screenshot on demand, with storage turned off. Starts with <pre>gpt-6.1-terra</pre>. Live conversation uses <pre>gpt-realtime-2.1</pre>.</td>
+<td><a target="_blank" rel="noopener" href="https://platform.openai.com/api-keys">OpenAI API key</a>. Billed separately from ChatGPT.</td>
+</tr>
+      <tr><td>API key · Google</td><td>Starts with Gemini 4 Live, which streams your voice and screen while you talk. Turn off Live conversation to send text and a screenshot on demand with <pre>gemini-4-neon</pre>.</td>
+<td><a target="_blank" rel="noopener" href="https://aistudio.google.com/apikey">Google Gemini API key</a></td>
+</tr>
+      <tr><td>API key · OpenRouter</td><td>Sends text and a screenshot on demand. Starts with <pre>openai/gpt-6.1-terra</pre>. Live conversation uses <pre>google/gemini-3.8-live</pre>.</td>
+<td><a target="_blank" rel="noopener" href="https://openrouter.ai/settings/keys">OpenRouter key</a></td>
+</tr>
+      <tr><td>API key · Vercel AI Gateway</td><td>Sends text and a screenshot on demand. Starts with <pre>openai/gpt-6.1-terra</pre>.</td>
+<td><a target="_blank" rel="noopener" href="https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Fapi-keys">AI Gateway key</a></td>
+</tr>
+      <tr><td>API key · DeepSeek</td><td>Sends text and a screenshot on demand. Starts with <pre>deepseek-flash</pre>, with thinking off.</td>
+<td><a target="_blank" rel="noopener" href="https://platform.deepseek.com/api_keys">DeepSeek API key</a></td>
+</tr>
+      <tr><td>API key · TrustedRouter</td><td>Sends text and a screenshot on demand. Starts with <pre>anthropic/claude-haiku-5.5</pre>.</td>
+<td><a target="_blank" rel="noopener" href="https://trustedrouter.com/console/api-keys">TrustedRouter key</a></td>
+</tr>
+      <tr><td>Connect your own server</td><td>Sends text and screenshots to your address, and nowhere else.</td><td>An address, a model that can see pictures and use tools, and a key if your server needs one. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/local.md">Ollama and MonstarX Studio</a> work this way.</td>
+</tr>
+    </table>
+    <p>On Linux, the app doesn’t include speech recognition yet. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/local.md#add-voice-with-whisper">Add Whisper</a>, use a live conversation, or let ChatGPT hear you if its model understands speech.</p>
+    <h3>Signing in, changing models and tuning voice speed</h3>
+    <ul>
+      <li>ChatGPT. Press Use ChatGPT and sign in. If you already use Codex, Opensky uses that sign-in. On supported models such as <a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra</a>, Settings → Your AI → Speed → Fast also shortens the pause that ends a command from 360 to 260 ms. It uses more of your plan. A failed request never switches you to API billing.</li>
+      <li>Another model. Open Settings → Your AI. Opensky suggests a few, and More models lists the rest that can see pictures.</li>
+      <li>Live conversation. Turn it on under Settings → Your AI. Your voice and screen go to that company until you stop, and it costs more. Stop ends both. Replies appear as text in the bar.</li>
+      <li>Your own server. For a server on this computer, use an address like <pre>http://127.0.0.1:8080/v1</pre>. Addresses on your home network also work without encryption. Elsewhere, use <pre>https://</pre>. Opensky asks the server which models it has and tests a few with a tiny picture. If yours isn’t listed, type its name. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md#custom-gateways">What the server receives and how to set an environment key</a>.
+For Azure OpenAI, enter <pre>https://&lt;resource&gt;.openai.azure.com</pre> and type your deployment name as the model.</li>
+      <li>API keys. Paste your key in setup, or set <pre>GEMINI_API_KEY</pre>, <pre>OPENROUTER_API_KEY</pre>, <pre>TRUSTEDROUTER_API_KEY</pre>, <pre>AI_GATEWAY_API_KEY</pre>, <pre>DEEPSEEK_API_KEY</pre> or <pre>OPENAI_API_KEY</pre> before you open Opensky. One OpenRouter key works for both ways of using it.</li>
+      <li>Ollama, MonstarX Studio and MiniCPM from 0.8.0. If you connected one of these before, it keeps working. New connections to Ollama and Studio go through Connect your own server. MiniCPM Live can’t be chosen in the new setup.</li>
+    </ul>
+    <p>Opensky is free. Built-in commands and <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/local.md">local models</a> have no API fees. ChatGPT uses your plan’s allowance.</p>
+    <p dir="auto">For paid APIs, I assumed 30 six-second voice commands per hour, one action and a follow-up per command, and a new session every three commands.</p>
+    <table>
+      <tr>
+        <th>Connection</th>
+        <th>1 hour</th>
+        <th>5 hours</th>
+        <th>8 hours</th>
+      </tr>
+      <tr>
+        <td>OpenAI · GPT-Realtime-2.1 mini</td>
+        <td>$0.22</td>
+        <td>$1.10</td>
+        <td>$1.76</td>
+      </tr>
+      <tr>
+        <td>OpenAI · GPT-Realtime-2.1</td>
+        <td>$1.33</td>
+        <td>$6.63</td>
+        <td>$10.61</td>
+      </tr>
+      <tr>
+        <td>Vercel AI Gateway · Gemini 4 Neon Fast</td>
+        <td>$0.92</td>
+        <td>$4.58</td>
+        <td>$7.34</td>
+      </tr>
+      <tr>
+        <td>DeepSeek · V4.1 Flash, off-peak</td>
+        <td>$0.02</td>
+        <td>$0.12</td>
+        <td>$0.20</td>
+      </tr>
+      <tr>
+        <td>OpenRouter · Gemini 4 Neon</td>
+        <td>$0.55</td>
+        <td>$2.76</td>
+        <td>$4.41</td>
+      </tr>
+      <tr>
+        <td>Gemini Live · 10 min of sharing per hour</td>
+        <td>$0.63</td>
+        <td>$3.15</td>
+        <td>$5.04</td>
+      </tr>
+      <tr>
+        <td>Gemini Live · 60 min of sharing per hour</td>
+        <td>$3.08</td>
+        <td>$15.39</td>
+        <td>$24.63</td>
+      </tr>
+    </table>
+    <p>Both Gemini Live estimates cover the same 30 commands. The difference is how long you leave sharing on between requests. DeepSeek charges double during peak hours (01:00–04:00 and 06:00–10:00 UTC on weekdays, except Chinese public holidays). <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/costs.md">See the rates and adjust the estimate for your own use</a>. All amounts are in USD.</p>
+    <p dir="auto">Type one command at a time to skip the model. If you’re already sharing your screen or mic, press Stop first to end that stream.</p>
+    <p>Try <pre>open downloads</pre>, <pre>next tab</pre>, <pre>zoom in</pre>, <pre>double click</pre> and <pre>bold the selection</pre>. For a follow-up, enter <pre>scroll down a bit</pre>, then <pre>a little more</pre> within 15 seconds. The same shortcuts work by voice whenever speech is turned into text on your computer.</p>
+    <table>
+      <tr>
+        <th>Type this</th>
+        <th>What happens</th>
+      </tr>
+      <tr><td><pre>open calculator</pre> · <pre>open files</pre> · <pre>open browser</pre></td>
+<td>Open an app. The available apps depend on your desktop.</td></tr>
+      <tr><td><pre>scroll down</pre> · <pre>scroll up 400</pre></td>
+<td>Scroll under the pointer.</td></tr>
+      <tr><td><pre>click</pre></td>
+<td>Click at the pointer. Submit with Enter.</td></tr>
+      <tr><td><pre>type Hello</pre></td>
+<td>Type <pre>Hello</pre> into the active app.</td>
+</tr>
+      <tr><td><pre>press primary+a</pre></td>
+<td>Send Command+A on Mac or Ctrl+A on Windows and Linux.</td></tr>
+      <tr><td><pre>label Look here</pre></td>
+<td>Show a temporary label on the screen.</td></tr>
+      <tr><td><pre>screenshot</pre></td>
+<td>Copy the screen to the clipboard, replacing its contents.</td></tr>
+      <tr><td><pre>record 3</pre></td>
+<td>Save a silent WebM in Movies or Videos. Choose 1–15 seconds.</td></tr>
+    </table>
+    <p>I ran <pre>label</pre> 20 times on an Apple Silicon Mac with the bar already open. The median was 7.7 ms and the 95th percentile was 10.1 ms from submission to the overlay update, before the screen refreshed. Try <pre>npm run smoke</pre> on your machine.</p>
+    <p>Yes. Type <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/commands.md">built-in commands</a> with no account, <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/local.md">run a model locally</a> or connect another <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#choose-a-connection">provider</a>. A ChatGPT subscription is optional.</p>
+    <p>Yes. Choose Keep it on this Mac or this PC in setup. After one 1.9 GB download, you can disconnect from the internet and ask Opensky to scroll, find a button or explain what’s on screen. On Linux, or to use your own model, <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/local.md">set up offline voice control</a>.</p>
+    <p dir="auto">Open Settings → Voice before you speak. It shows where your voice goes with the AI you’re using.</p>
+    <ul>
+      <li>Your computer. This is the default on Mac and Windows, and the only way with your own server, DeepSeek, Vercel or TrustedRouter. Your AI gets the text.</li>
+      <li>A live conversation. Your voice goes to that AI while you talk.</li>
+      <li>ChatGPT. If Turn speech into text on this computer is off, ChatGPT gets a voice clip of each request, provided the model understands speech. It starts off on Linux. If you turned it off in an earlier version, it stays off after an update. Turn it on to keep the sound on your computer. Linux also needs <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/local.md#add-voice-with-whisper">Whisper</a> for that. Starting Whisper doesn’t turn it on for you.</li>
+      <li>OpenRouter on Linux. If the model you picked understands speech, OpenRouter and that model’s provider get a voice clip of each request. On Mac and Windows they get the text.</li>
+    </ul>
+    <p dir="auto">If speech recognition on your computer fails, voice stops. Opensky never sends the sound somewhere else instead.</p>
+    <p>No. Opensky turns speech into text on your computer, even when your model accepts audio. On Linux, <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/local.md#add-voice-with-whisper">start Whisper</a> first.</p>
+    <p>If the transcript matches a built-in command like <pre>scroll down</pre>, Opensky runs it locally. For requests that need the model, Opensky sends the text and any required screenshots to your server. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md#what-leaves-your-computer">What leaves your computer?</a></p>
+    <p>If the bar shows <pre>{"steps": ...}</pre> or <pre>&lt;/tool_call&gt;</pre>, the model may have written an action as plain text. Opensky displays text in <pre>message.content</pre> and only considers actions sent through <pre>message.tool_calls</pre>. In Settings → Your AI, choose a model that supports both images and native tool calls. If you run the gateway, check that it forwards tool calls in the Chat Completions response.</p>
+    <p>Try “Point to the mute button.” Opensky can mark the control on screen. It can also press the button for you. If that could cost something, it asks first. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/commands.md#reviewing-an-action">When Opensky asks</a>.</p>
+    <p>Use Node.js 24 and npm. On Linux, install the <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/linux.md">desktop tools</a> first.</p>
+    <pre>git clone https://github.com/saadkamal/opensky.git
+cd opensky
+node scripts/check-lockfile.js
+npm ci --ignore-scripts
+npm start</pre>
+    <table>
+      <tr>
+        <th>Command</th>
+        <th>Purpose</th>
+      </tr>
+      <tr><td><pre>npm run check</pre></td>
+<td>Check formatting and run the offline tests.</td></tr>
+      <tr><td><pre>npm run audit:deps</pre></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/SECURITY.md#dependency-checks">Check dependencies</a> for known vulnerabilities and verify registry signatures. Requires internet access.</td>
+</tr>
+      <tr><td><pre>npm run test:scroll</pre></td>
+<td>Time a spoken scroll in an isolated window with <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/fast-voice.md#run-the-test">local Whisper</a>.</td>
+</tr>
+      <tr><td><pre>npm run test:gemini</pre></td>
+<td>Time a <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md#run-it-yourself">Gemini Live request</a> with a simulated desktop. API charges may apply.</td>
+</tr>
+      <tr><td><pre>npm run smoke</pre></td>
+<td>Launch an isolated graphical test with synthetic screen data.</td></tr>
+      <tr><td><pre>npm run cli -- "request"</pre></td>
+<td>Run a text request from the <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/cli.md">command line</a> without the app window.</td>
+</tr>
+      <tr><td><pre>npm run pack</pre></td>
+<td>Build and inspect an unpacked app for this OS.</td></tr>
+      <tr><td><pre>npm run dist</pre></td>
+<td>Build installers and archives for your platform.</td></tr>
+      <tr><td><pre>npm run test:local -- ollama</pre></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/docs/latency.md#local-models">Test a local model</a> on the sample screenshots.</td>
+</tr>
+    </table>
+    <p>If you try Opensky on a new desktop, I’d love to hear which shortcuts worked and whether the clicks landed where you expected. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/issues/new?template=bug.yml">Report a bug</a> or <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/CONTRIBUTING.md">find your way around the code</a>.</p>
+    <p>I built Opensky with <a target="_blank" rel="noopener" href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra</a> in Codex. Astra wrote the app and tests, helped me cut latency and packaged the builds for all three platforms. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky#choose-a-connection">You choose the model</a> when you run it.</p>
+    <p>Opensky is an independent project. You can use, change and fork the app under the <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/LICENSE">MIT license</a>. The desktop drivers, tests and artwork are here too. You don’t need an Opensky account or a private backend. Third-party tools, models and hosted services have their own terms. <a target="_blank" rel="noopener" href="https://github.com/saadkamal/opensky/blob/main/demo/README.md#credits">Benchmark credits</a>.</p>
+    <p dir="auto">Copyright 2026 Saad Kamal and Opensky contributors.</p>

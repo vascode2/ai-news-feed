@@ -1,0 +1,217 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Show HN: AMDA – ROCm 없이 AMD GPU에서 CUDA 바이너리 실행 (10MB, 순수 Rust)</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;margin:auto;padding:16px;color:#222}a{color:#1a5fd0}h1{font-size:1.5rem}h2{font-size:1rem;color:#888;margin:28px 0 10px}.card{display:block;padding:14px 16px;margin:0 0 12px;border:1px solid #e3e3e8;border-radius:10px;color:inherit;text-decoration:none}.card:hover{border-color:#1a5fd0}.card h3{margin:0 0 6px;font-size:1.08rem;line-height:1.4}.card p{margin:0;color:#444}.meta{font-size:.82rem;color:#888;margin-top:6px}.orig{display:block;padding:12px 14px;margin:0 0 18px;background:#eef3fc;border-radius:10px;font-weight:600;word-break:break-all}.sum{padding:12px 14px;border-left:3px solid #1a5fd0;background:#f6f6f8;margin:0 0 20px}article img{max-width:100%;height:auto}article pre{overflow:auto;background:#f4f4f6;padding:10px}article p pre{display:inline;padding:1px 4px}article table{display:block;overflow:auto}.video{position:relative;padding-top:56.25%}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.note{color:#888;font-size:.9rem}@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}.card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}article pre{background:#1e1e22}}</style><p><a href=../index.html>← 목록</a></p><a class=orig href="https://github.com/cleett/amda" target=_blank rel=noopener>🔗 원문 보기 · github.com/cleett/amda</a><h1>Show HN: AMDA – ROCm 없이 AMD GPU에서 CUDA 바이너리 실행 (10MB, 순수 Rust)</h1><p class=meta>Show HN: AMDA – Run CUDA Binaries on AMD GPUs Without ROCm (10 MB, Pure Rust)</p><p class=meta>Show HN · 2026-12-15</p><div class=sum>AMDA는 ROCm이나 nvcc 없이 수정하지 않은 CUDA 바이너리를 AMD GPU에서 실행하게 해 주는 순수 Rust 구현의 GPU 런타임이다. 공유 라이브러리 드롭인 shim 방식으로 PyTorch, vLLM, llama.cpp 등을 재컴파일 없이 돌린다고 한다. 저자가 제시한 벤치마크에서 MI300X 8장 기준 AllReduce는 스톡 ROCm 대비 7배 이상 빨랐고, 일부 LLM 추론은 1.2배 안팎 빠르거나 비슷한 수준이었다. 다만 27B 이상 모델 일부는 ROCm보다 느렸으며, 수치는 모두 저자 자체 측정이다.</div><article><p>Run unmodified NVIDIA CUDA binaries on AMD GPUs without ROCm, <pre>nvcc</pre>, or external Rust crates.</p>
+    <p>AMDA is a clean-room GPU runtime and compiler written in <pre>std</pre>-only Rust. Point <pre>LD_LIBRARY_PATH</pre> at it (or wrap a command with <pre>amda-run</pre>) and unmodified CUDA, cuBLAS, cuBLASLt, NCCL, and NVML binaries talk straight to the Linux kernel through <pre>/dev/kfd</pre>, 64-byte HSA AQL queues, and xGMI or PCIe peer mappings.</p>
+    <p>You don't need a 10 to 25 GB <pre>/opt/rocm</pre> install. The standalone core runtime is <pre>13.86 MiB</pre> as a tarball (<pre>amda-core-linux-x86_64.tar.gz</pre>) or <pre>7.21 MiB</pre> as a Debian/Ubuntu <pre>.deb</pre>, with <pre>42</pre> pre-compiled multi-SKU AMDGPU HSACO modules embedded inside. Existing <pre>sm_61</pre> through <pre>sm_90</pre> CUDA binaries and upstream wheels (<pre>PyTorch 2.16</pre> <pre>cu130</pre>, <pre>Triton 3.9</pre>, <pre>vLLM 0.35</pre> V1, <pre>llama.cpp</pre>, and custom <pre>.cu</pre>/PTX apps) run without recompilation against drop-in <pre>libcuda.so.1</pre>, <pre>libcudart.so.12</pre>/<pre>.13</pre>, <pre>libcublas.so.12</pre>/<pre>.13</pre>, <pre>libcublasLt.so.12</pre>/<pre>.13</pre>, <pre>libnccl.so.2</pre>, <pre>libnvrtc.so.12</pre>/<pre>.13</pre>, <pre>libcurand.so.10</pre>, <pre>libcudnn.so.9</pre>, and <pre>libnvidia-ml.so.1</pre> shims. When you do want to build <pre>.cu</pre> files from source, <pre>amda cc</pre> and <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/scripts/amda-nvcc"><pre>scripts/amda-nvcc</pre></a> compile directly to AMDGPU ELF64 with upstream Clang instead of <pre>nvcc</pre>.</p>
+    <p>Cold kernel compilation goes through a pure-Rust Tier 0 native ISA JIT in <pre>54–134 µs</pre>, and pre-baked single-doorbell AQL graphs dispatch in roughly <pre>4.8 µs</pre>. Heavy math paths use hand-scheduled CDNA3 <pre>.s</pre> (<pre>SIA3</pre>) GEMMs, INT8-MFMA <pre>MMQ</pre> kernels, whole-layer LLM graph fusion, and direct 8-rank xGMI4 collectives.</p>
+    <p>Numbers below come from back-to-back runs on the same hardware against Stock ROCm 10.2 (<pre>ggml-hip</pre>, <pre>hipBLASLt</pre>, and <pre>RCCL</pre>). In every row, AMDA is running an unmodified <pre>sm_61</pre> CUDA binary with no <pre>/opt/rocm</pre> userspace libraries loaded.</p>
+    <table>
+      <tr>
+        <th>Workload</th>
+        <th>Hardware</th>
+        <th>AMDA</th>
+        <th>Stock ROCm 10.2</th>
+        <th>Speedup / parity</th>
+        <th>Report</th>
+      </tr>
+      <tr><td>8× <pre>AllReduce</pre> <pre>4 KiB</pre> / <pre>256 KiB</pre> (<pre>f16</pre>)</td>
+<td>8× MI300X OAM</td><td><pre>18.97</pre> / <pre>26.11 µs</pre></td>
+<td><pre>180.1</pre> / <pre>184.6 µs</pre></td>
+<td><pre>7.1×–9.5×</pre> faster</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/hardware_reports/gfx942-20261216-m9-hotaisle.md"><pre>m9</pre></a></td>
+</tr>
+      <tr><td>8× Fused TP Decode (<pre>4096×512</pre> <pre>f16</pre>)</td>
+<td>8× MI300X OAM</td><td><pre>32.64 µs</pre> (<pre>fused-pipe</pre>)</td>
+<td><pre>196.20 µs</pre> (<pre>hip-graph</pre>)</td>
+<td><pre>6.0×</pre> faster</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/hardware_reports/gfx942-20261216-m9-hotaisle.md"><pre>m9</pre></a></td>
+</tr>
+      <tr><td>8× <pre>AllReduce</pre> <pre>128 MiB</pre> (<pre>f32</pre>)</td>
+<td>8× MI300X OAM</td><td><pre>275.95 GB/s</pre></td>
+<td><pre>269.19 GB/s</pre></td>
+<td><pre>1.03×</pre> xGMI parity</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/hardware_reports/gfx942-20261216-m9-hotaisle.md"><pre>m9</pre></a></td>
+</tr>
+      <tr><td><pre>Qwen2.5-0.5B Q4_0</pre> (<pre>tg128</pre> / <pre>pp128</pre>)</td>
+<td>MI300X (DevCloud)</td><td><pre>1,007.3</pre> / <pre>20,214 tok/s</pre></td>
+<td><pre>788.3</pre> / <pre>16,111 tok/s</pre></td>
+<td><pre>1.28×</pre> / <pre>1.25×</pre> faster</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/hardware_reports/gfx942-20261215-m88.md"><pre>m88</pre></a></td>
+</tr>
+      <tr><td><pre>Qwen2.5-7B Q4_0</pre> (<pre>pp512</pre> / <pre>tg64</pre>)</td>
+<td>MI300X (DevCloud)</td><td><pre>14,970</pre> / <pre>337.3 tok/s</pre></td>
+<td><pre>12,586</pre> / <pre>302.3 tok/s</pre></td>
+<td><pre>1.19×</pre> / <pre>1.12×</pre> faster</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/hardware_reports/gfx942-20261215-m88.md"><pre>m88</pre></a></td>
+</tr>
+      <tr><td><pre>Qwen3.8-27B Q4_0</pre> 1-GPU (<pre>pp512</pre> / <pre>tg128</pre>)</td>
+<td>MI300X (DevCloud)</td><td><pre>3,092.0</pre> / <pre>99.95 tok/s</pre></td>
+<td><pre>3,017.4</pre> / <pre>91.65 tok/s</pre></td>
+<td><pre>1.02×</pre> / <pre>1.09×</pre> faster (<pre>BIT_EXACT</pre>)</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/BENCHMARKS.md"><pre>BENCHMARKS.md</pre></a></td>
+</tr>
+      <tr><td><pre>Qwen3.8-27B UD-Q4_K_M</pre> 1-GPU (<pre>pp512</pre> / <pre>tg128</pre>)</td>
+<td>MI300X (DevCloud)</td><td><pre>2,861.5</pre> / <pre>86.73 tok/s</pre></td>
+<td><pre>2,852.6</pre> / <pre>93.19 tok/s</pre></td>
+<td><pre>1.00×</pre> / <pre>0.93×</pre> (<pre>BIT_EXACT</pre>)</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/BENCHMARKS.md"><pre>BENCHMARKS.md</pre></a></td>
+</tr>
+      <tr><td><pre>Qwen3.8-27B Q4_0</pre> 8× DP (<pre>tg64</pre> sum)</td>
+<td>8× MI300X OAM</td><td><pre>724.6 tok/s</pre> (<pre>19,809</pre> pp)</td>
+<td><pre>728.4 tok/s</pre> (<pre>23,309</pre> pp)</td>
+<td><pre>99.5%</pre> decode parity</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/hardware_reports/gfx942-20261216-m9-hotaisle.md"><pre>m9</pre></a></td>
+</tr>
+      <tr><td><pre>Qwen4-35B-A3B Q8_0</pre> 1-GPU (<pre>pp512</pre> / <pre>tg128</pre>)</td>
+<td>MI300X (DevCloud)</td><td><pre>5,163.1</pre> / <pre>98.95 tok/s</pre></td>
+<td><pre>6,352.2</pre> / <pre>116.12 tok/s</pre></td>
+<td><pre>0.81×</pre> / <pre>0.85×</pre> (<pre>0</pre> faults)</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/BENCHMARKS.md"><pre>BENCHMARKS.md</pre></a></td>
+</tr>
+      <tr><td><pre>Qwen4-35B-A3B Q8_0</pre> 8× DP (<pre>444.2B</pre> params)</td>
+<td>8× MI300X OAM</td><td><pre>770.9 tok/s</pre> (<pre>31,339</pre> pp)</td>
+<td>n/a (<pre>129.5</pre> 1-GPU)</td>
+<td><pre>0</pre> failures (<pre>25/25</pre> soak)</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/hardware_reports/gfx942-20261216-m9-hotaisle.md"><pre>m9</pre></a></td>
+</tr>
+      <tr><td><pre>4096³</pre> BF16 / FP8 GEMM</td>
+<td>MI325X</td><td><pre>834.1</pre> / <pre>1,488.5 TF/s</pre></td>
+<td><pre>828.8</pre> / <pre>1,499.1 TF/s</pre></td>
+<td><pre>1.01×</pre> / <pre>0.99×</pre></td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/hardware_reports/gfx942-20261215-m87.md"><pre>m87</pre></a></td>
+</tr>
+      <tr><td>8× Node FP8 GEMM (<pre>200</pre> iters)</td>
+<td>8× MI300X OAM</td><td><pre>10.133 PFLOP/s</pre></td>
+<td>n/a</td><td><pre>1.27–1.31 PF/s</pre> per GPU</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/hardware_reports/gfx942-20261216-m9-hotaisle.md"><pre>m9</pre></a></td>
+</tr>
+      <tr><td>GQA FlashAttention-2 (<pre>28Q/4KV</pre>)</td>
+<td>MI325X / MI300X</td><td><pre>264.9</pre> / <pre>260.7 TF/s</pre></td>
+<td>n/a</td><td><pre>0</pre> accuracy failures</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/BENCHMARKS.md"><pre>BENCHMARKS.md</pre></a></td>
+</tr>
+    </table>
+    <p>AMDA has no GPU allowlists and generates code for datacenter CDNA, consumer RDNA, and unified-memory APUs. Here is what has actually run on silicon: CDNA3 (<pre>gfx942</pre>: MI300X and MI325X) is verified by us on live <pre>/dev/kfd</pre> hardware, and community testers have verified RDNA3/3.5 (<pre>gfx1102</pre>, <pre>gfx1103</pre>, <pre>gfx1151</pre>) on their own machines.</p>
+    <table>
+      <tr>
+        <th>GPU family</th>
+        <th>Targets</th>
+        <th>Verification status</th>
+        <th>Results</th>
+      </tr>
+      <tr><td>8× AMD Instinct MI300X OAM (<pre>gfx942</pre>, <pre>1.536 TiB</pre> HBM3, <pre>56</pre> xGMI links)</td>
+<td><pre>gfx942</pre></td>
+<td>Live <pre>/dev/kfd</pre> bare metal (<a target="_blank" rel="noopener" href="https://hotaisle.xyz">Hot Aisle</a>)</td>
+<td><pre>10.13 PF/s</pre> FP8, <pre>18.97 µs</pre> 4 KiB AllReduce, <pre>724.6 tok/s</pre> 8× 27B Q4_0 (<pre>delta=0</pre> <pre>dmesg</pre> faults)</td>
+</tr>
+      <tr><td>1× AMD Instinct MI300X VF (<pre>gfx942</pre>, <pre>192 GiB</pre> HBM3)</td>
+<td><pre>gfx942</pre></td>
+<td>Live <pre>/dev/kfd</pre> cloud VM (AMD DevCloud)</td>
+<td><pre>1.28×</pre> ROCm on 0.5B decode, <pre>1.19×</pre> on 7B prefill, <pre>248.2 TF/s</pre> <pre>1024³</pre> FP16; unmodified <pre>PyTorch 2.16</pre> + <pre>Triton 3.9</pre> + <pre>vLLM 0.35</pre> V1 (<a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/hardware_reports/gfx942-20261217-m10-1x.md"><pre>m10-1x</pre></a>)</td>
+</tr>
+      <tr><td>1× AMD Instinct MI325X (<pre>gfx942</pre>, <pre>256 GiB</pre> HBM3E)</td>
+<td><pre>gfx942</pre></td>
+<td>Live <pre>/dev/kfd</pre> cloud VM (AMD DevCloud)</td>
+<td><pre>834.1 TF/s</pre> <pre>4096³</pre> BF16 (<pre>1.01×</pre> ROCm), <pre>1,488.5 TF/s</pre> FP8, <pre>264.9 TF/s</pre> GQA FA2</td>
+</tr>
+      <tr><td>Ryzen AI Max "Strix Halo" APU (<pre>gfx1151</pre>)</td>
+<td><pre>gfx1151</pre></td>
+<td>Community-verified on live <pre>/dev/kfd</pre> (<a target="_blank" rel="noopener" href="https://github.com/cleett/amda/issues/1">#1</a>)</td>
+<td><pre>cargo test --workspace</pre> 164 passed / 0 failed, <pre>amda demo</pre> 3/3, no kernel faults</td>
+</tr>
+      <tr><td>RDNA3 dGPU and APU (<pre>gfx1102</pre>, <pre>gfx1103</pre>)</td>
+<td><pre>gfx1102</pre>, <pre>gfx1103</pre></td>
+<td>Community-verified on live <pre>/dev/kfd</pre> (<a target="_blank" rel="noopener" href="https://github.com/cleett/amda/issues/2">#2</a>)</td>
+<td>Workspace tests and <pre>amda bench</pre> pass with no kernel faults on both</td>
+</tr>
+      <tr><td>RDNA4 (<pre>gfx1201</pre>: RX 9070 XT, Radeon AI PRO R9700)</td>
+<td><pre>gfx1200</pre>, <pre>gfx1201</pre></td>
+<td>In progress: fixes waiting on hardware testing (<a target="_blank" rel="noopener" href="https://github.com/cleett/amda/pull/13">#13</a>)</td>
+<td><pre>amda demo</pre> passes, but <pre>llama.cpp</pre> output is still wrong (<a target="_blank" rel="noopener" href="https://github.com/cleett/amda/issues/7">#7</a>)</td>
+</tr>
+      <tr><td>RDNA2 (<pre>gfx1030</pre>: RX 6800 XT)</td>
+<td><pre>gfx1030</pre></td>
+<td>In progress: fix waiting on hardware testing (<a target="_blank" rel="noopener" href="https://github.com/cleett/amda/pull/14">#14</a>)</td>
+<td>Tier 0 encoder fix verified against <pre>llvm-objdump</pre>; live run pending (<a target="_blank" rel="noopener" href="https://github.com/cleett/amda/issues/12">#12</a>)</td>
+</tr>
+      <tr><td>CDNA1/2/4 and other RDNA3/3.5 (<pre>MI100</pre>, <pre>MI250X</pre>, <pre>MI350X</pre>, <pre>RX 7900 XTX</pre>, <pre>Radeon 890M</pre>)</td>
+<td><pre>gfx908</pre>, <pre>gfx90a</pre>, <pre>gfx950</pre>, <pre>gfx1100</pre>, <pre>gfx1101</pre>, <pre>gfx1150</pre></td>
+<td>Not verified on live hardware (offline only: embedded AOT, <pre>MockBackend</pre>, <pre>isa_verify</pre>)</td>
+<td>Offline compilation and <pre>0</pre>-spill <pre>v_wmma</pre> / <pre>v_mfma</pre> ISA checks pass, but live <pre>/dev/kfd</pre> execution is untested (see <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/HARDWARE_TESTING.md">hardware guide</a>)</td>
+</tr>
+    </table>
+    <blockquote>
+<p>If you have a CDNA1/2/4 card, an RDNA2/3/3.5/4 GPU, or a Ryzen APU, hardware test reports and fixes are very welcome. gfx1201 and gfx1030 owners can help right now by testing <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/pull/13">#13</a> and <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/pull/14">#14</a>. Run <pre>./scripts/hardware_report.sh</pre> and open an issue or pull request with what worked or broke. See the <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/HARDWARE_TESTING.md">hardware guide</a> and <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+</blockquote>
+    <ul>
+      <li>Unmodified upstream CUDA Python stacks (<pre>torch-2.16.0.dev20261102+cu130</pre>, <pre>triton-3.9.0</pre>, <pre>vllm-0.35.0</pre> V1 <pre>TRITON_ATTN</pre>) run on <pre>1× MI300X</pre> after <pre>amda python-setup</pre>, passing ATen BF16/FP8 <pre>_scaled_mm</pre>, SDPA, <pre>curand</pre>, cross-process <pre>cudaIpc*</pre>, <pre>expandable_segments</pre>, Triton FP8 GEMM &amp; causal FlashAttention-2, and <pre>Qwen2.5-0.5B-Instruct</pre> serving with <pre>51</pre> piecewise + <pre>51</pre> full CUDA graphs (<pre>BAD_MAPS=0</pre>, <pre>DMESG_DELTA=0</pre>; <pre>8× MI300X</pre> <pre>TP=8</pre> benchmarks pending multi-GPU availability).</li>
+      <li>Unmodified <pre>llama.cpp</pre> (<pre>sm_61</pre> CUDA builds) runs <pre>Qwen2.5-0.5B</pre>, <pre>Qwen2.5-7B</pre>, <pre>Qwen3.8-27B</pre> (<pre>Q4_0</pre>, <pre>UD-Q4_K_M</pre>, <pre>Q8_0</pre>), <pre>Qwen4-35B-A3B</pre> (<pre>Q8_0</pre>), and 8-GPU layer-split <pre>DeepSeek-V4.1-Flash-1214</pre>, matching CPU greedy output bit-for-bit (<pre>BIT_EXACT_MATCH</pre>) on dense 27B models and running up to 32K context (<pre>pp32768</pre>) without OOMs.</li>
+      <li><pre>c_m9_nccl_bench</pre> passes 8-GPU <pre>AllReduce</pre>, <pre>AllGather</pre>, <pre>ReduceScatter</pre>, and fused tensor-parallel decode layer sweeps across <pre>f16</pre>, <pre>bf16</pre>, and <pre>f32</pre> (<pre>SUMMARY: failures=0</pre>).</li>
+      <li><pre>amda-nvcc</pre> compiles multi-kernel C++17 <pre>.cu</pre> builds with relocatable object linking while making zero <pre>/usr/bin/nvcc</pre> calls under <pre>strace</pre>.</li>
+      <li><pre>c_m9_stress</pre> runs 15 rounds of thread churn and 5,000 concurrent 8-GPU collective and graph replays alongside full-node 8× data-parallel LLM benchmarks with zero failures and zero new kernel or KFD faults in <pre>dmesg</pre>.</li>
+    </ul>
+    <p>Download a release from <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/releases">GitHub Releases</a> or install from the APT repository.</p>
+    <p dir="auto">For Ubuntu 22.04+ and Debian 12+, the APT repository handles future upgrades:</p>
+    <pre>curl -fsSL https://cleett.github.io/amda/apt/amda.gpg | sudo tee /usr/share/keyrings/amda-archive-keyring.gpg &gt;/dev/null
+cat &lt;&lt;'EOF' | sudo tee /etc/apt/sources.list.d/amda.sources &gt;/dev/null
+Types: deb
+URIs: https://cleett.github.io/amda/apt
+Suites: stable
+Components: main
+Architectures: amd64
+Signed-By: /usr/share/keyrings/amda-archive-keyring.gpg
+EOF
+sudo apt-get update &amp;&amp; sudo apt-get install -y amda</pre>
+    <p>You can also install a standalone <pre>.deb</pre>, run the installer script on any <pre>x86_64</pre> distro (checks SHA-256), or unpack the tarball manually:</p>
+    <pre># Direct .deb on Debian / Ubuntu
+curl -LO https://github.com/cleett/amda/releases/download/261217.64/amda_261217.64_amd64.deb
+sudo apt install ./amda_261217.64_amd64.deb
+
+# Generic Linux x86_64 installer
+curl -fsSL https://raw.githubusercontent.com/cleett/amda/main/scripts/install.sh | bash
+
+# Manual tarball unpack
+tar -xzf amda-core-linux-x86_64.tar.gz -C /opt/amda</pre>
+    <p>Check your GPUs with <pre>amda doctor</pre>, then run any unmodified CUDA binary through <pre>amda-run</pre> (which sets <pre>LD_LIBRARY_PATH=/opt/amda/lib</pre> and <pre>AMDA_BACKEND=kfd</pre> for that process without altering system library paths):</p>
+    <pre># Check GPU topology, xGMI peer links, and embedded AOT status
+amda doctor
+
+# Run an unmodified CUDA binary (e.g., llama.cpp built for sm_61 / CUDA 12 / 13.5)
+amda-run ./llama-bench -m Qwen3.8-27B-Q4_0.gguf -p 1024 -n 64 -ngl 99
+
+# Overlay a PyTorch / Triton / vLLM virtualenv onto AMDA shims (zero /opt/rocm or NVIDIA libs loaded)
+amda python-setup --venv /path/to/venv
+VLLM_ATTENTION_BACKEND=TRITON_ATTN amda-run /path/to/venv/bin/python -c "import torch, vllm; print(torch.cuda.get_device_name(0))"</pre>
+    <p>On dual-socket servers (<pre>2× Xeon</pre> or <pre>2× EPYC</pre>), pin multi-GPU processes to each GPU's local NUMA socket (<pre>numactl --cpunodebind=$NUMA --membind=$NUMA</pre>) to avoid cross-socket launch jitter (<pre>724.6–729.5 tok/s</pre> aggregate across 8× MI300X).</p>
+    <p>You need upstream Clang (<pre>clang++</pre> 18–22) installed:</p>
+    <pre># Single binary targeting PTX-free AMDGPU ELF64
+amda cc examples/c_m5_clang_kernel.cu -o /tmp/c_m5_clang_kernel
+amda-run /tmp/c_m5_clang_kernel
+
+# Or pass amda-nvcc to CMake
+cmake -B build -DCMAKE_CUDA_COMPILER="$(which amda-nvcc)"</pre>
+    <p>Source builds run on Linux (against real <pre>/dev/kfd</pre> or <pre>MockBackend</pre>) and on macOS (against the <pre>MockBackend</pre> virtual GPU):</p>
+    <pre># Workspace tests, Linux cross-check, and Clippy (0 external crates, 0 warnings)
+RUSTFLAGS="-D warnings" cargo test --workspace
+RUSTFLAGS="-D warnings" cargo check --workspace --target x86_64-unknown-linux-gnu
+cargo clippy --workspace --all-targets -- -D warnings
+
+# Inspect hardware or run MockBackend benchmarks without an AMD GPU
+cargo run -p amda-cli -- doctor
+AMDA_MOCK_DEVICES=8 AMDA_MOCK_ARCH=gfx942 cargo run -p amda-cli -- doctor
+cargo run --release -p amda-cli -- bench --iters 50 --target gfx1100
+
+# Build release libraries and install drop-in symlinks (libcuda.so.1, libcudart.so.12/13, libcublas*, libnccl.so.2, libnvidia-ml.so.1)
+cargo build --release --workspace
+./scripts/install_dropin_shims.sh target/release dist/lib</pre>
+    <p>The workspace is split across 11 <pre>std</pre>-only crates: <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/crates/amda-elf"><pre>amda-elf</pre></a>, <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/crates/amda-compiler"><pre>amda-compiler</pre></a>, <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/crates/amda-hal"><pre>amda-hal</pre></a>, <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/crates/amda-runtime"><pre>amda-runtime</pre></a>, <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/crates/amda-cuda"><pre>amda-cuda</pre></a>, <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/crates/amda-cublas"><pre>amda-cublas</pre></a>, <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/crates/amda-nccl"><pre>amda-nccl</pre></a>, <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/crates/amda-nvml"><pre>amda-nvml</pre></a>, <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/crates/amda-nvrtc"><pre>amda-nvrtc</pre></a>, <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/crates/amda-compat"><pre>amda-compat</pre></a>, and <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/crates/amda-cli"><pre>amda-cli</pre></a>.</p>
+    <ul>
+      <li><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/ARCHITECTURE.md">Architecture</a>: 5-layer stack, Tier 0/1 JIT, cross-kernel IR fusion, and KFD AQL rings</li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/ROADMAP.md">Roadmap</a>: completed milestones <pre>M0–M9</pre> and Post-M9, <pre>M10</pre> <pre>1× MI300X</pre> verification (<pre>8×</pre> pending), and community <pre>M9.5</pre> bringup</li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/M10_PLAN.md">M10 plan</a>: unmodified PyTorch, Triton, and vLLM serving (<pre>1× MI300X</pre> verified; <pre>8×</pre> pending hardware)</li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/BENCHMARKS.md">Benchmarks</a>: reproducible Tier 0/1, AQL graph, <pre>cublasLt</pre>, <pre>MMQ</pre>, <pre>llama.cpp</pre>, and PyTorch/vLLM measurements</li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/hardware_reports/gfx942-20261217-m10-1x.md">M10 1× MI300X report</a>: unmodified PyTorch 2.16, Triton 3.9, and vLLM 0.35.0 V1 verification data</li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/hardware_reports/gfx942-20261216-m9-hotaisle.md">M9 8× MI300X report</a>: bare-metal 8-GPU xGMI4 and LLM verification data</li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/COMPARISON.md">Comparison</a> · <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/OPEN_CORE.md">Open core</a> · <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/HARDWARE_TESTING.md">Hardware guide</a> · <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/docs/APT_REPOSITORY.md">APT repository</a></li>
+    </ul>
+    <p>Thanks to <a target="_blank" rel="noopener" href="https://hotaisle.xyz">Hot Aisle</a> (<a target="_blank" rel="noopener" href="https://hotaisle.xyz">hotaisle.xyz</a>) for providing bare-metal 8× AMD Instinct MI300X OAM (<pre>ENC1-CLS01-SVR14</pre>) compute credits to test and benchmark AMDA's xGMI4 collectives, fused tensor-parallel decode graphs, and 8-GPU LLM workloads.</p>
+    <p>Open-core crates are licensed under <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/LICENSE">Apache-2.0</a> (see <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/NOTICE">NOTICE</a> and <a target="_blank" rel="noopener" href="https://github.com/cleett/amda/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>).</p>
+    <p>AMDA is an independent open-source project and is not affiliated with, sponsored by, or endorsed by NVIDIA Corporation or Advanced Micro Devices, Inc. <pre>CUDA</pre>, <pre>cuBLAS</pre>, <pre>NVML</pre>, and <pre>nvcc</pre> are trademarks or registered trademarks of NVIDIA Corporation; <pre>AMD</pre>, <pre>Radeon</pre>, <pre>Instinct</pre>, and <pre>ROCm</pre> are trademarks or registered trademarks of Advanced Micro Devices, Inc.</p></article><hr><a class=orig href="https://github.com/cleett/amda" target=_blank rel=noopener>🔗 원문 보기 · github.com/cleett/amda</a>

@@ -1,0 +1,565 @@
+<p dir="auto">A drop-in replacement for your Postgres read replica. Same SQL. Same answers. Seconds, not minutes.</p>
+    <ul>
+      <li>Lightweight: Mason is a single Node.js process you can run anywhere.</li>
+      <li>Works like a read replica: Choose which tables and columns to sync from your Postgres database, and how each stays in sync: on demand, polling or logical replication. Mason makes them available to query from any Postgres client.</li>
+      <li>Exceptionally fast: Mason rewrites your Postgres queries to run on <a target="_blank" rel="noopener" href="https://github.com/duckdb/duckdb">DuckDB</a>'s columnar engine, in the form DuckDB runs fastest. Analytical queries (<pre>COUNT</pre>, <pre>SUM</pre>, <pre>GROUP BY</pre>, etc.) over large tables run <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#speed">significantly faster</a> than on Postgres.</li>
+      <li>Same SQL, same answers: Mason is built from the ground up <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#compatibility">to match Postgres syntax and behaviour</a>, so you can confidently point your existing SQL queries at Mason, without needing to port them to another SQL dialect (where subtle differences change your results).</li>
+      <li>Built for AI agents: Give AI agents fast, secure access to your data: a user per agent, role-based access control (RBAC) that limits the tables, columns and rows each one can read, every query logged, and native MCP support.</li>
+    </ul>
+    <p><img>
+</img><img>
+</img></p>
+    <p dir="auto">Contents</p>
+    <ul>
+      <li>
+        <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#try-it-in-2-minutes">Try it in 2 minutes</a>
+      </li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#use-it-with-your-database">Use it with your database</a>
+
+</li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#speed-and-compatibility">Speed and compatibility</a>
+
+</li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#agents">Agents</a> · <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#where-to-read-more">Where to read more</a> · <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#community">Community</a> · <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#license">License</a></li>
+    </ul>
+    <pre># needs Node 22.13+ (mason doctor checks this machine)
+npm i -g @mason-data/cli
+
+# start a demo shop database: nothing else to install
+mkdir mason-demo &amp;&amp; cd mason-demo
+mason init demo &amp;&amp; mason start
+
+# add the fourth table and watch its sync start
+mason add order_items
+
+# open the tables syncing, the users and the queries in your browser
+mason ui
+
+# delete the synced data and the demo database
+mason destroy</pre>
+    <p>The demo shop has four tables: <pre>customers</pre>, <pre>products</pre>, <pre>orders</pre> and <pre>order_items</pre>. A new order arrives every few
+seconds. The demo polls every 5 seconds (<pre>sync: poll 5s</pre>), so <pre>mason status</pre> shows Mason keeping up. Mason reads the
+demo database the same way it reads yours: over the Postgres protocol. The demo also has a
+<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#generated-tables">generated table</a>, <pre>daily_orders</pre>. Nothing is downloaded after <pre>npm install</pre> on most machines
+(<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/cli/README.md#requirements"><pre>cli/README.md</pre></a>).</p>
+    <p dir="auto">A Mason project is your app's folder. Run these in it:</p>
+    <pre>cd your-app
+
+# write mason/sources/&lt;database&gt;.yml (commit it) and .mason/ (local, gitignored);
+# Mason reads MASON_DATABASE_URL, then DATABASE_URL, from .env.local, .env or the shell
+mason init
+
+# choose the tables to sync: list them with their rows and keys, then add some
+mason tables
+mason add orders customers
+
+# start Mason in the background and wait until every added table is synced
+mason start
+mason wait</pre>
+    <p>Set <pre>MASON_DATABASE_URL</pre> to sync a different database from your app's. <pre>mason init - &lt; db-url.txt</pre> reads the URL from
+a file and writes it to <pre>.env</pre>, out of your shell's history. <pre>mason init</pre> also writes <pre>mason/roles.yml</pre>
+(<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#access-control">Access control</a>) and <pre>mason/mason.yml</pre> (the Mason version). Commit everything in <pre>mason/</pre>.</p>
+    <p>The sources file lists the tables Mason syncs. <pre>mason add</pre> and <pre>mason remove</pre> edit it for you, and keep your comments.</p>
+    <pre># mason/sources/app.yml: the database this project syncs from. Commit this file. The URL is not stored in it.
+kind: postgres
+url: ${DATABASE_URL}          # a variable from .env.local, .env or the shell
+sync: off                     # the default for every table, unless a table says otherwise
+tables:
+  orders:                     # a bare name means the `public` schema; write `billing.invoices` for another schema
+    columns: [id, customer_id, status, amount, created_at, payload]
+    sync: poll 30s            # this table is polled every 30 seconds
+    references:               # its foreign keys: this column holds a customers.id
+      customer_id: customers.id
+  customers: {}               # syncs every column
+  events:
+    exclude: [raw_body]       # syncs every column except these
+  sessions:
+    key: [tenant_id, id]      # only for a table with no primary key: the columns that identify a row</pre>
+    <ul>
+      <li><pre>mason add orders --columns id,status,total</pre> syncs only those columns. <pre>mason add orders --sync "poll 30s"</pre> sets
+how the table stays up to date. <pre>--sync default</pre> puts it back on the sync set for all tables.</li>
+      <li><pre>mason add</pre> leaves out columns that look like secrets (<pre>password</pre>, <pre>token</pre>, <pre>api_key</pre>, …), and lists them under
+<pre>exclude:</pre>. Name one with <pre>--include</pre> to sync it.</li>
+      <li><pre>references:</pre> says how a table joins the others. It lists the table's foreign keys, on the table that holds them.
+<pre>mason add</pre> writes the ones your database declares, between tables the file syncs. When you add the table a foreign
+key points to later, <pre>mason add</pre> writes it then. You can add a relationship your database doesn't declare by hand.
+A foreign key of several columns is written as in SQL: <pre>(tenant_id, customer_id): customers (tenant_id, id)</pre>.
+Where the key is a UUID, a text or several columns, a join on it reads small numbers Mason keeps for it.</li>
+      <li>While Mason runs, <pre>mason add</pre> and <pre>mason remove</pre> take effect at once. A change you make by hand applies at the next
+<pre>mason start</pre>. If an entry has a mistake, Mason names the key and says how to fix it. You never write column types.</li>
+      <li>If an entry stops matching your database while Mason runs, such as a column it lists that was renamed, only that
+table is held. It serves the data it holds, and its line in <pre>mason status</pre> gives the line to write. The other tables
+are kept current.</li>
+      <li>A column the file leaves out stays out until you confirm it, even if you rename it, its table or its schema on your
+database. If a hand edit or a rename would sync such a column again, Mason holds that table and says why on its line in <pre>mason status</pre>. Run the
+<pre>mason add &lt;table&gt; --columns …</pre> the line gives to sync it. In a project deployed read-only, the committed file is your
+word, and the line says what to do there.</li>
+    </ul>
+    <p>Mason reads each table once in full: the first sync. After that, each table's <pre>sync:</pre> says how it stays up to date.</p>
+    <table>
+      <tr><th><pre>sync:</pre></th>
+<th><pre>off</pre> (the default)</th>
+<th><pre>poll 5m</pre></th>
+<th><pre>replication</pre></th>
+</tr>
+      <tr><td>after the first sync</td><td>nothing, until you run <pre>mason sync &lt;table&gt;</pre></td>
+<td>a <pre>SELECT</pre> of the table, at the interval you choose</td>
+<td>reads the database's change log, like a replica</td></tr>
+      <tr><td>needs on your Postgres</td><td>a user that can <pre>SELECT</pre> the tables</td>
+<td>the same</td><td><pre>wal_level = logical</pre>, a user with <pre>REPLICATION</pre> (or <pre>rds_replication</pre>), and a publication</td>
+</tr>
+      <tr>
+        <td>creates on your Postgres</td>
+        <td>nothing</td>
+        <td>nothing</td>
+        <td>a replication slot (and a publication, if you don't name one)</td>
+      </tr>
+      <tr>
+        <td>works on a read replica</td>
+        <td>yes</td>
+        <td>yes</td>
+        <td>yes, on Postgres 16+, with a publication you name</td>
+      </tr>
+      <tr>
+        <td>good for</td>
+        <td>trying Mason, and reports that run on a schedule</td>
+        <td>most tables, every few seconds to every few hours</td>
+        <td>big, busy tables, and changes within seconds</td>
+      </tr>
+    </table>
+    <p>Your database stays safe. Mason only reads: it never writes, never changes a table, and never asks your database
+to sort. The first sync uses at most 3 connections (<pre>MASON_COPY_PARALLEL</pre>). If it stops, it resumes where it stopped.
+You can point Mason at a read replica, so its queries run there. Mason connects only when it syncs, or when you ask:
+<pre>mason tables</pre>, <pre>add</pre>, <pre>remove</pre>, <pre>status</pre>, <pre>wait</pre> or <pre>doctor</pre>, or the web page while it is open.</p>
+    <p>Off. Mason reads nothing more until you run <pre>mason sync orders</pre> (or <pre>--all</pre>): before a report, from cron, or at
+the end of a deploy.</p>
+    <p>Polling. Write <pre>sync: poll &lt;interval&gt;</pre>, from <pre>1s</pre> to <pre>24h</pre>. You set up nothing on your Postgres. Each poll reads the
+whole table, because Postgres has no index on what changed. So choose an interval that suits the table's size: every
+few seconds for a small table, every hour for one of 50 M rows. After each poll, Mason waits at least four times as
+long as the poll took, so a table's polls never take more than a fifth of your database's time. When your file polls
+by default, <pre>mason add</pre> writes <pre>sync: off</pre> for a table of over 1 M rows, and says so.</p>
+    <p>Logical replication. Write <pre>sync: replication</pre>. Mason reads the change log through one replication slot per
+project, as a Postgres replica does.</p>
+    <ul>
+      <li>The publication. Name one with <pre>publication:</pre> at the top of the sources file (<pre>${PG_PUBLICATION}</pre> works there).
+Mason checks it, but never creates, changes or drops it. Otherwise Mason needs the right to create its own. A read
+replica needs Postgres 16+ and a publication you name.</li>
+      <li>Two kinds of table can't be replicated. These are a table with no primary key (a <pre>key:</pre> entry), and one with
+<pre>REPLICA IDENTITY NOTHING</pre>. Give them <pre>sync: poll &lt;interval&gt;</pre> instead. <pre>mason add</pre> writes this for you.</li>
+      <li>Cap the slot's WAL. A slot keeps WAL until Mason reads it, even while Mason is stopped. Set
+<pre>max_slot_wal_keep_size</pre> (Postgres 13+) on your database to limit it. Mason drops the slot, and checks it is gone,
+when no table uses <pre>replication</pre> any more, and on <pre>mason destroy</pre>.</li>
+    </ul>
+    <p>If you change a table's <pre>sync:</pre>, Mason keeps its data and catches it up with one poll. <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/DESIGN.md#keeping-a-copy-current"><pre>docs/DESIGN.md</pre></a>
+explains how each one works, and why.</p>
+    <p dir="auto">Which command depends on where the tool runs:</p>
+    <pre># a tool that can reach this machine: get a connection URL (shown only once)
+mason user add metabase
+
+# a tool in the cloud: get a temporary address and login (Ctrl-C ends it)
+mason share</pre>
+    <p>Paste what it prints into your tool's Postgres connection form. Each synced table appears as a table in a database
+named <pre>mason</pre>. To move a tool that reads your Postgres, change its host, port and database name, or keep the name with
+<pre>database: &lt;name&gt;</pre> in the sources file.</p>
+    <p>A user's password lasts until you remove the user. <pre>mason share</pre> is for trying Mason with a cloud BI tool, on data
+you may send through a free tunnel service. It is encrypted, but the tool does not verify the certificate, and it
+lasts about an hour. The web page's Users page offers it as Temporary cloud tunnel. To keep a dashboard running,
+<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#run-it-on-a-server">run Mason on a server</a>.</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/POSTGRES-API.md"><pre>docs/POSTGRES-API.md</pre></a> explains how tools connect and which SQL Mason answers.</p>
+    <p dir="auto">Every tool and agent connects as a user, and a role says what it may read. A role narrows what the sources file syncs, by table, by column and by row:</p>
+    <pre># mason/roles.yml: mason init writes it. Commit it next to the sources file, and review it the same way.
+default: everything           # the role of a user added without --role
+roles:
+  everything:
+    tables: all               # every synced table and column, including tables added later
+  agent:
+    tables:
+      orders: { columns: [id, status, amount, created_at] }
+      customers: { exclude: [email, phone] }   # the same shape as in the sources file
+  tenant:
+    attributes: [tenant]
+    tables:
+      orders: { where: "tenant_id = :tenant" }
+      order_items: { through: orders }         # filtered through its foreign key to orders</pre>
+    <pre># add users: each prints its password once, inside the connection URL
+mason user add claude --role agent
+mason user add acme --role tenant --set tenant=42
+
+# refuse a user's logins until mason user enable claude (it keeps its password)
+mason user disable claude
+
+# block a user's next connection and end its open sessions at their next query
+mason user remove claude</pre>
+    <ul>
+      <li>A query that reads a table or column outside the user's role is refused with <pre>42501</pre>, as Postgres refuses it. A
+<pre>SELECT *</pre> over hidden columns is refused too. Mason never quietly returns fewer columns.</li>
+      <li>Remove the <pre>default:</pre> line, and a user with no role reads nothing.</li>
+      <li>Every user is read-only, and exists only in Mason, never in your database. Changes take effect without a restart.</li>
+    </ul>
+    <p><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/POSTGRES-API.md#roles"><pre>docs/POSTGRES-API.md</pre></a> has every rule.</p>
+    <pre># see your database, each synced table, the Postgres API and the queries, or all that and more
+# in your browser
+mason status
+mason ui
+
+# see every query that was refused, failed or cancelled, and why
+mason logs --requests --failed
+
+# see the sync's events: failures, restarts, each sync you asked for (--scheduled: every one)
+mason logs --events
+
+# see the queries running now (mason cancel &lt;session&gt; stops one)
+mason logs --running
+
+# see the last week, one line per hour: queries, the synced data, memory
+mason usage --since 7d --step 1h
+
+# stop Mason: the synced data stays, and the next mason start resumes in seconds
+mason stop</pre>
+    <p><pre>mason status</pre> lists the facts (Source, Sources file, Version, Up, Free disk, Connections open), then each table with
+how it stays up to date and when it last synced, then the queries. <pre>mason ui</pre> opens the web page. Its Overview has
+cards for the last day's sync and query errors. Tables and Users let you add and remove tables and users, and
+Observability shows the queries, usage and sync events, each time range updating by itself.</p>
+    <p><pre>mason --help</pre> lists every command, and <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/cli/README.md"><pre>cli/README.md</pre></a> documents each one.</p>
+    <p>On a server, Mason runs as one container, <pre>ghcr.io/embeddable-hq/mason-data</pre>, with <pre>mason serve</pre>. You deploy only
+the project folder, <pre>mason/</pre>. It already names your tables and how each one syncs. Run <pre>mason help production</pre> to read
+the whole road offline.</p>
+    <pre># fetch the compose file into the folder that holds mason/
+cd your-app
+curl -fsSLO https://raw.githubusercontent.com/embeddable-hq/mason-data/main/deploy/mason-data/compose.yml
+
+# on the server, set in .env the database URL (under the name your sources file uses:
+# MASON_DATABASE_URL or DATABASE_URL), MASON_API_KEY (openssl rand -hex 24) and
+# MASON_PG_SELF_SIGNED_TLS=1 (see TLS below), then start Mason with your mason/ folder
+docker compose up -d
+
+# users are kept on the server, so add them there
+docker compose exec mason mason user add metabase</pre>
+    <ul>
+      <li>One container per volume. Only one process can write the synced data. Deploy with stop-then-start (in
+Kubernetes, <pre>strategy: Recreate</pre>). The synced data stays on the volume, so a deploy is a few seconds of downtime,
+not a sync from scratch.</li>
+      <li>TLS. Clients from outside the container need it. <pre>MASON_PG_SELF_SIGNED_TLS=1</pre> makes a certificate (clients use
+<pre>sslmode=require</pre>), or mount one from your CA.</li>
+      <li>Memory. Give the container 3 GiB or more, and enough for the columns your dashboards read.
+<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/deploy/mason-data/README.md#memory">Memory</a> says how to size it.</li>
+      <li>Checks. <pre>/healthz</pre> answers once Mason serves, about 15 seconds after the first start. <pre>/metrics</pre> is for
+Prometheus, with numbers only. <pre>mason ui --ssh &lt;user@server&gt;</pre> opens the server's web page from your machine.</li>
+      <li>Upgrades. Mason is pre-1.0, so a release may rename a command, a key or a setting. <pre>mason.yml</pre> pins the version.
+Read the <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/release-notes/README.md">release notes</a> before each upgrade.</li>
+    </ul>
+    <p><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/deploy/mason-data/README.md"><pre>deploy/mason-data/README.md</pre></a> walks you through it, with
+<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/deploy/mason-data/README.md#settings">the settings</a> to decide. <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/deploy/README.md"><pre>deploy/README.md</pre></a> has guides for
+Fly.io, Kubernetes, Railway and AWS ECS. <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#hosted-mason-cloud">Mason Cloud</a> can also run it for you.</p>
+    <p><a target="_blank" rel="noopener" href="https://masondata.ai">Mason Cloud</a> runs Mason for you. It keeps a read replica of your Postgres up to date on a
+machine it manages, and you connect your BI tools to it.</p>
+    <p>It uses the same project folder and the same <pre>mason</pre> command. Sign in once, then deploy:</p>
+    <pre># sign this machine in, in your browser
+mason login
+
+# send mason/ to the replica and wait until it runs it
+mason deploy --replica &lt;org&gt;/&lt;name&gt;</pre>
+    <p><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#change-a-deployed-project">Change a deployed project</a> has the steps for each change after that. Choose the hosted
+replica when you would rather not run and upgrade the container, the volume and TLS yourself.
+<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/HOSTED-API.md"><pre>docs/HOSTED-API.md</pre></a> documents the API the <pre>mason</pre> command uses.</p>
+    <p>A deployed project runs exactly what you deployed. So its web page is read-only, and you can't add or remove tables
+there. Changes go through the project folder in your app's repository instead. This holds on a hosted replica. On your
+own server, the page is read-only when you set <pre>MASON_PROJECT_READONLY=1</pre>, or when Mason cannot write the project
+folder.</p>
+    <ol>
+      <li>Edit <pre>mason/</pre>. In its sources file, add or remove a table, or change a table's <pre>sync:</pre> or its columns. On your
+machine, <pre>mason add</pre> and <pre>mason remove</pre> edit the file for you.</li>
+      <li>Commit the change.</li>
+      <li>Deploy it with the Mason version that <pre>mason/mason.yml</pre> names. Mason runs a project pinned to its own release line
+(the minor version before 1.0), at its own patch or an older one. It refuses any other pin.
+<ul><li>On a hosted replica, run <pre>npx @mason-data/cli@&lt;version&gt; deploy --replica &lt;org&gt;/&lt;name&gt;</pre>. It shows what the
+deploy changes before it sends it.</li><li>On your own server, ship <pre>mason/</pre> with your release and restart the container, which runs
+<pre>ghcr.io/embeddable-hq/mason-data:&lt;version&gt;</pre>.</li></ul>
+</li>
+    </ol>
+    <p dir="auto">A table you add is synced once the deploy runs. A table you remove has its synced data dropped.</p>
+    <p dir="auto">To move to a newer Mason:</p>
+    <ol>
+      <li>Read that release's "Before you upgrade" in its
+<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/releases">release notes</a>, and make the changes it lists. Where Mason
+runs on your machine or your server, <pre>npx @mason-data/cli@&lt;version&gt; upgrade --check</pre> in the project's folder lists
+which of your synced tables that release reads again whole, and how large each is. It works when the Mason you run
+now is a release after 0.22.0.</li>
+      <li>On a hosted replica, an owner of the organisation runs <pre>mason replica upgrade &lt;org&gt;/&lt;name&gt;</pre> first. It installs the
+newest Mason the service offers. Mason on the replica restarts, and its connections drop. On the same release line,
+it then runs the newest patch. A new release line waits beside the old one until you deploy a project pinned to it.
+<pre>mason replica status &lt;org&gt;/&lt;name&gt;</pre> shows the versions the replica has. Skip this step when it already has the
+version you pin.</li>
+      <li>Set <pre>version:</pre> in <pre>mason/mason.yml</pre> to the new version.</li>
+      <li>Deploy the change as the first list says, with the new version.</li>
+    </ol>
+    <p dir="auto">Mason and Postgres answered the same 4 queries over the same rows. The primary keys are random UUIDs. The status column has no index, so the count reads every row on both. Each query was sent the first time, after a restart with the page cache dropped. One client sent it, or 10 clients sent it at the same moment. Each time is how long until every client had its answer, the median of 3 runs. Mason and Postgres each ran in a container with the same 4 CPUs and 8 GiB of memory. Mason was timed only after it finished its own work on the synced data. That work builds a side table to find an order by its id, and numbers the keys that join orders to customers. At 100 M rows, it took 28.6 s after the first sync. Postgres's count by status and revenue by month times are from the run of 2026-11-17, where its answers were the same. Its revenue by month in Asia/Kathmandu and lookup times, and all of Mason's, are from the run of 2026-11-18.</p>
+    <table>
+      <tr>
+        <th>query</th>
+        <th>rows</th>
+        <th>clients</th>
+        <th>Postgres (s)</th>
+        <th>Mason (s)</th>
+        <th>Mason is</th>
+      </tr>
+      <tr>
+        <td>Count by status, every order</td>
+        <td>1 M</td>
+        <td>1</td>
+        <td>1.21</td>
+        <td>0.0616</td>
+        <td>20× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>1 M</td>
+        <td>10</td>
+        <td>1.24</td>
+        <td>0.171</td>
+        <td>7.2× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>10 M</td>
+        <td>1</td>
+        <td>21.2</td>
+        <td>0.0989</td>
+        <td>214× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>10 M</td>
+        <td>10</td>
+        <td>21.7</td>
+        <td>0.260</td>
+        <td>84× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>100 M</td>
+        <td>1</td>
+        <td>216</td>
+        <td>0.462</td>
+        <td>467× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>100 M</td>
+        <td>10</td>
+        <td>710</td>
+        <td>1.24</td>
+        <td>572× faster</td>
+      </tr>
+      <tr>
+        <td>Revenue by month, orders joined to customers</td>
+        <td>1 M</td>
+        <td>1</td>
+        <td>1.98</td>
+        <td>0.156</td>
+        <td>13× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>1 M</td>
+        <td>10</td>
+        <td>3.61</td>
+        <td>0.575</td>
+        <td>6.3× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>10 M</td>
+        <td>1</td>
+        <td>24.0</td>
+        <td>0.499</td>
+        <td>48× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>10 M</td>
+        <td>10</td>
+        <td>43.9</td>
+        <td>2.76</td>
+        <td>16× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>100 M</td>
+        <td>1</td>
+        <td>335</td>
+        <td>6.69</td>
+        <td>50× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>100 M</td>
+        <td>10</td>
+        <td>2036</td>
+        <td>34.0</td>
+        <td>60× faster</td>
+      </tr>
+      <tr>
+        <td>Revenue by month in Asia/Kathmandu, orders joined to customers</td>
+        <td>1 M</td>
+        <td>1</td>
+        <td>2.00</td>
+        <td>0.242</td>
+        <td>8.3× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>1 M</td>
+        <td>10</td>
+        <td>3.59</td>
+        <td>1.24</td>
+        <td>2.9× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>10 M</td>
+        <td>1</td>
+        <td>24.3</td>
+        <td>0.829</td>
+        <td>29× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>10 M</td>
+        <td>10</td>
+        <td>44.6</td>
+        <td>7.48</td>
+        <td>6.0× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>100 M</td>
+        <td>1</td>
+        <td>335</td>
+        <td>6.93</td>
+        <td>48× faster</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>100 M</td>
+        <td>10</td>
+        <td>2362</td>
+        <td>58.4</td>
+        <td>40× faster</td>
+      </tr>
+      <tr>
+        <td>One order by its primary key</td>
+        <td>1 M</td>
+        <td>1</td>
+        <td>0.0345</td>
+        <td>0.0934</td>
+        <td>2.7× slower</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>1 M</td>
+        <td>10</td>
+        <td>0.0379</td>
+        <td>0.233</td>
+        <td>6.1× slower</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>10 M</td>
+        <td>1</td>
+        <td>0.0351</td>
+        <td>0.0953</td>
+        <td>2.7× slower</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>10 M</td>
+        <td>10</td>
+        <td>0.0388</td>
+        <td>0.234</td>
+        <td>6.0× slower</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>100 M</td>
+        <td>1</td>
+        <td>0.0366</td>
+        <td>0.101</td>
+        <td>2.8× slower</td>
+      </tr>
+      <tr>
+        <td/>
+        <td>100 M</td>
+        <td>10</td>
+        <td>0.0390</td>
+        <td>0.240</td>
+        <td>6.2× slower</td>
+      </tr>
+    </table>
+    <p>Mason is for scans and aggregates. A lookup through an index is faster on Postgres (<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/DESIGN.md">docs/DESIGN.md</a> "Heap order, no index"). Cold times on Postgres depend on the disk's throughput. Each engine had 4 CPUs, 8 GiB of memory and no swap, on a disk of EBS gp3, 125 MB/s, 3000 IOPS. It was measured on m7g.xlarge, 4 vCPU, 16 GiB RAM, against PostgreSQL 18.7 and Mason at commit 9828b97d6b3b, on 2026-11-17 and 2026-11-18. <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/MEASUREMENTS.md">docs/MEASUREMENTS.md</a> has every run and how it was measured.</p>
+    <p>Use Mason for analytical queries, and keep your application's own reads and writes on Postgres. Mason is fast because
+DuckDB reads only the columns a query uses, works on batches of values, uses every core for one query, and skips blocks
+of rows a filter can't match. Mason also stores the JSON fields your queries keep reading, and rewrites slow query
+shapes into fast ones with the same answer. <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/POSTGRES-API.md#fast-queries"><pre>docs/POSTGRES-API.md</pre></a> explains each,
+and how to make queries faster. <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/BENCHMARK.md"><pre>docs/BENCHMARK.md</pre></a> shows how to run the benchmark yourself.</p>
+    <p>When dashboards keep computing the same aggregate, declare it as a generated table: a file in
+<pre>mason/generated_tables/</pre> that holds a <pre>SELECT</pre>. Mason keeps it up to date from the synced tables, inside Mason, and a
+query reads it by name. The demo's <pre>daily_orders.yml</pre> is one. <pre>mason help generated</pre> has every key and rule.</p>
+    <p>Mason answers every query exactly as Postgres would: the same column names, type OIDs, text, row order and SQLSTATE
+error codes. If it can't, it refuses the query, and the error says what to write instead. It never gives a different
+answer silently, and the <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/SQL-SUPPORT.md#answered-differently">few cases</a> it answers differently on purpose are
+listed. An oracle runs tens of thousands of queries on a real Postgres and on Mason, and allows only what comes back
+identical. The tests also replay what psql, pgjdbc, node-postgres, Metabase, Grafana, DBeaver and Superset send.</p>
+    <p dir="auto">To show what Mason adds over DuckDB by itself, the oracle also sends 8,352 of its queries to a plain DuckDB connection, over the same tables. DuckDB alone answers only 23% of them exactly as Postgres does. Mason answers 94%. It answers 1% differently, each by a decision it lists, and it refuses 6% with an error that says what to write instead. None was answered with a wrong value.</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/SQL-SUPPORT.md">docs/SQL-SUPPORT.md</a> is generated from the code. It lists the 1,154 verified pieces (types, functions,
+operators, aggregates, window functions, casts, constructs and their forms). It also lists the 65 refused shapes, the
+21 that are answered differently and the 8 limits, each with what to write instead.</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/POSTGRES-API.md"><pre>docs/POSTGRES-API.md</pre></a> says how a query is answered and how this is tested.</p>
+    <p>An agent connects like any Postgres client, or over MCP, as a user with a role (<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data#access-control">Access control</a>). If
+Mason can't answer a query exactly, the agent gets an error that says what to write instead, so it can try again.</p>
+    <p><pre>mason mcp</pre> is an MCP server for Claude Code, Claude Desktop and other agents. Its tools list the tables, describe
+one, and run or EXPLAIN a query. To add it to Claude Code, run this in the project's folder while Mason is running:</p>
+    <pre># get a connection URL for the agent (shown only once)
+mason user add claude --role agent
+
+# add Mason's MCP server to Claude Code, with that URL's password
+claude mcp add mason --env MASON_URL="postgres://claude:&lt;password&gt;@127.0.0.1:5433/mason" -- mason mcp</pre>
+    <p>A hosted agent (claude.ai, ChatGPT) reaches <pre>mason serve</pre> over HTTPS instead, signed in by your OAuth server: set
+<pre>MASON_MCP_URL</pre>, <pre>MASON_MCP_ISSUER</pre> and <pre>MASON_MCP_JWKS_URL</pre> (<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/POSTGRES-API.md#from-a-hosted-agent-mcp-over-https">docs/POSTGRES-API.md</a>).</p>
+    <p>A coding agent (Claude Code, Codex, …) uses the same commands you do. With <pre>--json</pre>, a command prints one JSON object
+with a documented shape and what to run next, and its exit code says whether it worked. <pre>mason help agent</pre> is the page
+an agent should read first. <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/cli/README.md#for-coding-agents"><pre>cli/README.md</pre></a> has the details.</p>
+    <table>
+      <tr><td><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/cli/README.md"><pre>cli/README.md</pre></a></td>
+<td>every command and option of <pre>mason</pre></td>
+</tr>
+      <tr><td><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/POSTGRES-API.md"><pre>docs/POSTGRES-API.md</pre></a></td>
+<td>the Postgres API: how a tool connects, roles, which SQL is answered, and how to make queries fast</td></tr>
+      <tr><td><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/OBSERVABILITY.md"><pre>docs/OBSERVABILITY.md</pre></a></td>
+<td>what you can see about a running Mason: each command, its endpoint and its JSON</td></tr>
+      <tr><td><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/WEB-UI.md"><pre>docs/WEB-UI.md</pre></a></td>
+<td>the web page (<pre>mason ui</pre>): its pages, how access to it is protected, and how to extend it</td>
+</tr>
+      <tr><td><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/SQL-SUPPORT.md"><pre>docs/SQL-SUPPORT.md</pre></a></td>
+<td>what is verified to answer exactly as Postgres does, and what is not (generated from the code)</td></tr>
+      <tr><td><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/MEASUREMENTS.md"><pre>docs/MEASUREMENTS.md</pre></a></td>
+<td>when Mason is faster than a Postgres read replica: every measurement and how it was taken</td></tr>
+      <tr><td><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/BENCHMARK.md"><pre>docs/BENCHMARK.md</pre></a></td>
+<td>how to run the benchmark against a Postgres read replica</td></tr>
+      <tr><td><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/deploy/mason-data/README.md"><pre>deploy/mason-data/README.md</pre></a></td>
+<td>how to run the image on a server, and how to size it</td></tr>
+      <tr><td><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/deploy/README.md"><pre>deploy/README.md</pre></a></td>
+<td>which platforms can run Mason, each with a guide, and which can't</td></tr>
+      <tr><td><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/docs/DESIGN.md"><pre>docs/DESIGN.md</pre></a></td>
+<td>the design: how a query is answered, the first sync, polling, replication, and the measurements behind them</td></tr>
+      <tr><td><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/release-notes/README.md"><pre>release-notes/</pre></a></td>
+<td>what each release changes for you, and what to do before upgrading</td></tr>
+      <tr><td><a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/CLAUDE.md"><pre>CLAUDE.md</pre></a></td>
+<td>the rules of the codebase, for anyone who changes it, human or AI</td></tr>
+    </table>
+    <p>If Mason is slow, gives a wrong answer, or answers anything differently from Postgres, please
+<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/issues/new/choose">open an issue</a>. The forms ask for the query, the types,
+and both answers or both timings. A difference you report becomes a test case. To report a security vulnerability
+privately, see <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/SECURITY.md">SECURITY.md</a>. Pull requests with a test are welcome: <a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+says what one needs.</p>
+    <p>Apache-2.0 (<a target="_blank" rel="noopener" href="https://github.com/embeddable-hq/mason-data/blob/main/LICENSE">LICENSE</a>). Copyright Embeddable.</p>

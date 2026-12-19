@@ -1,0 +1,44 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>딥마인드 AlphaProof Code, Signal 기계어를 정형 검증 — AI가 400만 줄 증명 작성</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;margin:auto;padding:16px;color:#222}a{color:#1a5fd0}h1{font-size:1.5rem}h2{font-size:1rem;color:#888;margin:28px 0 10px}.card{display:block;padding:14px 16px;margin:0 0 12px;border:1px solid #e3e3e8;border-radius:10px;color:inherit;text-decoration:none}.card:hover{border-color:#1a5fd0}.card h3{margin:0 0 6px;font-size:1.08rem;line-height:1.4}.card p{margin:0;color:#444}.meta{font-size:.82rem;color:#888;margin-top:6px}.orig{display:block;padding:12px 14px;margin:0 0 18px;background:#eef3fc;border-radius:10px;font-weight:600;word-break:break-all}.sum{padding:12px 14px;border-left:3px solid #1a5fd0;background:#f6f6f8;margin:0 0 20px}article img{max-width:100%;height:auto}article pre{overflow:auto;background:#f4f4f6;padding:10px}article p pre{display:inline;padding:1px 4px}article table{display:block;overflow:auto}.video{position:relative;padding-top:56.25%}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.note{color:#888;font-size:.9rem}@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}.card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}article pre{background:#1e1e22}}</style><p><a href=../index.html>← 목록</a></p><a class=orig href="https://news.hada.io/topic?id=39262" target=_blank rel=noopener>🔗 원문 보기 · news.hada.io/topic</a><h1>딥마인드 AlphaProof Code, Signal 기계어를 정형 검증 — AI가 400만 줄 증명 작성</h1><p class=meta>Signal의 보안을 기계어 수준에서 정형 검증하기</p><p class=meta>GeekNews · 2026-12-19</p><div class=sum>Signal의 libsignal이 사용하는 AArch64 사용자 공간 명령어를 Lean으로 정형 검증한 프로젝트가 소개된다. 댓글에서는 명세와 실제 원하는 동작 사이의 간극, 계산으로 풀 수 없는 검증 문제, 검증 도구 자체의 신뢰 문제(신뢰에 대한 신뢰)가 한계로 지적된다. 아마존 s2n이 TLS 1.2 명세의 버그를 증명으로 찾아낸 사례도 언급된다.</div><article><ul>
+      <li>많은 소프트웨어가 결국 정형 검증된 어셈블리로 귀결되는 게 맞아 보임. 이 프로젝트와 Verified Garbage 같은 작업을 보면, 다음 단계는 검증된 Lean과 명령어 집합 아키텍처(ISA) 간의 대응 관계를 따로 추출해 모든 명령어 집합이나 적어도 대부분을 지원하도록 확장하고 검증하는 프로젝트가 아닐까 함.
+그래야 매번 신뢰 기반이 되는 코드를 새로 작성하지 않아도 됨. 지난 두어 달을 돌아보면, 인프라 코드를 정형 검증하는 데 당장은 일이 조금 더 들더라도 나중에 겪을 고생을 덜 수 있을 듯함.
+Verified Garbage: <a target="_blank" rel="noopener" href="https://verified-garbage.dev">https://verified-garbage.dev</a>.</li>
+      <li>추상화 수준으로는 편리할지 몰라도, 이러면 사람이 프로그램의 논리를 파악하기가 더 어려워지지 않을까? 고급 언어보다 어셈블리 코드를 놓고 추론하는 게 훨씬 번거롭고, 프로그램의 정확성을 증명할 때는 더더욱 그럴 듯함.
+어차피 LLM이 증명할 테니 사람이 증명에 신경 쓸 필요가 전혀 없다면 내 얘기는 무시해도 되지만, 뭔가 우아함을 잃는 느낌임.</li>
+      <li><a target="_blank" rel="noopener" href="https://github.com/emberian/dregg-winter-workshop">https://github.com/emberian/dregg-winter-workshop</a>에서 sBPF, EVM, RISC-V를 대상으로 저수준 코드를 상위 표현으로 올리거나 다시 내리는 작업을 다양하게 하고 있음. 곧 RDNA도 지원할 예정이고, ARM64와 AMD64도 상위 표현으로 올리는 작업 외에는 지원함.
+시뮬레이터 기반의 zkVM과 달리 프로그램의 의미를 빠른 프로그램별 전용 검증 회로로 변환하는, 정형 검증된 재컴파일러임.</li>
+      <li>검증된 Lean 코드를 추출한 뒤 다른 프로젝트에도 일종의 설계도로 쓸 수 있게 일반화할 수 있을까? 이를 통해 보안 수준이 더 높다고 추론할 근거를 마련하면 사이버 보안 감사에도 유용하지 않을까?</li>
+      <li>도널드 커누스의 말이 떠오름. “위 코드에 버그가 있을 수 있으니 조심하시길. 정확성을 증명했을 뿐, 실행해 보지는 않았으니.”</li>
+      <li>켄 톰프슨의 튜링상 수상 강연 Reflections on Trusting Trust를 참고할 만함.
+“교훈은 명백함. 전부 직접 만들지 않은 코드는 신뢰할 수 없음. 특히 나 같은 사람을 고용하는 회사가 만든 코드라면 더더욱 그럼. 소스 수준에서 아무리 검증하고 꼼꼼히 살펴도 신뢰할 수 없는 코드를 사용하게 되는 걸 막을 수는 없음.
+이런 공격이 가능하다는 걸 보여주려고 C 컴파일러를 골랐지만, 어셈블러나 로더처럼 프로그램을 다루는 다른 프로그램은 물론 하드웨어 마이크로코드를 골라도 됐을 것임. 프로그램이 저수준으로 내려갈수록 이런 버그는 점점 더 찾아내기 어려워짐. 마이크로코드에 교묘하게 심어 놓은 버그는 탐지가 거의 불가능함.” <a target="_blank" rel="noopener" href="https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf">https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_Ref...</a>
+Ken Thompson, 1984, Reflections on trusting trust, Commun. ACM 27권 8호, 761–763쪽. <a target="_blank" rel="noopener" href="https://doi.org/10.1145/358198.358210">https://doi.org/10.1145/358198.358210</a>.</li>
+      <li>켄 톰프슨을 존경하지만, 당시에는 AI가 Lean으로 정확성 증명을 작성할 수 없었음. 이제 무엇이 가능하고 불가능한지 그 경계가 분명히 달라짐.</li>
+      <li>정형 검증된 소프트웨어가 드디어 현실이 되는 걸 보니 정말 기쁨. 몇 년이나 꿈꿔 왔지만 오랫동안 진전이 거의 없는 듯했음.
+언젠가는 모든 핵심 소프트웨어가 정형 검증을 거치고, 재현 가능한 컴파일러 도구 체인으로 빌드되는 세상에서 살 수 있기를 바람.</li>
+      <li>더 과감하게 모든 소프트웨어를 검증해 보자. 지금의 정형 검증은 예전에 테스트 주도 개발(TDD)을 하던 것보다 그리 어렵지 않음. 테스트가 개발의 필수 요소가 됐듯 정형 검증도 그래야 함. 다만 필요한 도구를 개발해야 함.
+GitHub 팀이 일반적인 웹 앱을 검증하는 예를 공개함. <a target="_blank" rel="noopener" href="https://githubnext.com/projects/pdd-kit/">https://githubnext.com/projects/pdd-kit/</a>.
+지금은 도구가 부족해 이 접근법에도 한계가 있음. 위 예에서는 데이터베이스 연산을 검증 대상에 넣지 못했는데, 우리 팀은 이를 가능하게 할 데이터베이스 정형 모델을 <a target="_blank" rel="noopener" href="https://github.com/vihren-dev/belay">https://github.com/vihren-dev/belay</a>에서 만들고 있음. 이 모델과 커뮤니티가 개발하는 여러 도구가 갖춰지면 결국 누구나 실무에 정형 기법을 쓸 수 있을 것임.</li>
+      <li>Amazon의 TLS 라이브러리 s2n도 수년 전부터 이 분야에서 진행해 온 프로젝트임. 기계어 수준에서 워낙 철저하게 정형 검증을 하다 보니 TLS 1.2 명세 자체에 버그가 있음까지 증명해 냄.</li>
+      <li>정형 검증이 일반 소프트웨어 개발에 자리 잡는 데 큰 진전이지만, 아직 갈 길이 멂.
+우선 일부 검증 문제는 계산으로 풀 수 없음. 극히 일부라 아마 대부분 신경 쓰지 않겠지만 근본적인 한계임. 그다음으로는 명세와 실제로 원하는 동작 사이의 간극이 남아 있음.</li>
+      <li>정형 검증과 이 분야에 입문하기 좋은 튜토리얼이나 블로그가 있을까? 어디서부터 시작하면 좋을까?</li>
+      <li>ARM ISA 모델이 실제 명령어 집합을 얼마나 충실히 반영했는지 궁금함. 증명의 출발점을 어느 계층으로 잡든 그 아래 계층의 버그는 빠질 수밖에 없고, 여기서도 부채널 같은 건 당연히 검증 대상에서 빠질 것임.
+그래도 ARM ISA 전체를 모델링했다기엔 1만 5천 줄이 꽤 적어 보여서 놀랐음.</li>
+      <li>시스템 명령어와 기존 확장 명령어를 제외하고 libsignal이 실제로 생성하는 AArch64 사용자 공간 명령어만 모델링했다면 1만 5천 줄도 납득이 감.</li>
+      <li>최근 정형 검증 분야의 진전이 대단함. 개인적으로는 AI가 생성한 코드를 정말 쓸 만하고 신뢰할 수 있게 만드는 결정적 수단이 결국 정형 검증이 될 거라고 봄.</li>
+      <li>이게 ‘신뢰에 대한 신뢰’ 문제의 궁극적인 해법이 될 수 있을까? 컴파일러가 변조됐다면 들통날 테니 말임.</li>
+      <li>‘신뢰에 대한 신뢰’ 공격은 컴파일러 백도어와 공급망 공격을 결합한 것임. 실제로 이런 공격을 받는다면 Lean 검사기부터 변조된 컴파일러로 빌드돼 이미 오염됐을 수 있음. 검사를 실행하는 운영체제 역시 고급 언어로 작성해 어떤 컴파일러인지도 모르는 도구로 빌드했으니 마찬가지임.
+여기서 정말 벗어나려면 별도로 검증을 마친 다른 시스템에서 구성 요소 하나하나를 전부 검증해야 함.</li>
+      <li>Lean 자체도 컴파일러라는 걸 잊지 말아야 함. 증명 검사기는 엄밀히 말하면 함수형 프로그래밍 언어의 타입 검사기이므로, 이론적으로는 Lean도 같은 공격을 받을 수 있음.</li>
+      <li>하지만 변조된 CPU는 잡아내지 못할 것임.</li>
+      <li>참고로 Rust는 OCaml로 부트스트랩했고, OCaml은 바이너리 파일에서 출발해 부트스트랩한 언어임.</li>
+      <li>Lean 코드 400만 줄이라니, 그리 좋아 보이지 않음. 이게 C 코드로는 몇 줄 분량일까? 너무 방대해서 들여다보기 어렵다는 걸 이용해 증명으로 밀어붙이는 것처럼 들림.</li>
+      <li>Signal은 계정을 만들 때 전화번호를 필수로 요구해서, 그렇지 않았을 때보다 사생활 보호 수준이 낮다는 걸 나도 정형 검증할 수 있음.
+그래, 사생활 보호와 익명성이 다르다는 건 알고 있으니 굳이 그 차이를 길게 설명할 필요는 없음.</li>
+      <li>일반화 리만 가설(GRH)을 비롯해 이렇게 마구 찍어 낸 증명은 전부 그 자체로도 엉망인 Lean을 상대로 한 적대적 퍼징에 불과함. 이 상황 자체가 터무니없는데 다들 그대로 받아들이는 게 충격적임.
+바이브 코딩으로 만든 con-leche나 역시 바이브 코딩으로 이식한 con-ron도 아무것도 증명하지 못함. 자세한 내용은 <a target="_blank" rel="noopener" href="https://github.com/leanprover/con-leche/issues/30">https://github.com/leanprover/con-leche/issues/30</a>을 참고하면 됨.</li>
+      <li>이 얘기를 좀 더 들어 보고 싶음. 실제로 그런 일이 벌어졌다고 확인된 예가 많은가?</li>
+      <li>조금 더 구체적으로 얘기해 줄 수 있을까? 정확히 무엇에 반대하는 건가? LLM 사용 자체인지, 증명이 틀렸다는 건지, 아니면 증명할 가치가 없다는 건지?</li>
+      <li>AI가 뭔가 해낼 수 있다는 걸 인정하느니 차라리 집합론을 의심하는 지경까지 온 건가?</li>
+      <li>Lean 코드 400만 줄을 먼저 다 검토하기 전엔 비판도 못 한다니, 참 잘 돌아가는 세상임. /s.</li>
+    </ul></article><hr><a class=orig href="https://news.hada.io/topic?id=39262" target=_blank rel=noopener>🔗 원문 보기 · news.hada.io/topic</a>

@@ -1,0 +1,106 @@
+<div class="topic" data-topic-state-id="39282" data-topic-state-scope="detail" data-topic-voteable="1"><p class="topicinfo">1P by <a target="_blank" rel="noopener" href="https://news.hada.io/@neo">GN⁺</a>  | <a target="_blank" rel="noopener" href="https://news.hada.io/topic?id=39282">★ favorite</a></p><div class="topic_contents"><div><ul>
+<li>Eugene Yan이 NeurIPS 2026 워크숍 기조연설에서 AI에 일을 맡길 때 매번 성공하는 과제가 얼마나 되는지, 결과를 검토하고 고치는 데 사람의 시간이 얼마나 드는지 평가하자고 제안함</li>
+<li>ThinkingBox에서 1회 평균 성공률은 GPT-5.4가 65%로 GPT-6 Astra의 58%보다 높았지만, 20회 모두 성공한 과제는 각각 128개와 231개로 순위가 뒤집힘</li>
+<li>평가 자체도 불안정해 LiveMCPBench의 95개 과제를 같은 에이전트와 채점 모델로 23회 평가했을 때 최저 58%, 최고 77%를 기록함</li>
+<li>모델이 실수해도 채점기가 통과시키는 경우도 있음. 이메일에 완료 3건과 미완료 4건을 보고하는 과제에서는 두 숫자를 뒤바꿔도 정답으로 처리함</li>
+<li>GDPval을 토대로 검토와 재작업 비용까지 계산한 예시에서 전문가 혼자 작업하면 약 360달러, GPT-4o를 쓰면 402달러, GPT-5를 쓰면 307달러가 들었음</li>
+</ul>
+<h2>한 번이라도 성공하는 모델과 매번 성공하는 모델</h2>
+<ul>
+<li>Eugene Yan은 <a target="_blank" rel="noopener" href="https://judge2026.github.io/">NeurIPS 2026 AI 평가 워크숍 JUDGe</a>의 <a target="_blank" rel="noopener" href="https://eugeneyan.com/speaking/neurips-2026">기조연설</a>에서 모든 결과를 일일이 검토하지 않고도 일을 맡길 수 있는 모델을 어떻게 가려낼지 질문함</li>
+<li>MMLU에서 객관식 답안 A, B, C, D를 대조하던 때와 달리, 이제 모델은 지식 업무부터 컴퓨터 조작까지 더 다양한 일을 자율적으로, 때로는 며칠씩 수행함
+<ul>
+<li><a target="_blank" rel="noopener" href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR의 작업 시간 지평 측정치</a>는 TH1.1에서 16시간을 넘었고, 검증 가능한 과제만 따로 본 TimeHorizon2에서는 30시간에 근접했으며, MirrorCode에서는 130시간에 달함</li>
+</ul>
+</li>
+<li><a target="_blank" rel="noopener" href="https://commandline.microsoft.com/thinkingbox-part-two-expanded-model-evals-reinforcement-learning-rewards/">ThinkingBox</a>는 예약 변경 등 약 500개 업무 과제를 각각 20회 실행하고, 최종 기록이 정확하면 성공으로 판정함
+<ul>
+<li>한 번 시도했을 때의 평균 성공률은 GPT-5.4가 65%, GPT-6 Astra가 58% 였음</li>
+<li>20번 모두 성공한 과제는 GPT-5.4가 128개, GPT-6 Astra가 231개로, GPT-6 Astra에 일관되게 맡길 수 있는 과제가 103개 더 많았음</li>
+<li>어떤 과제에서 일관되게 성공하고 실패하는지 알면, 매번 성공하는 업무부터 점진적으로 위임하고 나머지는 사람이 점검할 수 있음</li>
+</ul>
+</li>
+<li>업무를 맡기는 방식에 따라 유용한 지표도 달라짐
+<ul>
+<li><pre>pass@k</pre> — k번 시도해 한 번이라도 성공하는지 측정해 모델이 해당 과제를 수행할 능력이 있는지 확인함</li>
+<li><pre>pass@1</pre> — 한 번 시도했을 때의 평균 성공률로, 80%라면 다섯 번에 한 번꼴로 실패해 여전히 사람이 모든 결과를 검토해야 한다는 게 Yan의 판단</li>
+<li><pre>pass^k</pre> — <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2406.12045">τ-bench</a>에서 도입한 지표로, k번 모두 성공하는지 측정해 자율 에이전트나 백그라운드 업무의 신뢰성을 평가함</li>
+</ul>
+</li>
+<li>매번 성공하는지 측정하려면 평가 과제 자체가 100% 통과 가능해야 함. 정답을 오답으로 처리하는 채점 오류가 한 번만 있어도 해당 과제는 전회 성공 기준을 충족하지 못함</li>
+</ul>
+<h2>모델을 바꾸지 않아도 점수가 달라지는 이유</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2607.02577">LiveMCPBench 반복 평가 연구</a>에서는 같은 에이전트와 채점 모델로 같은 과제 95개를 23회 평가했을 때 성공률이 최저 58%에서 최고 77%까지 19%p 벌어짐
+<ul>
+<li>길고 개방적인 과제에서는 에이전트가 매번 다른 경로를 택할 수 있고, 이 연구에서는 채점 모델도 매번 과제 설명을 읽고 채점 기준을 새로 작성함</li>
+<li>도구 설명이나 실행 환경을 수정한 뒤 점수가 떨어져도 변경 때문인지 평가 자체의 변동 때문인지 한 번의 실행으로는 구분하기 어려움</li>
+</ul>
+</li>
+<li><a target="_blank" rel="noopener" href="https://www.anthropic.com/engineering/infrastructure-noise">Terminal-Bench 2 실험</a>에서는 모델, 실행 도구, 과제가 같아도 CPU와 메모리 제한을 엄격하게 적용하자 점수가 6%p 낮아짐
+<ul>
+<li>한 과제에서는 모델이 해결 코드를 쓰기도 전에 pandas와 scikit-learn을 설치하던 컨테이너의 메모리가 바닥남</li>
+<li>Yan은 모델 역량만 보려면 인프라 오류로 중단된 과제를 제외하는 쪽을 선호하지만, 자원 제약에 맞춰 일하는 능력도 평가해야 한다는 반론이 있어 결론을 유보함</li>
+</ul>
+</li>
+<li>평가는 여러 번 실행하고 신뢰구간을 함께 보고하며, 같은 과제에서 모델 크기와 추론 노력 수준을 바꿔 가며 비용 대비 성능 곡선을 비교할 것을 권함</li>
+<li>모델별 곡선이 크게 겹치거나 추론에 더 많은 비용을 쓰고도 점수가 떨어진다면, 실행 기록에서 채점 오류나 풀 수 없게 설계된 과제, 추가 작업에 대한 감점 여부를 살펴볼 필요가 있음</li>
+</ul>
+<h2>좋은 답을 떨어뜨리고 틀린 답을 통과시키는 채점기</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://preferencemodel.com/blog/terminal-bench-4-is-saturated/">Terminal-Bench 4 과제를 재구성한 실험</a>에서 요구사항을 명시하자 같은 모델의 통과율이 63%에서 89%로 상승함</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/zapier/AutomationBench/blob/4a8e106/automationbench/domains/finance/tasks.py#L15581-L15592">AutomationBench의 이메일 채점 코드</a>는 감사 준비가 끝난 항목 3개와 미완료 항목 4개를 보고하는 과제에서 숫자 3과 4가 있는지 확인함
+<ul>
+<li>두 항목의 개수를 뒤바꾸거나 날짜, 번호, ID에 해당 숫자가 들어가도 통과할 수 있음</li>
+</ul>
+</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2504.01382">실제 웹사이트 136곳에서 300개 과제를 수행한 웹 에이전트 평가</a>에서는 같은 에이전트의 성공률을 사람이 61.3%, GPT-4o가 71.8%, o4-mini가 58.3%로 판정함
+<ul>
+<li>GPT-4o는 틀린 결과를 더 많이 통과시켰고, o4-mini는 맞는 결과를 더 많이 탈락시킴</li>
+<li>가능하면 모범 답안을 제공하고 점수를 보고할 때 채점 모델 버전을 명시하며, 기존 모델의 지원이 끝나 교체할 때는 사람의 판단과 얼마나 일치하는지 다시 검증해야 함</li>
+</ul>
+</li>
+<li>모델이 좋아질수록 남은 실패 중 채점 오류의 비중이 커짐. Yan은 점수가 70~80%에 이르면 남은 실패의 상당수, 어쩌면 절반 이상이 채점 등 평가 자체의 오류일 수 있다고 추정함</li>
+<li>오답 판정을 받은 실행 기록은 사람이 직접 살펴보고, 반대로 아무 일도 하지 않거나 채점의 허점을 노리도록 지시한 에이전트도 통과하는지 시험할 것을 권함</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2501.14249">Humanity’s Last Exam</a>은 더 어려운 문제를 만드는 데 전문가 약 1,000명이 참여하고 상금 50만 달러를 내걸었지만, 평가 분야 전반에서 채점기 검증에 얼마나 공을 들이는지는 불분명함
+<ul>
+<li>특히 채점기를 모델 훈련에 쓰면 잘못된 행동에 보상을 주거나, 정상적으로 통과할 수 없는 과제에서 모델이 채점의 허점을 이용하도록 가르칠 위험이 있음</li>
+</ul>
+</li>
+</ul>
+<h2>실제 협업에서 달라지는 좋은 결과의 기준</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude%20Opus%205%20System%20Card.pdf">FrontierCode 1.1에서 Opus 5</a>는 추론에 더 많은 노력을 들일수록 요청 범위를 넘어 코드를 수정해, 유용한 변경까지 감점받는 사례가 있었음
+
+</li>
+<li>벤치마크는 흔히 요구사항과 제약을 20~30줄짜리 첫 프롬프트에 모두 담지만, 실제 협업에서는 대화하며 아이디어를 구체화하고 중간에 요구사항을 바꾸기도 함</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2505.06120">Laban 등의 모의 대화 실험</a>에서 요청을 여러 차례에 나눠 전달하자 점수가 평균 39% 낮아짐. 이런 하락은 주로 같은 과제의 성공 여부가 실행마다 달라진 데서 비롯됨
+<ul>
+<li>모델이 세부 정보를 다 받기 전에 답을 내놓고 초반의 잘못된 답을 고수하는 것이 원인으로 추정됨</li>
+<li>요구사항을 여러 차례로 나누고 모의 사용자가 일부 정보를 보류해 <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.26233">모델이 필요한 질문을 하는지</a> 시험할 수 있음</li>
+</ul>
+</li>
+<li>최종 결과 외에도 요청이 바뀌었을 때 적응하는지, 사용자가 놓친 부분을 질문으로 짚어내는지, 사람이 이해하기 쉽게 쓰는지를 평가하는 방법은 아직 열린 문제임</li>
+</ul>
+<h2>토큰 비용보다 비쌀 수 있는 사람의 검토와 재작업</h2>
+<ul>
+<li>전체 과제의 80%가 보통이고 20%가 어렵다고 가정하면, 검증을 최소화한 모델은 보통 과제만 통과해 성공률 80%를 기록함
+<ul>
+<li>계획과 검증에 두 배의 비용을 쓰는 모델이 어려운 과제도 절반 해결한다면 전체 성공률은 90%로 오르고 사람이 떠안는 실패 건수는 절반으로 줄어듦</li>
+<li>남은 과제는 사람이 해결하기도 유난히 어렵고, 모델이 실패를 알리지 않으면 무엇이 틀렸는지 찾기 위해 완료된 것처럼 보이는 작업까지 계속 점검해야 함</li>
+</ul>
+</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2510.04374">GDPval</a>을 바탕으로 한 비용 비교에서는 전문가가 혼자 일하면 약 360달러가 들고, AI를 쓰면 토큰 비용은 1달러 미만이지만 전문가가 결과를 검토할 때마다 86달러가 든다고 가정함
+<ul>
+<li>재작업까지 포함하면 GPT-4o를 쓸 때는 총 402달러로 전문가 단독 작업 비용 약 360달러를 넘어섰지만, GPT-5는 재작업 비용이 적어 총 307달러로 낮아짐</li>
+</ul>
+</li>
+<li>GDPval은 과제별로 전문가의 작업 시간과 비용을 확보했지만, 이런 자료를 수집하는 데도 비용이 많이 들어 다양한 지식 업무에서 사람의 시간과 주의력을 어떻게 측정할지가 과제임</li>
+</ul>
+<h2>전문가도 검증하기 어려운 작업은 어떻게 평가할까?</h2>
+<ul>
+<li>수십만 줄의 코드로 작성한 수학 증명처럼 검토할 수 있는 전문가가 드물거나, 모델이 며칠에 걸쳐 작성한 법률 문서와 재무 분석처럼 검토량이 방대한 작업이 늘고 있음</li>
+<li>한 가지 대안은 현실에 채점을 맡기는 것으로, <a target="_blank" rel="noopener" href="https://andonlabs.com/evals/vending-bench-2">Vending-Bench</a>는 모의 상점의 수익성을 측정하고 <a target="_blank" rel="noopener" href="https://www.anthropic.com/research/project-vend-2">Project Vend</a>는 실제 상점에서 이를 시험함</li>
+<li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2409.19839">현실의 사건을 예측</a>하게 한 뒤 결과와 대조할 수도 있지만, 이런 방식은 피드백을 받기까지 오래 걸려 모델 훈련에 활용하기 어렵다는 한계가 있음</li>
+</ul>
+</div></div></div>

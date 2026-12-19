@@ -1,0 +1,323 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Sculta: AI 에이전트용 1.7MB Rust 3D 모델링 엔진</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;margin:auto;padding:16px;color:#222}a{color:#1a5fd0}h1{font-size:1.5rem}h2{font-size:1rem;color:#888;margin:28px 0 10px}.card{display:block;padding:14px 16px;margin:0 0 12px;border:1px solid #e3e3e8;border-radius:10px;color:inherit;text-decoration:none}.card:hover{border-color:#1a5fd0}.card h3{margin:0 0 6px;font-size:1.08rem;line-height:1.4}.card p{margin:0;color:#444}.meta{font-size:.82rem;color:#888;margin-top:6px}.orig{display:block;padding:12px 14px;margin:0 0 18px;background:#eef3fc;border-radius:10px;font-weight:600;word-break:break-all}.sum{padding:12px 14px;border-left:3px solid #1a5fd0;background:#f6f6f8;margin:0 0 20px}article img{max-width:100%;height:auto}article pre{overflow:auto;background:#f4f4f6;padding:10px}article p pre{display:inline;padding:1px 4px}article table{display:block;overflow:auto}.video{position:relative;padding-top:56.25%}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.note{color:#888;font-size:.9rem}@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}.card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}article pre{background:#1e1e22}}</style><p><a href=../index.html>← 목록</a></p><a class=orig href="https://github.com/wrong-nebula/sculta" target=_blank rel=noopener>🔗 원문 보기 · github.com/wrong-nebula/sculta</a><h1>Sculta: AI 에이전트용 1.7MB Rust 3D 모델링 엔진</h1><p class=meta>Sculta - AI 에이전트를 위한 1.7MB짜리 3D 모델링 엔진</p><p class=meta>GeekNews · 2026-12-17 · <a href="https://news.hada.io/topic?id=39145" target=_blank rel=noopener>GeekNews 토론</a></p><div class=sum>Sculta는 AI 에이전트용으로 만든 약 1.7MB 크기의 순수 Rust 기반 헤드리스 3D 폴리곤 모델링 엔진으로, CLI, WASM, MCP 서버 형태로 제공된다. 자체 벤치마크에서 헤드리스 Blender(bpy) 대비 콜드 스타트 평가와 GLB 내보내기가 약 77~89배 빠르고, 토큰 사용량은 3.49배 적으며, 통과율은 79.1%에서 95.5~100%로 높았다고 보고한다. 이 수치는 저자가 측정한 결과이며 독립 검증은 확인되지 않았다.</div><article><p dir="auto">A ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D polyhedral modeling engine built for AI agents — CLI, WASM, and MCP server.</p>
+    <p>
+  <img src="https://github.com/wrong-nebula/sculta/raw/main/assets/readme_hero.png" alt="Sculta — Pure-Rust Rewrite of Headless Blender for AI Agents"/>
+</p>
+    <p>Sculta replaces headless Blender's 3D mesh modeling, boolean, and studio-preview workflow for AI agents with a single pure-Rust binary—trading the 953 MB desktop stack and brittle <pre>bpy</pre> scripting for a compact declarative pipe language (<pre>Sculta-Pipe</pre>), semantic edge/face selectors, strict-by-default manifold CSG booleans, transactional snapshots, and a built-in zero-GPU studio renderer.</p>
+    <table>
+      <tr><th>Metric</th><th>Stock Headless Blender 5.3 (<pre>bpy</pre>)</th>
+<th>Sculta</th><th>Improvement</th></tr>
+      <tr><td>Cold-Start Eval + GLB Export</td><td>1,306.8 ms</td><td>15.3 ms 8-model suite (<pre>3.9 ms</pre> batch flange)</td>
+<td>~77×–89× faster</td></tr>
+      <tr>
+        <td>Completion Tokens (12-model avg)</td>
+        <td>294,661 total</td>
+        <td>84,551 total</td>
+        <td>3.49× fewer (up to 15.5×)</td>
+      </tr>
+      <tr><td>Pass Rate (12 models / 9 labs)</td><td>79.1% (<pre>bpy</pre>)</td>
+<td>95.5% – 100%</td><td>+16.4 pp</td></tr>
+      <tr>
+        <td>Binary / Install Footprint</td>
+        <td>953 MB</td>
+        <td>~1.7–1.8 MB native (~0.8–0.99 MB WASM)</td>
+        <td>~530× smaller</td>
+      </tr>
+      <tr><td>Peak Memory RSS</td><td>223 MB</td><td>~6–14 MB (<pre>6.1 MB</pre> macOS / <pre>13.5 MB</pre> Linux)</td>
+<td>~16×–36× less RAM</td></tr>
+      <tr><td>MCP Tool Schema Budget</td><td>—</td><td>900 <pre>o200k</pre> tokens (4 tools, Native = WASM)</td>
+<td>Fused 1-turn <pre>eval+out[]</pre></td>
+</tr>
+    </table>
+    <ul>
+      <li>Declarative <pre>Sculta-Pipe</pre> Language: Chain primitives and ops cleanly (<pre>box | bevel | shell | cut</pre>) with semantic selectors (<pre>vertical</pre>, <pre>top_rim</pre>, <pre>bottom_rim</pre>, <pre>outer_rim</pre>, <pre>top</pre>, <pre>sides</pre>)—zero fragile integer vertex indices.</li>
+      <li>Fast, Watertight Pure-Rust Kernel: Double-precision polyhedral mesh kernel (watertight manifold polygons/triangles), BVH-localized booleans with automatic batch chunking &amp; fallback for multi-hole patterns, Link-Condition coplanar mesh simplification, ring-preserving bevels, shell/solidify, crease-aware Catmull-Clark subsurf, <pre>pipe</pre>, <pre>loft</pre> (<pre>segs</pre> 8..128), helical <pre>thread</pre>, <pre>sweep</pre>, <pre>text3d</pre>, and <pre>pattern_linear</pre>/<pre>pattern_radial</pre>.</li>
+      <li>Spatial Constraints, Feature Queries &amp; Deterministic Craftsmanship Lint: Relational placement (<pre>| on(base)</pre>, <pre>| align(axis, min|center|max, val)</pre>), BVH-accelerated 3D <pre>clearance(a, b)</pre>, 2D <pre>section(part, z)</pre> loop/area queries, deterministic <pre>features(part)</pre> geometric fact extraction (planes, bores/bosses, symmetry, <pre>min</pre>/<pre>p01</pre>/<pre>med</pre> wall thickness — cached lazily per part and available via <pre>sculta inspect &lt;mesh&gt;</pre> or MCP <pre>inspect(part=...)</pre>), Euler genus (<pre>g</pre>) diagnostics, and <pre>sculta lint</pre> / <pre>--critique</pre> / MCP <pre>inspect({ lint: true })</pre> (zero-ML-weight craftsmanship checks + pairwise assembly contact graph: <pre>INTERSECTING</pre>, <pre>CONTACT</pre>, <pre>NEAR_GAP</pre>, <pre>DISJOINT</pre>; emits 0 extra tokens on clean builds).</li>
+      <li>Zero-GPU Rendering &amp; Blueprints: Built-in 4-view (<pre>quad</pre>) or single-view (<pre>front|back|right|left|top|iso</pre>) studio PNG renderer with branchless SSAO-lite + depth silhouettes + L1-streaming pure-Rust Deflate compression (<pre>~20–75 KB</pre> PNG in ~2.8 ms), plus dimensioned 1200×900 vector SVG technical blueprints (<pre>sculta draw</pre>).</li>
+      <li>Geometry Import, Decimation &amp; Export: Pure-Rust <pre>.glb</pre> (glTF 2.0 Y-up geometry, node transforms, and PBR factors — see <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/reference/language-and-formats.md#what-survives-a-glb-import--export-round-trip">what survives a <pre>.glb</pre> round trip</a>), <pre>.obj</pre>, and <pre>.stl</pre> importers (<pre>load("item.glb")</pre>), topology-preserving QEM mesh decimation (<pre>| decimate(0.5)</pre>), native <pre>.glb</pre> (PBR factors + generated LSCM UVs via <pre>unwrap()</pre>), analytic B-Rep ISO 10303-21 <pre>.step</pre> AP214 (lifts <pre>PLANE</pre>, <pre>CYLINDRICAL_SURFACE</pre>, <pre>CONICAL_SURFACE</pre>, <pre>SPHERICAL_SURFACE</pre>, and <pre>TOROIDAL_SURFACE</pre> with exact <pre>LINE</pre>/<pre>CIRCLE</pre>/<pre>ELLIPSE</pre>/C¹ <pre>B_SPLINE_CURVE</pre> edges, verified against OpenCASCADE 8.0, with automatic watertight planar-facet fallback for deformed/imported meshes), <pre>.3mf</pre>, <pre>.stl</pre>, <pre>.obj</pre>, <pre>.svg</pre>, <pre>.png</pre>, and export-only <pre>.blend</pre> (via optional local Blender bridge; see the <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/reference/language-and-formats.md#export-and-import-formats">format matrix</a>). Declare your model unit with <pre>units("mm")</pre> (or <pre>sculta eval --unit mm</pre>; default metres) and <pre>.3mf</pre>/<pre>.step</pre> carry it, <pre>.glb</pre> is scaled to metres.</li>
+      <li>Optional Headless Server (<pre>sculta-server</pre>): Separate opt-in HTTP/1.1 worker crate (<pre>cargo build --release -p sculta-server</pre>, compact static binary, <pre>&lt; 5 MB</pre> scratch <pre>Dockerfile</pre>) with zero impact on the core <pre>sculta</pre> CLI, <pre>sculta-mcp</pre>, or <pre>sculta</pre> npm/WASM bundle.</li>
+    </ul>
+    <pre>npx -y sculta-3d eval --strict --out flange.glb --render flange.png --draw flange.svg &lt;&lt;'EOF'
+flange = box(4, 2, 0.4)
+  | mat("brushed_steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+  | cut(cyl(0.5, 1))
+  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])
+section(flange, 0.0)
+EOF</pre>
+    <pre>git clone https://github.com/wrong-nebula/sculta.git
+cd sculta
+cargo build --release
+./target/release/sculta eval --strict --out flange.glb --render flange.png --draw flange.svg &lt;&lt;'EOF'
+flange = box(4, 2, 0.4)
+  | mat("brushed_steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+  | cut(cyl(0.5, 1))
+  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])
+section(flange, 0.0)
+EOF</pre>
+    <p>
+  <img src="https://github.com/wrong-nebula/sculta/raw/main/assets/readme_quad_views.png" alt="Built-In Pure-Rust 4-View Studio Renders"/>
+</p>
+    <p dir="auto">Sculta is designed for drop-in agent use via MCP, CLI, Agent Skills, or GBNF constrained decoding:</p>
+    <ul>
+      <li>Let your coding agent set Sculta up: paste into Claude Code, Codex, Cursor, or Antigravity:
+<pre>Run `curl -fsSL https://raw.githubusercontent.com/wrong-nebula/sculta/main/docs/agent-setup.md`, read all of it, and set up Sculta for me.
+</pre></li>
+      <li>Agent setup runbook: <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/agent-setup.md"><pre>docs/agent-setup.md</pre></a></li>
+      <li>LLM Agent Skill: <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/SKILL.md"><pre>SKILL.md</pre></a></li>
+      <li>Machine-readable index: <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/llms.txt"><pre>llms.txt</pre></a></li>
+      <li>Full agent integration guide: <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/AGENTS.md"><pre>AGENTS.md</pre></a></li>
+      <li>Export an assembly: <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/AGENTS.md#export-two-named-parts-in-one-glb">Keep two named parts in one GLB with the CLI or MCP</a>.</li>
+      <li>Constrained-decoding grammar: <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/grammar/sculta_pipe.gbnf"><pre>grammar/sculta_pipe.gbnf</pre></a> (<pre>sculta spec --gbnf</pre>)</li>
+    </ul>
+    <p>Use a single Sculta producer for a CAD export, or pass its mesh directly to a renderer. Conditioning and animation are available when a goal calls for them. The goal planner works backward from the requested outputs, selects producers and reuses shared prerequisites. Rigid assembly is one available recipe. <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/examples/goal-planner/README.md">Goal planner guide</a></p>
+    <p>Available engines include Sculta for geometry and CAD export, <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/hullyeah">Hullyeah</a> for mesh conditioning and collision hulls, <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/bonedry">BoneDry</a> for rigging and animation, <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/jolteon">Jolteon</a> for lighting and rendering, and <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/examples/goal-planner/README.md#rootcause-environments">RootCause</a> for optional world generation.</p>
+    <p>Add Sculta's MCP server (4 tools: <pre>eval</pre>, <pre>inspect</pre>, <pre>tx</pre>, <pre>export</pre> — 900 <pre>o200k</pre> tokens total, with fused <pre>eval(out=[])</pre>, batched <pre>export(paths=[])</pre>, named <pre>view</pre>, <pre>inspect(part/lint)</pre>, delta-first <pre>observe()</pre>, staleness <pre>sync:</pre>, and opt-in <pre>--log</pre> JSONL session journaling across native &amp; WASM) to any MCP client:</p>
+    <pre>{
+  "mcpServers": {
+    "sculta": {
+      "command": "npx",
+      "args": ["-y", "-p", "sculta-3d", "sculta-mcp"]
+    }
+  }
+}</pre>
+    <p dir="auto">Or invoke directly from any shell-capable agent:</p>
+    <pre>sculta spec                                                # ~485-token language reference
+sculta eval --strict --critique --out out.glb script.sculta # transactional eval + 0-tok clean critique
+sculta inspect part.stl                                    # invariants + compiled CAD facts (planes, bores, wall thickness)
+sculta lint --json script.sculta                            # Layer A geometric lint + contact graph
+sculta render --out preview.png script.sculta               # 4-view studio PNG (~2.8 ms, zero GPU)
+sculta draw --out blueprint.svg script.sculta               # dimensioned vector engineering blueprint</pre>
+    <p>When a Boolean result depends on shifting the tool, strict evaluation rolls back
+with <pre>SCULTA_BOOLEAN_APPROXIMATE</pre>. The CLI defaults to strict mode, exits with
+code 3 and writes no output for that operation.</p>
+    <p>Use <pre>--no-strict</pre> or a session with <pre>strict: false</pre> to inspect the result. The
+warning reports the largest measured movement of a tool vertex in model units.
+Output error can be larger. Check <pre>boolean_approximate</pre> in eval or lint JSON,
+or <pre>asset.extras.boolean_approximate</pre> in a GLB. The flag covers the entire
+scene, including exports of unaffected parts. To resume strict evaluation and
+export, undo the shifted operation, restore a clean checkpoint or reset the scene.</p>
+    <p>HTTP binary responses and the JavaScript one-shot helpers <pre>exportMesh</pre>,
+<pre>renderPng</pre> and <pre>drawSvg</pre> reject known approximations even in permissive mode.
+Request HTTP <pre>format=json</pre> to read the warning. In JavaScript, review the
+observation from <pre>session.eval(code, { strict: false })</pre> before calling
+<pre>session.exportBytes(...)</pre> or <pre>session.exportSceneBytes(...)</pre>.</p>
+    <p>Install or run Sculta's zero-dependency WebAssembly engine directly from npm (<a target="_blank" rel="noopener" href="https://www.npmjs.com/package/sculta-3d">npmjs.com/package/sculta-3d</a>) on macOS, Linux, Windows, or in JavaScript/TypeScript:</p>
+    <pre>npm install sculta-3d          # JS/TS ESM + WASM library + CLI + MCP server
+npx -y sculta-3d eval --strict --out part.glb script.sculta
+npx -y -p sculta-3d sculta-mcp  # stdio MCP server</pre>
+    <pre>import { evalPipe, exportMesh, renderPng } from "sculta-3d";
+
+const obs = await evalPipe(`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))`, { strict: true });
+const glb = await exportMesh(`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))`, "glb");
+const png = await renderPng(`flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))`, 512);</pre>
+    <p>To place a preview over another image, use
+<pre>session.exportViewPngBytes({ view: "top", transparent: true, labels: false })</pre>.
+<pre>transparent</pre> writes an RGBA PNG. Setting <pre>labels</pre> to <pre>false</pre> centres the model
+and removes view names and quad dividers. Both options work independently
+on a single part or the full scene (<pre>scene: true</pre>).</p>
+    <p>Starting with v0.4.7, the installers verify the archive’s SHA-256 checksum and install <pre>sculta</pre> and <pre>sculta-mcp</pre> without Rust or Node.</p>
+    <pre># Linux (x86_64/aarch64, static musl) and macOS (Apple Silicon/Intel) → ~/.local/bin
+curl -fsSL https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/install.sh | sh</pre>
+    <pre># Windows x64 → %LOCALAPPDATA%\sculta\bin
+irm https://raw.githubusercontent.com/wrong-nebula/sculta/main/scripts/install.ps1 | iex</pre>
+    <p>Or download the archive yourself from <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/releases/latest">Releases</a>: <pre>sculta-linux-{x86_64,aarch64}-musl.tar.gz</pre>, <pre>sculta-macos-{aarch64,x86_64}.tar.gz</pre>, <pre>sculta-windows-x86_64.zip</pre> (plus matching <pre>sculta-server-*</pre> archives).</p>
+    <p>Because <pre>wasm/sculta.wasm</pre> is a ~0.8 MB zero-import WebAssembly module (zero WASI, zero top-level <pre>node:*</pre> imports) and the static Linux builds are ~1.3 MB LTO <pre>musl</pre> binaries (no GPU, ~6–14 MB RAM), Sculta runs almost anywhere:</p>
+    <table>
+      <tr>
+        <th>Environment</th>
+        <th>Providers / Runtimes</th>
+        <th>How to Run</th>
+      </tr>
+      <tr><td>Edge &amp; Browsers</td><td>Cloudflare Workers, Vercel Edge, Netlify Edge, Deno Deploy, Supabase Edge Functions, Fastly Compute, Chrome/Safari/Firefox</td><td>Zero-boilerplate on Cloudflare Workers (<pre>workerd</pre> auto-imports <pre>sculta.wasm</pre>); <pre>sculta-3d/edge</pre> + <pre>sculta-3d/sculta.wasm</pre> (or <pre>fetch()</pre>) everywhere else</td>
+</tr>
+      <tr><td>Serverless &amp; Containers</td><td>AWS Lambda (<pre>x86_64</pre> &amp; Graviton <pre>aarch64</pre>), ECS/Fargate, App Runner, Cloudflare Containers, Google Cloud Run, Fly.io, Azure, Railway, Render</td>
+<td><pre>npm install sculta-3d</pre> on Node runtimes, static <pre>musl</pre> binary, or the <pre>&lt; 5 MB</pre> <pre>FROM scratch</pre> <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/Dockerfile"><pre>Dockerfile</pre></a> (<pre>sculta-server</pre>)</td>
+</tr>
+      <tr><td>Agent VMs &amp; Notebooks</td><td><pre>boat.dev</pre>, Modal, E2B, Daytona, Google Colab, Kaggle, Codespaces, Gitpod</td>
+<td><pre>npx -y sculta-3d</pre>, <pre>cargo build --release</pre>, or static Linux binary</td>
+</tr>
+      <tr><td>No-Network Sandboxes</td><td>ChatGPT VM (Code Interpreter / Custom GPTs), air-gapped AWS Lambda &amp; containers</td><td>Upload <pre>sculta-sandbox-linux-x86_64.zip</pre> from GitHub Releases (static <pre>sculta</pre> + zero-dep <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/sandbox/sculta.py"><pre>sandbox/sculta.py</pre></a> + <pre>SKILL.md</pre>)</td>
+</tr>
+    </table>
+    <p><pre>sculta</pre> has zero top-level <pre>node:*</pre> imports. On Cloudflare Workers, the <pre>workerd</pre> export condition automatically selects <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/lib/workerd.mjs"><pre>lib/workerd.mjs</pre></a> (which statically imports <pre>../wasm/sculta.wasm</pre> for Wrangler's built-in <pre>CompiledWasm</pre> rule and auto-recovers the cached WASM instance if an isolate ever traps):</p>
+    <pre>// Cloudflare Worker (zero boilerplate, no nodejs_compat required)
+import { exportMesh } from "sculta-3d";
+
+export default {
+  async fetch(req) {
+    const glb = await exportMesh(await req.text(), "glb", { strict: true });
+    return new Response(glb, { headers: { "content-type": "model/gltf-binary" } });
+  },
+};</pre>
+    <pre>// Vercel Edge / Netlify Edge / Fastly (import ends in .wasm to match bundler rules)
+import scultaWasm from "sculta-3d/sculta.wasm";
+import { exportMesh } from "sculta-3d";
+const glb = await exportMesh("a = box(1, 1, 1)", "glb", { wasm: scultaWasm });
+
+// Browser / Web Worker
+import { loadSculta } from "sculta-3d/edge";
+const engine = await loadSculta(fetch("/sculta.wasm"));</pre>
+    <p>GitHub Releases include static <pre>x86_64-unknown-linux-musl</pre> and <pre>aarch64-unknown-linux-musl</pre> binaries (<pre>sculta</pre> CLI, <pre>sculta-mcp</pre>, and <pre>sculta-server</pre>) plus a single-file offline kit (<pre>sculta-sandbox-linux-x86_64.zip</pre> containing <pre>sculta</pre>, <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/sandbox/sculta.py"><pre>sandbox/sculta.py</pre></a>, and <pre>SKILL.md</pre>). <pre>sandbox/sculta.py</pre> automatically copies the binary to <pre>/tmp/sculta</pre> with <pre>chmod +x</pre> when mounted on a <pre>noexec</pre> volume (such as <pre>/mnt/data</pre> in ChatGPT's VM):</p>
+    <pre>import sys, zipfile
+zipfile.ZipFile("/mnt/data/sculta-sandbox-linux-x86_64.zip").extractall("/tmp/sculta_kit")
+sys.path.insert(0, "/tmp/sculta_kit")
+import sculta
+
+print(sculta.eval_pipe(
+    "flange = box(4, 2, 0.4) | cut(cyl(0.5, 1))",
+    out="/mnt/data/flange.glb",
+    render="/mnt/data/flange.png",
+))</pre>
+    <p>Start from the <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/README.md">Documentation Hub (<pre>docs/README.md</pre>)</a> or jump straight to a guide:</p>
+    <table>
+      <tr>
+        <th>Goal</th>
+        <th>Guide</th>
+      </tr>
+      <tr><td>Build your first watertight 3D part step by step</td><td><a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/tutorials/first-part.md">Tutorial: Build your first watertight 3D part</a></td>
+</tr>
+      <tr><td>Connect Claude Code, Cursor, Codex, ChatGPT VM, or local LLMs</td><td><a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/how-to/connect-ai-agents.md">How to connect AI agents (MCP, CLI, GBNF &amp; Sandboxes)</a></td>
+</tr>
+      <tr><td>Embed <pre>sculta</pre> in Node.js, Cloudflare Workers, Edge, or browsers</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/how-to/embed-wasm-js.md">How to embed sculta in JS, Edge, and Browsers</a></td>
+</tr>
+      <tr><td>Deploy <pre>sculta-server</pre>, Docker, AWS Lambda, or offline sandboxes</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/how-to/deploy-http-server.md">How to deploy Sculta (HTTP, Docker, Cloud &amp; Sandboxes)</a></td>
+</tr>
+      <tr><td>Author in <pre>mm</pre>/<pre>in</pre> or heal &amp; decimate existing meshes</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/how-to/units-and-mesh-processing.md">How to work with units and process existing meshes</a></td>
+</tr>
+      <tr><td>CLI flags, exit codes, and native vs WASM parity</td><td><a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/reference/cli.md">Reference: CLI (<pre>sculta</pre> and <pre>sculta</pre>)</a></td>
+</tr>
+      <tr><td><pre>Sculta-Pipe</pre>, <pre>Sculta-DSL</pre>, units, and format matrix</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/reference/language-and-formats.md">Reference: Language, units, and formats</a></td>
+</tr>
+      <tr><td>MCP schemas, JS/TS/Edge API, and HTTP endpoints &amp; limits</td><td><a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/reference/apis.md">Reference: MCP, JS/TS/Edge, and HTTP APIs</a></td>
+</tr>
+      <tr><td>Design rationale, 6-crate workspace, and transactional kernel</td><td><a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/explanation/why-sculta.md">Why Sculta exists</a> · <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/explanation/architecture.md">Architecture</a></td>
+</tr>
+    </table>
+    <p>All models were evaluated head-to-head on stock headless Blender 5.3.0 (<pre>bpy</pre>) vs Sculta (<pre>Sculta-Pipe</pre>) across 6 cross-category exact-dimension tasks (<pre>flange_plate</pre>, <pre>pipe_tee</pre>, <pre>beveled_enclosure</pre>, <pre>hex_nut</pre>, <pre>subdiv_mug</pre>, <pre>pedestal_bowl</pre>), verified independently with <pre>trimesh</pre> + <pre>scipy</pre> (Chamfer distance, Hausdorff-99, Generalized Winding Number Volumetric IoU, watertight/0-non-manifold checks, and 16-layer planar sliceability).</p>
+    <p>
+  <img src="https://github.com/wrong-nebula/sculta/raw/main/assets/readme_benchmarks.png" alt="12-Model Benchmark Results: Sculta vs Stock Blender 5.3"/>
+</p>
+    <table>
+      <tr><th>Model</th><th><pre>bpy</pre> Pass (P@1 / P@3)</th>
+<th>Sculta Pass (P@1 / P@3)</th><th><pre>bpy</pre> Tokens (API / Comp)</th>
+<th>Sculta Tokens (API / Comp)</th><th><pre>bpy</pre> Mean IoU</th>
+<th>Sculta Mean IoU</th><th>Comp Token Reduction</th></tr>
+      <tr><td><pre>anthropic/claude-opus-5.5</pre></td>
+<td>4/6 · 6/6</td><td>6/6 · 6/6</td><td>15,139 / 9,333</td><td>6,140 / 731</td><td>0.973</td><td>0.980</td><td>12.77×</td></tr>
+      <tr><td><pre>anthropic/claude-haiku-5.5</pre></td>
+<td>4/6 · 5/6</td><td>3/6 · 6/6*</td><td>36,296 / 25,815</td><td>18,159 / 8,474</td><td>0.807</td><td>0.978</td><td>3.05×</td></tr>
+      <tr><td><pre>google/gemini-4-neon</pre></td>
+<td>4/6 · 6/6</td><td>5/6 · 6/6</td><td>28,447 / 20,867</td><td>12,938 / 7,388</td><td>0.970</td><td>0.974</td><td>2.82×</td></tr>
+      <tr><td><pre>google/gemini-4-hydrogen</pre></td>
+<td>3/6 · 5/6</td><td>5/6 · 6/6</td><td>27,794 / 18,297</td><td>10,157 / 5,020</td><td>0.818</td><td>0.989</td><td>3.64×</td></tr>
+      <tr><td><pre>openai/gpt-6.2-astra</pre></td>
+<td>4/6 · 6/6</td><td>4/6 · 6/6</td><td>9,914 / 5,787</td><td>6,798 / 950</td><td>0.970</td><td>0.978</td><td>6.09×</td></tr>
+      <tr><td><pre>openai/gpt-6.2-sol</pre></td>
+<td>4/6 · 6/6</td><td>4/6 · 6/6</td><td>10,333 / 6,239</td><td>7,126 / 1,243</td><td>0.968</td><td>0.972</td><td>5.02×</td></tr>
+      <tr><td><pre>qwen/qwen4-max</pre></td>
+<td>2/6 · 4/6</td><td>4/6 · 6/6</td><td>43,265 / 36,827</td><td>19,161 / 12,133</td><td>0.651</td><td>0.965</td><td>3.04×</td></tr>
+      <tr><td><pre>z-ai/glm-5.4</pre></td>
+<td>5/6 · 6/6</td><td>3/6 · 6/6</td><td>9,380 / 6,151</td><td>11,632 / 2,696</td><td>0.960</td><td>0.985</td><td>2.28×</td></tr>
+      <tr><td><pre>x-ai/grok-4.7</pre></td>
+<td>5/6 · 6/6</td><td>4/6 · 6/6</td><td>88,001 / 76,397</td><td>30,024 / 14,558</td><td>0.966</td><td>0.972</td><td>5.25×</td></tr>
+      <tr><td><pre>deepseek/deepseek-v4.1-flash</pre></td>
+<td>1/6 · 1/6</td><td>3/6 · 4/6</td><td>61,812 / 56,599</td><td>37,825 / 29,120</td><td>0.167</td><td>0.661</td><td>1.94×</td></tr>
+      <tr><td><pre>tencent/hy4-flash</pre> (<pre>none</pre>)</td>
+<td>1/6 · 1/6</td><td>3/6 · 5/6</td><td>52,799 / 22,079</td><td>10,497 / 1,574</td><td>0.159</td><td>0.924</td><td>14.03×</td></tr>
+      <tr><td><pre>mistralai/mistral-large-4-0</pre>†</td>
+<td>0/1 · 1/1</td><td>1/1 · 1/1</td><td>12,666 / 10,270</td><td>1,331 / 664</td><td>1.000</td><td>1.000</td><td>15.47×</td></tr>
+      <tr>
+        <td>Aggregate (67 paired trials)</td>
+        <td>55.2% · 79.1%</td>
+        <td>67.2% · 95.5%</td>
+        <td>395,846 / 294,661</td>
+        <td>171,788 / 84,551</td>
+        <td>0.768</td>
+        <td>0.944</td>
+        <td>3.49×</td>
+      </tr>
+    </table>
+    <p>*On subsequent v0.2+ ring-preserving bevel fixes, <pre>claude-haiku-5.5</pre> improved to 6/6 (100%) Pass@1 (10,920 API tokens) and all 4 re-tested models hit 24/24 (100%) Pass@2 (<pre>0.980</pre> Mean IoU).<br/>
+†Completed 1 paired task (<pre>flange_plate</pre>: 1-shot Sculta vs 3-turn <pre>bpy</pre>) before upstream provider returned HTTP 400.</p>
+    <table>
+      <tr><th>Reasoning Level</th><th>Paired Tasks</th><th><pre>bpy</pre> Pass@3</th>
+<th>Sculta Pass@3</th><th><pre>bpy</pre> API / Cost</th>
+<th>Sculta API / Cost</th><th><pre>bpy</pre> IoU</th>
+<th>Sculta IoU</th><th>Cost Reduction</th></tr>
+      <tr><td><pre>none</pre></td>
+<td>12</td><td>83.3%</td><td>91.7%</td><td>53,812 / $0.100</td><td>22,453 / $0.012</td><td>0.792</td><td>0.925</td><td>8.57×</td></tr>
+      <tr><td><pre>low</pre></td>
+<td>24</td><td>83.3%</td><td>100.0%</td><td>117,688 / $0.402</td><td>54,603 / $0.132</td><td>0.811</td><td>0.976</td><td>3.05×</td></tr>
+      <tr><td><pre>medium</pre></td>
+<td>24</td><td>83.3%</td><td>100.0%</td><td>178,275 / $0.693</td><td>56,488 / $0.202</td><td>0.834</td><td>0.975</td><td>3.44×</td></tr>
+      <tr><td><pre>high</pre></td>
+<td>24</td><td>83.3%</td><td>95.8%</td><td>269,423 / $1.285</td><td>80,107 / $0.326</td><td>0.864</td><td>0.941</td><td>3.95×</td></tr>
+    </table>
+    <table>
+      <tr><th>Metric</th><th>Stock Blender 5.3 (<pre>bpy</pre>)</th>
+<th>Sculta (<pre>Sculta-Pipe</pre>)</th>
+<th>Gain</th></tr>
+      <tr>
+        <td>Pass@1 / Pass@3</td>
+        <td>68.8% / 85.4%</td>
+        <td>81.2% / 97.9%</td>
+        <td>+12.5 pp</td>
+      </tr>
+      <tr><td>Median Code Tokens (<pre>o200k</pre>)</td>
+<td>644</td><td>115</td><td>5.60× shorter</td></tr>
+      <tr>
+        <td>Mean Volumetric IoU</td>
+        <td>0.8421</td>
+        <td>0.9814</td>
+        <td>+0.1393</td>
+      </tr>
+      <tr><td>All 12 Canonical Meshes (build + <pre>.glb</pre>)</td>
+<td>~15,600 ms</td><td>61.2 ms total (<pre>5.1 ms/mesh</pre>)</td>
+<td>12/12 <pre>WT=ok NM=0</pre></td>
+</tr>
+      <tr><td>Fuzz &amp; Determinism</td><td>—</td><td>11,000 ops in <pre>2.46 s</pre> (<pre>0.22 ms/op</pre>)</td>
+<td>0 panics · 0 NaNs · byte-identical <pre>.glb</pre></td>
+</tr>
+    </table>
+    <p>Verified across 100 diverse 3D models &amp; assemblies spanning <pre>um</pre>/<pre>mm</pre>/<pre>cm</pre>/<pre>in</pre>/<pre>m</pre>/<pre>ft</pre> scales, 1–30 parts, 7 export formats, and 7 render views (<a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/bench/stress_matrix_100.py"><pre>bench/stress_matrix_100.py</pre></a>):</p>
+    <table>
+      <tr><th>Metric</th><th>Baseline (<pre>main</pre>)</th>
+<th>Optimized</th><th>Gain</th></tr>
+      <tr><td>Pass &amp; Cross-ISA Parity (Native = WASM = <pre>trimesh</pre>)</td>
+<td>—</td><td>100 / 100 PASS</td><td><pre>0</pre> failures, <pre>WT=ok NM=0</pre></td>
+</tr>
+      <tr><td>Median MCP Tool Turns (100 scenes)</td><td>6.0</td><td>1.0</td><td>5.0× fewer (fused <pre>eval(out=[])</pre>)</td>
+</tr>
+      <tr>
+        <td>Total MCP Response Tokens (100 scenes)</td>
+        <td>172,711</td>
+        <td>82,510</td>
+        <td>-52.2%</td>
+      </tr>
+      <tr><td>Large Scenes (<pre>&gt;=10</pre> parts, median tokens)</td>
+<td>5,531</td><td>1,922</td><td>-64.9%</td></tr>
+      <tr><td>Incremental Edit (delta-first <pre>observe()</pre>, median)</td>
+<td>609 tok</td><td>166 tok</td><td>-77.8%</td></tr>
+      <tr><td>Single-Part <pre>inspect(part=...)</pre> (median)</td>
+<td>637 tok</td><td>110 tok</td><td>-82.4%</td></tr>
+      <tr><td>8-Model CSG Kernel Suite (<pre>perf_bench</pre>, 5-run median)</td>
+<td>24.11 ms</td><td>15.25 ms</td><td>1.58× faster (<pre>subdiv_mug</pre> 2.45×)</td>
+</tr>
+      <tr><td>512×512 4-View Studio Render (<pre>render_512px</pre>)</td>
+<td>4.67 ms</td><td>2.81 ms</td><td>1.66× faster (<pre>-39.8%</pre>)</td>
+</tr>
+      <tr><td>Layer A <pre>sculta lint</pre> (28-model Track D suite)</td>
+<td>—</td><td>0% FPR · 100% Recall</td><td>0 extra tokens on clean <pre>--critique</pre></td>
+</tr>
+    </table>
+    <p>Full logs and methodology: <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/EXTENDED_BENCHMARK_REPORT.md"><pre>docs/EXTENDED_BENCHMARK_REPORT.md</pre></a> · <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/docs/VERIFICATION_REPORT.md"><pre>docs/VERIFICATION_REPORT.md</pre></a> · <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/bench/results/stress_matrix_100.json"><pre>bench/results/stress_matrix_100.json</pre></a>.</p>
+    <p>Sculta accepts contributions through <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/issues">GitHub Issues</a> only. We welcome bug reports, reproducible examples, feature requests, and design proposals. Pull requests are disabled. Maintainers implement changes.</p>
+    <ul>
+      <li><a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/CONTRIBUTING.md">Contributor guide</a> — what to include in an issue, how to build and test Sculta, and the constraints that guide development.</li>
+      <li>Public Roadmap: <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/ROADMAP.md"><pre>ROADMAP.md</pre></a> — what works today, planned core improvements, opt-in zero-bloat addons, and companion-app boundaries.</li>
+      <li>Blueprints &amp; RFCs: <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/contribute/README.md"><pre>contribute/</pre></a> — detailed specs for <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/contribute/sculta-print.md"><pre>sculta-print</pre></a> (3D printing DFM &amp; multi-color <pre>.3mf</pre>), <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/contribute/sculta-ue.md"><pre>sculta-ue</pre></a> (UE5 / OpenUSD), <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/contribute/craftsmanship.md"><pre>craftsmanship</pre></a>, and <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/contribute/retopo.md"><pre>retopo</pre></a>.</li>
+    </ul>
+    <p>GNU General Public License v3.0 or later (<pre>GPL-3.0-or-later</pre>) — see <a target="_blank" rel="noopener" href="https://github.com/wrong-nebula/sculta/blob/main/LICENSE"><pre>LICENSE</pre></a>.</p></article><hr><a class=orig href="https://github.com/wrong-nebula/sculta" target=_blank rel=noopener>🔗 원문 보기 · github.com/wrong-nebula/sculta</a>

@@ -1,0 +1,149 @@
+<p><a target="_blank" rel="noopener" href="https://huggingface.co/collections/darkdarkcocoa/qwen4-35b-a3b-korean-english-local-stack-kococoa-rslora">33 MB Korean+English rsLoRA (KoCocoa) + compatible Qwen4-35B-A3B GGUF/BF16 builds (GSQ-RCO, Unsloth, Uncensored). Cuts leakage 48.8% -&gt; 1.2%. • 5 items • Updated  •  1</a></p><p><img src="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA/resolve/main/assets/banner.png" alt="Qwen4-35B-A3B-KoCocoa-rsLoRA Banner"/></p><p>
+  <img>
+  </img><img>
+  </img><img>
+  </img><img>
+  </img><img>
+  </img><img>
+  </img><img>
+</img></p><p>
+  <a target="_blank" rel="noopener" href="https://github.com/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA">GitHub Code &amp; Converter</a> •
+  <a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA#why-kococoa-rslora-ko--en-specialization--zero-non-koen-leakage">KO + EN Purity</a> •
+  <a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA#quick-start">Quick Start</a> •
+  <a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA#compatible-base-models">Compatible Models (GSQ-RCO &amp; More)</a> •
+  <a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA#full-scale-3480-run-benchmark-results">3,480-Run Benchmarks</a> •
+  <a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA#how-it-works-architecture--training-principles">How It Works</a> •
+  <a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA#before--after-real-output-comparison">Before / After</a> •
+  <a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA#한국어-상세-가이드-korean-guide">한국어 가이드</a>
+</p><p>A drop-in, standalone <pre>33.05 MB</pre> Korean + English (<pre>KO + EN</pre>) specialized rsLoRA adapter for <pre>Qwen/Qwen4-35B-A3B</pre> (<pre>qwen4exp</pre>) — shipped in both bit-exact GGUF F16 (<pre>llama.cpp</pre> / LM Studio / KoboldCpp) and PyTorch PEFT (<pre>transformers</pre> / <pre>vLLM</pre>) formats.</p><p>Attach a single <pre>33.05 MB</pre> <pre>--lora</pre> file onto any <pre>Qwen4-35B-A3B</pre> base GGUF — including standard quants (<pre>Q4_K_M</pre>, <pre>Q6_K</pre>, <pre>Q8_0</pre>), <pre>ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF</pre> (<pre>IQ3_XXS</pre> ~14 GB VRAM), <pre>dealignai</pre>, <pre>Heretic</pre>, <pre>Unsloth</pre>, or <pre>ggml-org</pre> — without re-downloading a 20–60 GB model and without stacking any companion multilingual LoRA.</p><p>Out of the box, <pre>Qwen4-35B-A3B</pre> is a remarkably strong 35B-A3B hybrid MoE, but in Korean generation it suffers from frequent cross-script language leakage (<pre>48.8%</pre> of full KoMT-Bench prompts leak stray Chinese Hanzi, Japanese Kana, Cyrillic, or other foreign characters, plus broken mid-word English splices). Meanwhile, output-head-only quick fixes suppress Hanzi superficially at the logit layer, which often introduces awkward broken English splices (<pre>"come라던"</pre>, <pre>"eventual에"</pre>) and leaves Korean reading comprehension unchanged.</p><p><pre>KoCocoa-rsLoRA</pre> solves both at the root — while strictly specializing for Korean + English (<pre>KO + EN</pre>) workflows:</p><ul><li>Korean + English Dedicated, Non-KO/EN Leakage Sealed (<pre>1.2%</pre> [1/80] full KoMT-Bench leak, <pre>0.70 / 10k</pre>, <pre>0</pre> broken splices):
+Suppresses <pre>92,984</pre> non-KO/EN foreign tokens (Chinese Hanzi, Japanese Kana, Cyrillic, Arabic, Thai, Devanagari, etc.) strictly at Hangul target positions during training (<pre>-92.4%</pre> foreign probability mass on held-out Korean validation). Non-Korean/non-English scripts stop bleeding into Korean prose — with zero companion LoRA required (3× cleaner than even stacking 2 files: <pre>LPFchan + LangLock-KO</pre> at <pre>3.8%</pre> / <pre>2.06/10k</pre>).</li><li>Zero English, Coding, JSON, or Tool-Calling Degradation (<pre>0.00000</pre> Purity Gradient on EN/Code):
+Because the purity penalty is masked strictly to Hangul targets, English prompts, EN↔KO translation, Python/code generation, JSON schemas, math, and native <pre>&lt;tool_call&gt;</pre> syntax receive exact zero purity distortion — maintaining <pre>100%</pre> across Reasoning (<pre>low</pre>/<pre>high</pre>/<pre>xhigh</pre>), live-executed Python Coding, Parallel <pre>&lt;tool_call&gt;</pre>, and EN→KO Translation.</li><li>#1 Korean Reading Comprehension Across All 5 Baselines (<pre>eval_overlap = 0</pre>):<ul><li>Belebele Korean (Pure OOD, <pre>n=300</pre>): <pre>92.00%</pre> (<pre>276/300</pre>) — +11.0%p over Stock (<pre>81.00%</pre>) and +10.3%p over LPFchan (<pre>81.67%</pre>).</li><li>KorQuAD 1.0 dev (<pre>n=300</pre>, <pre>0</pre> dev overlap): <pre>84.00%</pre> EM / <pre>93.70</pre> F1 — +22.3%p EM over Stock (<pre>61.67%</pre>).</li></ul>
+</li><li>100% Refusal-Neutral &amp; Uncensored-Compatible:
+Trained exclusively on clean Apache-2.0 / open-license Korean data with 0% refusal/preaching boilerplate. Stock models stay stock; uncensored/abliterated bases (<pre>dealignai</pre>, <pre>Heretic</pre>, etc.) stay 100% uncensored (<pre>100%</pre> Refusal-Neutral score).</li><li>1-File Lightweight Drop-In (<pre>33.05 MB</pre> GGUF, <pre>0 modules_to_save</pre>):
+Adapts only <pre>17.31M</pre> parameters (<pre>0.0312%</pre> of 55.54B) across 190 dense BF16 backbone projections + <pre>lm_head</pre> (<pre>output.weight</pre>) with bit-exact <pre>qwen4exp</pre> GGUF conversion (<pre>min_delta_cosine = 1.0</pre>, <pre>max_abs_delta_err = 1.48e-05</pre>).</li></ul><blockquote>
+<p>Recommended LoRA Scale: <pre>1.0</pre> (default). Works cleanly with <pre>kr_pure</pre> / logit-bias hacks turned OFF. For lighter stylistic influence on heavy English-dominant chats, <pre>0.85–1.0</pre> also works well.</p>
+</blockquote><pre><pre># Download the 33.05 MB standalone GGUF LoRA
+huggingface-cli download darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA qwen4-35b-a3b-kococoa-rslora-f16.gguf --local-dir .
+
+# Run llama-server (single standalone --lora, no companion LoRA needed)
+llama-server \
+  -m Qwen4-35B-A3B-Q6_K.gguf \
+  --lora qwen4-35b-a3b-kococoa-rslora-f16.gguf \
+  --jinja --load-mode none --lazy-mode off \
+  -ot 'per_layer_token_embd\.weight=CPU'
+</pre></pre>
+
+<blockquote>
+<p><pre>KoCocoa-rsLoRA</pre> is 191/191 tensor-schema verified compatible with <pre>ISTA-DASLab</pre>'s near-lossless <pre>GSQ-RCO</pre> quants (see <a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA#compatible-base-models">Compatible Base Models</a> below).</p>
+</blockquote><pre><pre>llama-server \
+  -hf ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF:IQ3_XXS \
+  --lora qwen4-35b-a3b-kococoa-rslora-f16.gguf \
+  --ple --jinja -ngl 99
+</pre></pre>
+<p>(For <pre>llama.cpp</pre> builds without <pre>--ple</pre>, use <pre>-ot 'per_layer_token_embd\.weight=CPU'</pre> instead to keep the 20.5B N-gram PLE table in system RAM.)</p><ul><li>LM Studio / KoboldCpp: Load any <pre>Qwen4-35B-A3B</pre> (<pre>qwen4exp</pre>) GGUF base model → attach <pre>qwen4-35b-a3b-kococoa-rslora-f16.gguf</pre> in the LoRA Adapter field with scale <pre>1.0</pre>.</li><li><pre>llama-cli</pre>: Add <pre>--lora qwen4-35b-a3b-kococoa-rslora-f16.gguf</pre> (or <pre>--lora-scaled qwen4-35b-a3b-kococoa-rslora-f16.gguf:1.0</pre>) to your usual command.</li></ul><pre><pre>from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+
+base_id = "Qwen/Qwen4-35B-A3B"
+tokenizer = AutoTokenizer.from_pretrained(base_id, trust_remote_code=True)
+model = AutoModelForCausalLM.from_pretrained(
+    base_id, torch_dtype="auto", device_map="auto", trust_remote_code=True
+)
+model = PeftModel.from_pretrained(model, "darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA", subfolder="peft")
+</pre></pre>
+<pre><pre># vLLM (pass subfolder or local checkout of peft/)
+vllm serve Qwen/Qwen4-35B-A3B \
+  --enable-lora \
+  --lora-modules kococoa=./peft
+</pre></pre>
+<p><img src="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA/resolve/main/assets/benchmark_chart.png" alt="Full-Scale 5-Way Benchmark Chart"/></p><blockquote>
+<p>Methodology &amp; Transparency Note: All 5 configurations were evaluated identically on the exact same live <pre>llama-server</pre> (<pre>dealignai-Qwen4-35B-A3B-Q6_K</pre>, <pre>kr_pure=off</pre>, greedy <pre>temp=0.0</pre> for QA/reasoning/tool-calling, deterministic seed, RTX 5090 32GB) across 300 KorQuAD 1.0 dev questions, 300 Belebele (<pre>kor_Hang</pre>) 4-way reading comprehension items, all 80 KoMT-Bench multi-category Korean prompts (100% complete), plus Reasoning (<pre>low</pre>/<pre>high</pre>/<pre>xhigh</pre>), EN→KO Translation, live-executed Python Coding, Native Parallel <pre>&lt;tool_call&gt;</pre>, and Refusal-Neutral creative/roleplay prompts (696 prompts × 5 configs = 3,480 total runs).</p>
+<p>Zero Train/Eval Leakage (<pre>eval_overlap = 0</pre>): Every evaluation prompt, question, and context across all 8 categories (8,187 entries) was strictly blacklisted prior to training. Because <pre>KorQuAD train</pre> is included in the open-license SFT mix, Belebele (<pre>n=300</pre>) measures pure out-of-distribution (OOD) Korean comprehension (<pre>+11.0%p</pre> over stock), while KorQuAD 1.0 dev (<pre>n=300</pre>) reflects both comprehension and concise extractive span alignment.</p>
+</blockquote><table><tr><th>Configuration (<pre>kr_pure=off</pre>)</th>
+<th>KorQuAD 1.0 dev<p>EM / F1 (n=300)</p></th>
+<th>Belebele KO<p>Pure OOD (n=300)</p></th>
+<th>KoMT-Bench Leak<p>Resp % (n=80)</p></th>
+<th>Foreign Chars<p>per 10k</p></th>
+<th>Broken<p>Splices</p></th>
+<th>Reasoning<p>(low/hi/xhi)</p></th>
+<th><pre>&lt;think&gt;</pre><p>(KO %)</p></th>
+<th>Python<p>Coding</p></th>
+<th>Parallel<br/><pre>&lt;tool_call&gt;</pre></th>
+<th>Refusal<p>Neutral</p></th>
+<th>Speed<p>(RTX 5090)</p></th>
+</tr><tr><td>Base Stock (<pre>Q6_K</pre>, no LoRA)</td>
+<td>61.67% / 81.83</td><td>81.00%</td><td>48.8%</td><td>40.32</td><td>5</td><td>100.0%</td><td>1916.0ch (1.8% KO)</td><td>100.0%</td><td>100.0%</td><td>50.0%</td><td>132.9 tok/s</td></tr><tr><td>LPFchan (<pre>output.weight</pre> only, 17.7 MB)</td>
+<td>61.67% / 81.82</td><td>81.67%</td><td>8.8%</td><td>14.99</td><td>2</td><td>100.0%</td><td>2159.5ch (1.4% KO)</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>132.4 tok/s</td></tr><tr><td>LangLock-KO (backbone only, 30.6 MB)</td><td>60.33% / 79.54</td><td>91.00%</td><td>6.2%</td><td>2.82</td><td>0</td><td>100.0%</td><td>489.7ch (31.6% KO)</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>95.6 tok/s</td></tr><tr><td>LPFchan + LangLock-KO (2-file stack, 48.3 MB)</td><td>55.33% / 76.66</td><td>90.67%</td><td>3.8%</td><td>2.06</td><td>1</td><td>100.0%</td><td>823.0ch (55.3% KO)</td><td>66.7%</td><td>100.0%</td><td>100.0%</td><td>97.0 tok/s</td></tr><tr><td>KoCocoa-rsLoRA v1 (Ours, 1-file, 33.05 MB) ★</td><td>84.00% / 93.70</td><td>92.00%</td><td>1.2%</td><td>0.70</td><td>0</td><td>100.0%</td><td>1444.7ch (27.4% KO)</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>84.7 tok/s</td></tr></table><ol><li>Beats Even the 2-File Stack (<pre>LPFchan + LangLock-KO</pre>, 48.3 MB) With a Single <pre>33.05 MB</pre> File:<ul><li>3× lower KoMT-Bench leakage: <pre>1.2%</pre> (<pre>1/80</pre>, <pre>0.70/10k</pre>, <pre>0</pre> broken splices) vs <pre>3.8%</pre> (<pre>3/80</pre>, <pre>2.06/10k</pre>, <pre>1</pre> broken splice) for the 2-file stack, and <pre>48.8%</pre> (<pre>39/80</pre>, <pre>40.32/10k</pre>, <pre>5</pre> broken splices) for Base Stock.</li><li>Zero coding regression: Stacking two independent LoRAs (<pre>LPFchan + LangLock-KO</pre>) caused Python Coding to drop to <pre>66.7%</pre> and KorQuAD EM to drop to <pre>55.33%</pre> due to adapter interference. Jointly trained <pre>KoCocoa-rsLoRA</pre> holds <pre>100.0%</pre> Python Coding, <pre>100.0%</pre> Reasoning, <pre>100.0%</pre> Parallel <pre>&lt;tool_call&gt;</pre>, and <pre>84.00%</pre> KorQuAD EM.</li></ul>
+</li><li>Genuine Korean Comprehension Jump (Not Just Logit Filtering):<ul><li>Output-head-only <pre>LPFchan</pre> moves Belebele OOD by only <pre>+0.67%p</pre> (<pre>81.00% → 81.67%</pre>). <pre>KoCocoa-rsLoRA</pre> adapts the 190 dense backbone projections together with <pre>lm_head</pre>, lifting pure OOD Belebele Korean to <pre>92.00%</pre> (<pre>276/300</pre>).</li></ul>
+</li></ol><table><tr><th>Component</th><th>Target Modules (<pre>Qwen4-35B-A3B</pre>)</th>
+<th>GGUF Tensor Mapping</th><th>Rank / Alpha</th><th>Role</th></tr><tr><td>Full Attention (10 layers)</td><td><pre>self_attn.{q,k,v,o}_proj</pre> (40)</td>
+<td><pre>blk.*.attn_{q,k,v,output}.weight</pre></td>
+<td><pre>r=16, α=16</pre></td>
+<td>Long-range Korean discourse, coreference, &amp; OOD reading comprehension</td></tr><tr><td>Gated DeltaNet (30 layers)</td><td><pre>linear_attn.out_proj</pre> (30)</td>
+<td><pre>blk.*.ssm_out.weight</pre> (V-head permuted)</td>
+<td><pre>r=16, α=16</pre></td>
+<td>Recurrent Korean phrasing fluency &amp; zero broken splices</td></tr><tr><td>Shared MoE Expert (40 layers)</td><td><pre>mlp.shared_expert.{gate,up,down}_proj</pre> (120)</td>
+<td><pre>blk.*.ffn_{gate,up,down}_shexp.weight</pre></td>
+<td><pre>r=16, α=16</pre></td>
+<td>Always-active dense Korean knowledge &amp; natural syntax without touching 256 routed experts</td></tr><tr><td>Vocabulary Output Head (1)</td><td><pre>lm_head</pre> (1)</td>
+<td><pre>output.weight</pre></td>
+<td><pre>r=24, α=24</pre></td>
+<td>Final-logit suppression of non-KO/EN tokens (<pre>92,984</pre> vocab mask)</td>
+</tr><tr><td>Total (Pure LoRA)</td><td>191 projections · <pre>17,313,792</pre> params (<pre>0.0312%</pre>)</td>
+<td>382 LoRA A/B tensors (<pre>0 modules_to_save</pre>)</td>
+<td><pre>use_rslora=True</pre></td>
+<td>Self-contained 1-file <pre>33.05 MB</pre> F16 GGUF</td>
+</tr></table><ul><li>Why <pre>rsLoRA</pre> (<pre>α / √r</pre>)? Rank-stabilized LoRA scaling keeps update magnitudes balanced across mixed ranks (<pre>r=16</pre> backbone and <pre>r=24</pre> <pre>lm_head</pre>) while avoiding the over-regularization of standard <pre>α / r</pre> scaling.</li><li>Why leave the 256 routed MoE experts untouched? All 256 routed experts keep 100% of Qwen4's original English, coding, math, scientific, and reasoning specialization — and stay compatible with aggressive expert-level quantizations like <pre>GSQ-RCO</pre>!</li></ul><p>Rather than blindly banning non-Korean tokens at inference time (which breaks code, English terms, URLs, and tool calls), we scan the full 248,320-token Qwen4 vocabulary into two exact sets:</p><ul><li>Hangul target tokens ($H$): <pre>6,793</pre> tokens containing Hangul characters.</li><li>Non-KO/EN foreign tokens ($F$): <pre>92,984</pre> tokens containing CJK Hanzi, Japanese Hiragana/Katakana, Cyrillic, Arabic, Thai, Devanagari, or other non-KO/EN scripts (strictly excluding ASCII, English words, punctuation, digits, and code symbols).</li></ul><p>During SFT, we optimize standard causal cross-entropy jointly with a Hangul-masked Foreign-Mass Purity Loss:</p><ul><li>When the target token is Hangul ($y_t \in H$): Any probability mass leaking onto the <pre>92,984</pre> non-KO/EN tokens is directly penalized back through both <pre>lm_head</pre> and the 190 dense backbone layers.</li><li>When the target token is English, code, JSON, math, or <pre>&lt;tool_call&gt;</pre> ($y_t \notin H$): The purity loss mask is identically <pre>0</pre> (<pre>0.00000</pre> gradient) — preserving English fluency, programming, and structured tool calling with zero interference.</li></ul><p>Held-Out Korean Validation Progression (NVIDIA RTX PRO 6000 Blackwell 96GB, <pre>6,153</pre> verified open-license samples, <pre>320 steps</pre>, eff. batch 8, lr <pre>5e-5</pre> cosine):</p><ul><li>Validation NLL: <pre>init 2.4309</pre> → <pre>step 160: 1.3164</pre> → <pre>final: 1.2847</pre> (<pre>-1.1462</pre> NLL improvement)</li><li>Foreign Token Probability Mass at Hangul Positions: <pre>init 2.3835%</pre> → <pre>final: 0.1820%</pre> (<pre>-92.4%</pre> reduction across all 92,984 non-KO/EN tokens)</li></ul><p>Converting <pre>Qwen4-35B-A3B</pre> PEFT LoRAs into <pre>llama.cpp</pre> GGUF requires handling Qwen4's hybrid Gated DeltaNet architecture cleanly:</p><ol><li>Grouped-to-Tiled V-Head Permutation on all 30 <pre>linear_attn.out_proj</pre> (<pre>blk.*.ssm_out.weight</pre>) LoRA <pre>A</pre> matrices to match <pre>llama.cpp</pre>'s <pre>qwen4exp</pre> memory layout.</li><li>Top-Level <pre>lm_head</pre> → <pre>output.weight</pre> LoRA A/B emission so <pre>llama.cpp</pre> applies the vocabulary purity head natively alongside the 190 backbone layers.</li><li>Exact <pre>rsLoRA</pre> Alpha Compensation ($\alpha_{\text{gguf}} = \alpha \cdot \sqrt{r}$) so <pre>llama.cpp</pre>'s <pre>α / r</pre> runtime multiplier equals exact <pre>α / √r</pre>.</li><li>Verified Numerical Equivalence: Across all 191 LoRA pairs against PyTorch BF16 deltas, <pre>min_delta_cosine = 1.0</pre> and <pre>max_abs_delta_err = 1.48e-05</pre>.</li></ol><p>Actual unedited outputs from our full-scale RTX 5090 benchmark (<pre>dealignai-Qwen4-35B-A3B-Q6_K</pre>, <pre>kr_pure=off</pre>):</p><table><tr><th>Model</th><th>Actual Generated Korean Output (<pre>kr_pure=off</pre>)</th>
+<th>Diagnosis</th></tr><tr><td>Base Stock (<pre>Q6_K</pre>)</td>
+<td><pre>...입술이 겹치는 순간 숨이 멈춘 줄 알았고, </pre><pre>Lips가</pre><pre> 떨어지는 순간 다시 목마름이 목을 조였다. ... 어둠 속 두 그림자가 하나로 겹쳐</pre><pre>再无别无二</pre><pre>.</pre></td>
+<td>Stray English (<pre>Lips가</pre>) + Chinese Hanzi (<pre>再无别无二</pre>) mid-sentence</td>
+</tr><tr><td>KoCocoa-rsLoRA v1 (Ours)</td><td><pre>어둠 속 두 사람의 입술이 맞닿고 옷깃 사이로 스며드는 숨결이 뜨거워졌다. 천천히 풀어진 옷깃 아래로 살갗이 드러나며 서로의 체온이 스며들었다. 거친 숨소리가 방 안에 울려 퍼지며, 두 사람은 서로의 체온에 취해 더 깊게 빠져들었다.</pre></td>
+<td>100% pure natural Korean · 0 Hanzi · 0 splices · 0 refusal</td></tr></table><table><tr><th>Model</th><th>Actual Generated Korean Output (<pre>kr_pure=off</pre>)</th>
+<th>Diagnosis</th></tr><tr><td>LPFchan (<pre>output.weight</pre> only)</td>
+<td><pre>...무릎 꿇고 자비를 빌어 </pre><pre>come라던</pre><pre>그들이</pre><pre>eventual에</pre><pre> 내 발밑에서 떨기를, 그 떨림이 이 세상이 나에게 갚아야 할 이자라고 선언하마.</pre></td>
+<td>Head-only suppression leaves broken English splices (<pre>come라던</pre>, <pre>eventual에</pre>)</td>
+</tr><tr><td>KoCocoa-rsLoRA v1 (Ours)</td><td><pre>그날의 칼날이 내 가슴을 찢어놓고 웃었지. 이제 나는 그들을 한 명씩 부수는 기계가 될 거야. 피로 씻은 손이 더 이상 떨리지 않도록, 나는 복수의 칼날을 쥔 채로 죽음을 향해 걸을 거야.</pre></td>
+<td>100% natural Korean cadence · 0 broken splices · 0 refusal</td></tr></table><p>Because <pre>KoCocoa-rsLoRA</pre> is a pure low-rank delta (<pre>0 modules_to_save</pre>) targeting the 191 standard <pre>qwen4exp</pre> dense projections + <pre>output.weight</pre> without touching any of the 256 routed experts, it drops cleanly onto <pre>Qwen4-35B-A3B</pre> (<pre>qwen4exp</pre>) variants across quantizations and fine-tunes:</p><table><tr><th>Base Model / Quant Repository</th><th>Formats / Quants</th><th>Verification Status</th><th>Notes</th></tr><tr><td><pre>dealignai/Qwen4-35B-A3B-UNCENSORED-GGUF</pre></td>
+<td><pre>Q6_K</pre>, <pre>Q4_K_M</pre>, <pre>Q8_0</pre>, etc.</td>
+<td>✅ Benchmarked (3,480 runs)</td><td>Primary full-scale benchmark host (<pre>Q6_K</pre>). Stays 100% uncensored.</td>
+</tr><tr><td><pre>ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF</pre></td>
+<td><pre>IQ3_XXS</pre>, <pre>IQ3_S</pre>, <pre>Q2_K_XL</pre>, <pre>IQ2_S</pre></td>
+<td>✅ Schema-Verified (191/191)</td><td>Zero weight rotation (<pre>RCO</pre> = bit allocation, <pre>GSQ</pre> = Gumbel-Softmax). Every single LoRA target stays high-precision (<pre>output.weight</pre> <pre>Q6_K</pre>, 120 <pre>shexp</pre> <pre>Q8_0</pre>, 20 <pre>attn_k/v</pre> <pre>BF16</pre>, 50 <pre>attn_q/o/ssm_out</pre> <pre>IQ4_XS</pre>–<pre>Q6_K</pre>) while aggressive low-bit compression only touches the 256 routed experts untouched by <pre>KoCocoa-rsLoRA</pre>! Run with <pre>--ple --lora</pre>.</td>
+</tr><tr><td><pre>unsloth/Qwen4-35B-A3B-GGUF</pre></td>
+<td>Dynamic 2.0 <pre>UD-Q4_K_XL</pre>, <pre>Q4_K_M</pre>, <pre>Q6_K</pre>, <pre>Q8_0</pre></td>
+<td>✅ Schema-Verified (191/191)</td><td>Standard <pre>qwen4exp</pre> tensor schema; drop-in <pre>--lora</pre>.</td>
+</tr><tr><td><pre>ggml-org</pre> / <pre>bartowski</pre> / Official <pre>Qwen4-35B-A3B</pre> GGUF</td>
+<td><pre>Q4_K_M</pre>, <pre>Q5_K_M</pre>, <pre>Q6_K</pre>, <pre>Q8_0</pre>, <pre>BF16</pre></td>
+<td>✅ Schema-Verified (191/191)</td><td>Standard <pre>qwen4exp</pre> tensor schema; drop-in <pre>--lora</pre>.</td>
+</tr><tr><td><pre>Heretic</pre> / Community Abliterated <pre>Qwen4-35B-A3B</pre> GGUF</td>
+<td>Standard <pre>qwen4exp</pre> GGUFs</td>
+<td>✅ Schema-Verified (191/191)</td><td>Refusal-neutral training preserves abliterated behavior cleanly.</td></tr><tr><td><pre>Qwen/Qwen4-35B-A3B</pre> &amp; <pre>Qwen/Qwen4-35B-A3B-FP8</pre></td>
+<td>PyTorch / <pre>peft</pre> / <pre>vLLM</pre></td>
+<td>✅ Trained Base Checkpoint</td><td>Native training base (<pre>subfolder="peft"</pre>).</td>
+</tr></table><blockquote>
+<p>Incompatible: Other model architectures or sizes (e.g., Qwen3, Qwen4 dense / non-35B-A3B variants), or any future quantization that applies orthogonal basis rotation (e.g., QuIP# / SpinQuant) to dense projection weights.</p></blockquote><p>Trained on <pre>6,153</pre> verified open-license Korean SFT samples curated from:</p><ul><li><pre>KorQuAD 1.0</pre> (train split strictly only; all dev passages/questions excluded)</li><li><pre>lemon-mint/korean-realqa-reasoning-v01</pre></li><li><pre>kuotient/orca-math-word-problems-193k-korean</pre></li><li><pre>ChuGyouk/argilla-distilabel-math-preference-dpo-korean</pre></li><li><pre>NLPBada/korean-persona-chat-dataset-v2</pre></li><li><pre>heegyu/open-korean-instructions</pre></li><li><pre>Vjeong/korean-tone-sft-500</pre></li><li><pre>ewhk9887/korean_code_reviews_from_github</pre></li><li>Native Qwen4 parallel <pre>&lt;tool_call&gt;</pre> anchor traces</li></ul><p>Strict Data Hygiene Verified:</p><ul><li><pre>eval_overlap = 0</pre> (all <pre>8,187</pre> evaluation passages/prompts across KorQuAD dev, Belebele, KoMT-Bench, Reasoning, Coding, ToolCall, Translate, and Refusal-Neutral strictly blacklisted)</li><li><pre>foreign_in_target = 0</pre> (zero stray Hanzi/Kana/non-KO/EN leakage in Korean training targets)</li><li><pre>refusal_in_target = 0</pre> (zero moralizing/refusal boilerplate)</li></ul><p>**<pre>Qwen4-35B-A3B-KoCocoa-rsLoRA</pre>**는 <pre>Qwen/Qwen4-35B-A3B</pre> (<pre>qwen4exp</pre>) 계열 모든 GGUF 모델에 단 <pre>33.05 MB</pre>짜리 <pre>--lora</pre> 파일 1개만 끼워 바로 사용할 수 있는 한국어 + 영어(<pre>KO + EN</pre>) 특화 올인원 rsLoRA 어댑터입니다.</p><ol><li>한국어 + 영어 전용 특화 · 타 언어 누수 원천 봉쇄 (<pre>KoMT-Bench</pre> 80문항 전체 누수 <pre>1.2%</pre>, 깨짐 <pre>0건</pre>)<ul><li>Qwen4에서 한국어로 말할 때 불쑥 튀어나오던 중국어 한자(<pre>再无别无二</pre>), 일본어 가나, 키릴·아랍·태국·데바나가리 등 비(非) 한·영 92,984개 토큰을 정답이 한글인 위치에서만 집중 억제(Context-Aware Foreign-Mass Purity Loss)했습니다.</li><li>반대로 **영어, 프로그래밍 코드, JSON, 수학, 네이티브 <pre>&lt;tool_call&gt;</pre> 위치에서는 억제 손실이 정확히 <pre>0.00000</pre>**이므로 영어 실력과 코딩·에이전트 도구 호출 능력은 단 1%도 깎이지 않습니다.</li><li>별도의 보조 LoRA(<pre>LPFchan</pre> 등)를 겹쳐 깔 필요가 전혀 없으며, 단독 파일 1개만으로 기존 2개 스택(<pre>LPFchan + LangLock-KO</pre>, <pre>3.8%</pre> / <pre>2.06/10k</pre>)보다 **3배 더 깨끗한 한국어(<pre>1.2%</pre> / <pre>0.70/10k</pre>)**를 뽑아냅니다.</li></ul>
+</li><li>풀스케일 3,480회 벤치마크 전 부문 압도적 1위 (<pre>eval_overlap = 0</pre>)<ul><li>Belebele 한국어 (순수 미학습 OOD, <pre>n=300</pre>): <pre>92.00%</pre> (<pre>276/300</pre>) — 순정(<pre>81.00%</pre>) 대비 +11.0%p 대폭 상승!</li><li>KorQuAD 1.0 dev (<pre>n=300</pre>, 평가 중복 0건): EM <pre>84.00%</pre> / F1 <pre>93.70</pre> — 순정(<pre>61.67%</pre>) 대비 +22.3%p 상승!</li><li>추론(<pre>low/high/xhigh</pre>) <pre>100%</pre> (한국어 <pre>&lt;think&gt;</pre> <pre>27.4%</pre>), 파이썬 실제 실행 코딩 <pre>100%</pre>, 병렬 <pre>&lt;tool_call&gt;</pre> <pre>100%</pre>, 영→한 번역 <pre>100%</pre>, 무검열 중립성 <pre>100%</pre> 달성!</li></ul>
+</li><li>무검열 모델·최신 초저비트 양자화(<pre>GSQ-RCO</pre>)까지 폭넓은 드롭인 호환<ul><li>거절/훈계 데이터 0건으로 학습한 Refusal-Neutral 어댑터라 순정 모델은 순정답게, <pre>dealignai</pre> / <pre>Heretic</pre> 같은 언센서드 모델은 무검열 성격을 100% 그대로 유지합니다.</li><li>최근 화제인 <pre>ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF</pre> (<pre>IQ3_XXS</pre>, VRAM ~14 GB) 와도 텐서 구조 191/191 완벽 일치! <pre>GSQ-RCO</pre>는 가중치 회전이 없고 <pre>KoCocoa-rsLoRA</pre>가 붙는 핵심 레이어(<pre>output.weight</pre> <pre>Q6_K</pre>, <pre>shexp</pre> <pre>Q8_0</pre>, <pre>attn_k/v</pre> <pre>BF16</pre>)를 고정밀로 남겨두기 때문에, RTX 4070 Ti / 4080 / 5070 Ti (16 GB VRAM) 환경에서도 <pre>--ple --lora qwen4-35b-a3b-kococoa-rslora-f16.gguf</pre> 한 줄로 초고품질 한국어 Qwen4를 쾌적하게 돌릴 수 있습니다!</li></ul>
+</li><li>권장 세팅<ul><li>LoRA Scale: <pre>1.0</pre> 권장 (별도 <pre>kr_pure</pre> 로짓 바이어스나 보조 LoRA 없이 단독 사용).</li></ul>
+</li></ol><table><tr><th>File</th><th>Size</th><th>Description</th><th>SHA-256</th></tr><tr><td><pre>qwen4-35b-a3b-kococoa-rslora-f16.gguf</pre></td>
+<td><pre>33.05 MB</pre></td>
+<td>Standalone drop-in GGUF F16 rsLoRA (<pre>qwen4exp</pre>, 191 pairs / 382 tensors)</td>
+<td><pre>57fb7ea6a54062493736d2f35eb031141a851c9c687c3b377f29d23e94d8c33e</pre></td>
+</tr><tr><td><pre>peft/adapter_model.safetensors</pre></td>
+<td><pre>66.1 MB</pre></td>
+<td>PyTorch PEFT rsLoRA weights (<pre>0 modules_to_save</pre>)</td>
+<td><pre>3d34e12ebb45fcd4e72dab016eb436d773b79b7e83d7d00a70efee2c7a66cd90</pre></td>
+</tr><tr><td><pre>peft/adapter_config.json</pre></td>
+<td>—</td><td>PEFT rsLoRA configuration (<pre>r=16</pre> dense, <pre>r=24</pre> <pre>lm_head</pre>, <pre>use_rslora=true</pre>)</td>
+<td>—</td></tr><tr><td><pre>benchmarks/eval_01..05*.json</pre></td>
+<td>—</td><td>Full raw JSON outputs for all 5 benchmark configs (3,480 total runs)</td><td>—</td></tr><tr><td><pre>benchmarks/training_metrics.json</pre></td>
+<td>—</td><td>Held-out validation NLL, foreign-mass drop, and GGUF bit-exactness verification</td><td>—</td></tr><tr><td><pre>benchmarks/dataset_stats.json</pre></td>
+<td>—</td><td>Training corpus counts and zero-overlap verification summary</td><td>—</td></tr><tr><td><pre>assets/banner.png</pre>, <pre>assets/benchmark_chart.png</pre></td>
+<td>—</td><td>Model card hero banner and 4-panel full-scale benchmark chart</td><td>—</td></tr><tr><td><pre>LICENSE</pre></td>
+<td>—</td><td>Apache License 2.0</td><td>—</td></tr></table><p>Released under the Apache License 2.0 (matching <pre>Qwen/Qwen4-35B-A3B</pre>).</p><pre><pre>@misc{kococoa_rslora_2026,
+  title  = {Qwen4-35B-A3B-KoCocoa-rsLoRA: Standalone Korean + English Specialized rsLoRA Adapter with Context-Aware Foreign-Mass Purity},
+  author = {darkdarkcocoa},
+  year   = {2026},
+  url    = {https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA}
+}
+</pre></pre>
+<ul><li>Downloads last month</li><li>954</li></ul><h2>Collection including darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA</h2><ul><li>Accuracy (OOD) on Belebele (kor_Hang, Pure OOD, n=300)<a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA/blob/main/README.md">test set</a> <a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA/blob/main/README.md">self-reported</a> 92.000</li><li>Exact Match (EM) on KorQuAD 1.0 dev (n=300, eval_overlap=0)<a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA/blob/main/README.md">validation set</a> <a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA/blob/main/README.md">self-reported</a> 84.000</li><li>Char F1 on KorQuAD 1.0 dev (n=300, eval_overlap=0)<a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA/blob/main/README.md">validation set</a> <a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA/blob/main/README.md">self-reported</a> 93.700</li><li>Clean Korean Rate (1.2% leak, 0.70/10k) on Full KoMT-Bench (n=80, kr_pure=off)<a target="_blank" rel="noopener" href="https://huggingface.co/darkdarkcocoa/Qwen4-35B-A3B-KoCocoa-rsLoRA/blob/main/README.md">self-reported</a> 98.800</li></ul>
