@@ -199,5 +199,17 @@
   "title_ko": "내가 손을 떼자, 챗GPT가 내 컴퓨터로 한 일",
   "why": "ChatGPT 컴퓨터 사용 기능의 실제 데모로 유용하나 후반부는 흥미 위주.",
   "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "a064e7997338f178": {
+  "id": "a064e7997338f178",
+  "source": "TechCrunch AI",
+  "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+  "summary": "Anthropic said, \"We expect this approach to be unpopular.\"",
+  "link": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+  "ts": 1797710757,
+  "score": 6,
+  "title_ko": "Anthropic, 안전을 이유로 AI 연구를 제한하는가 — 아니면 경쟁사를 견제하려는 것인가?",
+  "why": "AI 연구 접근 제한 정책과 업계 경쟁 구도를 다뤄 시장 판도 파악에 참고할 만하지만, 깊이 있는 기술 내용은 제한적임.",
+  "stage1_by": "copilot·claude-haiku-5.5"
  }
 }
