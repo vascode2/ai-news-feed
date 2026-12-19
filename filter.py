@@ -29,6 +29,10 @@ PER_FEED = 30
 BATCH = int(os.environ.get("BATCH", "40"))
 MAX_STAGE1_PER_RUN = 240
 KEEP_DIGEST_DAYS = 7
+MAX_SUMMARIES_PER_RUN = int(os.environ.get("MAX_SUMMARIES", "80"))
+SITE_URL = os.environ.get("SITE_URL") or (
+    "https://{0}.github.io/{1}/".format(*os.environ["GITHUB_REPOSITORY"].split("/"))
+    if "/" in os.environ.get("GITHUB_REPOSITORY", "") else "https://vascode2.github.io/ai-news-feed/")
 NOW = time.time()
 UA = "Mozilla/5.0 (compatible; ai-news-feed/1.0)"
 # GeekNews answers 403 to non-browser user agents
@@ -83,6 +87,7 @@ def feed_entries(url):
         t = e.get("published_parsed") or e.get("updated_parsed")
         comments = e.get("comments") or ""
         yield {"link": e.get("link") or "", "title": e.get("title"), "summary": e.get("summary"),
+               "content": (e.get("content") or [{}])[0].get("value"),
                "ts": calendar.timegm(t) if t else NOW,
                "thumb": (e.get("media_thumbnail") or [{}])[0].get("url"),
                "discuss": comments if comments.startswith("http") and comments != e.get("link") else None}
@@ -99,8 +104,8 @@ def relay_entries(url):
             ts = calendar.timegm(time.strptime(e.get("pubDate", ""), "%Y-%m-%d %H:%M:%S"))
         except ValueError:
             ts = NOW
-        yield {"link": e.get("link") or "", "title": e.get("title"), "summary": e.get("description") or e.get("content"),
-               "ts": ts, "thumb": None, "discuss": None}
+        yield {"link": e.get("link") or "", "title": e.get("title"), "summary": e.get("description"),
+               "content": e.get("content"), "ts": ts, "thumb": None, "discuss": None}
 
 
 REDDIT_API = "https://arctic-shift.photon-reddit.com/api/posts/search"
@@ -164,7 +169,9 @@ def collect(seen):
                 seen[iid] = NOW
                 continue
             item = {"id": iid, "source": name, "title": clean(e["title"], 200),
-                    "summary": clean(e["summary"], 1000), "link": link, "ts": e["ts"]}
+                    "summary": clean(e["summary"], 4000), "link": link, "ts": e["ts"]}
+            if e.get("content") and len(clean(e["content"], 100000)) > len(item["summary"]) + 200:
+                item["content"] = e["content"][:60000]
             for k in ("thumb", "discuss"):
                 if e.get(k):
                     item[k] = e[k]
@@ -293,9 +300,11 @@ def run_codex(prompt, model):
 RUNNERS = {"copilot": run_copilot, "claude": run_claude, "codex": run_codex}
 
 
-def ask_json(stage, prompt, key, check):
-    """Try providers in order; return (parsed_json, 'provider·model'). Raises ProviderError if all fail."""
-    tier = 0 if stage == "stage1" else 1
+def ask_json(stage, prompt, key, check, tier=None):
+    """Try providers in order; return (parsed_json, 'provider·model'). Raises ProviderError if all fail.
+    tier: 0 = cheap model, 1 = strong model (default: cheap for stage1, strong otherwise)."""
+    if tier is None:
+        tier = 0 if stage == "stage1" else 1
     errors = []
     for p in ORDER:
         if p not in RUNNERS or not available(p):
@@ -373,6 +382,98 @@ def stage2(cands, profile):
         return [{**c, "by": c["stage1_by"] + " (1차 점수)"} for c in items if c["score"] >= FALLBACK_MIN][:PICKS]
 
 
+# ---------------------------------------------------------------- articles
+ART = os.path.join(DATA, "articles")  # cached article bodies, written once per pick
+
+
+def sanitize(h, base):
+    h = re.sub(r"(?is)<(script|style|iframe|object|embed|form|noscript)\b[^>]*>.*?</\1\s*>", "", h)
+    h = re.sub(r"(?is)</?(html|head|body|meta|link|script|iframe|object|embed|form|input|button)\b[^>]*>", "", h)
+    h = re.sub(r"""(?is)\s(on\w+|style|srcset)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)""", "", h)
+
+    def fix(m):
+        v = html.unescape(m.group(3)).strip()
+        if re.match(r"(?i)(javascript|data|vbscript):", v):
+            v = "#"
+        return f'{m.group(1)}="{html.escape(urllib.parse.urljoin(base, v), quote=True)}"'
+    h = re.sub(r"""(?is)\b(href|src)\s*=\s*(["'])(.*?)\2""", fix, h)
+    return re.sub(r"(?i)<a ", '<a target="_blank" rel="noopener" ', h).strip()
+
+
+def plain(h):
+    return clean(re.sub(r"(?i)<(br|/p|/h\d|/li)\b[^>]*>", "\n", h or ""), 200000)
+
+
+def youtube_id(url):
+    m = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})", url)
+    return m.group(1) if m else None
+
+
+def fetch_article(item):
+    """Full article body as safe HTML + how it was obtained: video / full / feed / post / summary."""
+    link, esc = item["link"], html.escape
+    vid = youtube_id(link)
+    if vid:
+        return (f'<div class=video><iframe src="https://www.youtube-nocookie.com/embed/{vid}" allowfullscreen '
+                f'loading=lazy></iframe></div><p>{esc(item["summary"])}</p>'), "video"
+    if urllib.parse.urlsplit(link).netloc.endswith("reddit.com"):  # self post: text came from the archive
+        return f"<p>{esc(item['summary'])}</p>", "post"
+    try:
+        import trafilatura
+        req = urllib.request.Request(link, headers={"User-Agent": BROWSER_UA, "Accept-Language": "ko,en;q=0.8"})
+        raw = urllib.request.urlopen(req, timeout=25).read(5_000_000)
+        body = trafilatura.extract(raw, url=link, output_format="html", include_links=True,
+                                   include_images=True, favor_precision=True)
+        if body and len(plain(body)) >= 400:
+            return sanitize(body, link)[:150000], "full"
+    except Exception as e:  # noqa: BLE001 - paywalls / bot blocks fall back below
+        print(f"[article] {link[:90]}: {str(e)[:120]}", file=sys.stderr)
+    if item.get("content"):
+        return sanitize(item["content"], link)[:150000], "feed"
+    return f"<p>{esc(item['summary'])}</p>", "summary"
+
+
+def article(item):
+    p = os.path.join(ART, item["id"] + ".html")
+    return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+
+
+def enrich(digests):
+    """Cache each pick's full article, then give it a 2-3 sentence Korean summary written from that text."""
+    os.makedirs(ART, exist_ok=True)
+    picks = [i for d in sorted(digests, reverse=True) for i in digests[d]["picks"]]
+    for i in picks:
+        if not os.path.exists(os.path.join(ART, i["id"] + ".html")) or i.get("article_of") != i["link"] \
+                or i.get("content_kind") == "summary":  # blocked last time: retry
+            body, i["content_kind"] = fetch_article(i)
+            i["article_of"] = i["link"]
+            open(os.path.join(ART, i["id"] + ".html"), "w", encoding="utf-8").write(body)
+        i.pop("content", None)
+    keep = {i["id"] + ".html" for i in picks}
+    for f in os.listdir(ART):
+        if f not in keep:
+            os.remove(os.path.join(ART, f))
+
+    todo = [i for i in picks if not i.get("summary_ko")][:MAX_SUMMARIES_PER_RUN]
+    instr = ("Summarize each article in Korean in 2-3 sentences: what it actually says (key facts, numbers, "
+             "conclusions). Plain and specific, no hype, do not start with '이 글은'. Return JSON only: "
+             '{"summaries":[{"id":"...","summary_ko":"..."}]}. Return every id exactly once. Do not use tools.\n\nARTICLES:\n')
+    for k in range(0, len(todo), 8):
+        batch = todo[k:k + 8]
+        slim = [{"id": i["id"], "title": i["title"], "text": (plain(article(i)) or i["summary"])[:3000]} for i in batch]
+        try:
+            obj, _ = ask_json("summary", instr + json.dumps(slim, ensure_ascii=False), "summaries",
+                              lambda v: isinstance(v, list) and len(v) > 0, tier=0)
+        except ProviderError as e:
+            print(f"[summary] {e} — retrying next run", file=sys.stderr)
+            break
+        res = {r.get("id"): r.get("summary_ko") for r in obj["summaries"]}
+        for i in batch:
+            if res.get(i["id"]):
+                i["summary_ko"] = res[i["id"]].strip()
+    print(f"[summary] {sum(1 for i in picks if i.get('summary_ko'))}/{len(picks)} picks summarized")
+
+
 # ---------------------------------------------------------------- output
 def short_url(url, n=60):
     u = urllib.parse.urlsplit(url)
@@ -386,42 +487,78 @@ def discuss_label(url):
         host, "Reddit 토론" if host.endswith("reddit.com") else "토론")
 
 
+CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;margin:auto;padding:16px;color:#222}"
+       "a{color:#1a5fd0}h1{font-size:1.5rem}h2{font-size:1rem;color:#888;margin:28px 0 10px}"
+       ".card{display:block;padding:14px 16px;margin:0 0 12px;border:1px solid #e3e3e8;border-radius:10px;"
+       "color:inherit;text-decoration:none}.card:hover{border-color:#1a5fd0}"
+       ".card h3{margin:0 0 6px;font-size:1.08rem;line-height:1.4}.card p{margin:0;color:#444}"
+       ".meta{font-size:.82rem;color:#888;margin-top:6px}"
+       ".orig{display:block;padding:12px 14px;margin:0 0 18px;background:#eef3fc;border-radius:10px;"
+       "font-weight:600;word-break:break-all}.sum{padding:12px 14px;border-left:3px solid #1a5fd0;"
+       "background:#f6f6f8;margin:0 0 20px}article img{max-width:100%;height:auto}"
+       "article pre{overflow:auto;background:#f4f4f6;padding:10px}article p pre{display:inline;padding:1px 4px}article table{display:block;overflow:auto}"
+       ".video{position:relative;padding-top:56.25%}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}"
+       ".note{color:#888;font-size:.9rem}"
+       "@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}"
+       ".card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}"
+       "article pre{background:#1e1e22}}")
+def page_html(title, body):
+    return ("<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport "
+            f"content='width=device-width,initial-scale=1'><title>{title}</title><style>{CSS}</style>{body}")
+KIND_NOTE = {"summary": "원문 사이트가 자동 수집을 막아 본문을 가져오지 못했습니다. 위 링크에서 원문을 읽어 주세요.",
+             "feed": "원문 사이트가 자동 수집을 막아 RSS에 포함된 본문을 표시합니다."}
+
+
+def overview(i):
+    return i.get("summary_ko") or i.get("why") or clean(i["summary"], 220)
+
+
 def write_outputs(digests):
     os.makedirs(PUB, exist_ok=True)
+    adir = os.path.join(PUB, "a")
+    shutil.rmtree(adir, ignore_errors=True)
+    os.makedirs(adir)
     esc = html.escape
-    rss = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>',
-           "<title>AI 추천 뉴스</title><link>https://github.com/</link>",
+    rss = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" '
+           'xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>',
+           f"<title>AI 추천 뉴스</title><link>{esc(SITE_URL)}</link>",
            "<description>매일 아침 6시, AI가 고른 AI·테크 읽을거리</description>",
            f"<lastBuildDate>{format_datetime(datetime.now(timezone.utc))}</lastBuildDate>"]
     sections = []
     for day in sorted(digests, reverse=True):
         dg = digests[day]
-        rows = []
+        cards = []
         for rank, i in enumerate(dg["picks"], 1):
             pub = datetime.fromtimestamp(dg["ts"] - rank, timezone.utc)  # keeps rank order in readers
-            link = esc(i["link"])
-            img = f"<p><a href=\"{link}\"><img src=\"{esc(i['thumb'])}\" alt=\"\"></a></p>" if i.get("thumb") else ""
-            discuss = f" · <a href=\"{esc(i['discuss'])}\">{discuss_label(i['discuss'])}</a>" if i.get("discuss") else ""
-            orig = f"<a href=\"{link}\">🔗 원문: {esc(short_url(i['link']))}</a>"
-            desc = (f"{img}<p>{orig}{discuss}</p><p><b>{esc(i['why'])}</b></p><p>{esc(i['source'])} · {esc(i['title'])}</p>"
-                    f"<p>{esc(i['summary'])}</p><p>{orig}{discuss}</p>"
-                    f"<p><small>{day} #{rank} · {esc(i['by'])}</small></p>")
+            link, page = esc(i["link"]), f"a/{i['id']}.html"
+            discuss = (f" · <a href=\"{esc(i['discuss'])}\" target=_blank rel=noopener>{discuss_label(i['discuss'])}</a>"
+                       if i.get("discuss") else "")
+            top = (f"<a class=orig href=\"{link}\" target=_blank rel=noopener>🔗 원문 보기 · {esc(short_url(i['link']))}</a>")
+            note = KIND_NOTE.get(i.get("content_kind"))
+            body = article(i) or f"<p>{esc(i['summary'])}</p>"
+            orig_title = f"<p class=meta>{esc(i['title'])}</p>" if i["title"] != i["title_ko"] else ""
+            detail = (f"<p><a href=../index.html>← 목록</a></p>{top}<h1>{esc(i['title_ko'])}</h1>{orig_title}"
+                      f"<p class=meta>{esc(i['source'])} · {day}{discuss}</p>"
+                      f"<div class=sum>{esc(overview(i))}</div>"
+                      + (f"<p class=note>{note}</p>" if note else "") +
+                      f"<article>{body}</article><hr>{top}")
+            open(os.path.join(PUB, page), "w", encoding="utf-8").write(
+                page_html(esc(i["title_ko"]), detail))
+            cards.append(f"<a class=card href=\"{page}\"><h3>{esc(i['title_ko'])}</h3>"
+                         f"<p>{esc(overview(i))}</p><div class=meta>{esc(i['source'])}</div></a>")
             media = f"<media:thumbnail url=\"{esc(i['thumb'])}\"/>" if i.get("thumb") else ""
-            rss.append(f"<item><title>{esc(i['title_ko'])}</title><link>{link}</link>"
+            full = f"<p>{top}</p><p><b>{esc(overview(i))}</b></p>{body}"
+            rss.append(f"<item><title>{esc(i['title_ko'])}</title><link>{esc(SITE_URL + page)}</link>"
                        f"<guid isPermaLink=\"false\">{day}-{i['id']}</guid><category>{esc(i['source'])}</category>"
-                       f"<pubDate>{format_datetime(pub)}</pubDate>{media}<description>{esc(desc)}</description></item>")
-            thumb = f"<a href=\"{link}\"><img src=\"{esc(i['thumb'])}\" alt=\"\"></a><br>" if i.get("thumb") else ""
-            rows.append(f"<li>{thumb}<a href=\"{link}\">{esc(i['title_ko'])}</a> <small>{esc(i['source'])} · <a href=\"{link}\">{esc(short_url(i['link']))}</a>{discuss}</small>"
-                        f"<br><span>{esc(i['why'])}</span></li>")
-        sections.append(f"<h2>{day}</h2><ol>{''.join(rows)}</ol>")
+                       f"<pubDate>{format_datetime(pub)}</pubDate>{media}"
+                       f"<description>{esc(overview(i))}</description>"
+                       f"<content:encoded>{esc(full)}</content:encoded></item>")
+        sections.append(f"<h2>{day}</h2>{''.join(cards)}")
     rss.append("</channel></rss>")
     open(os.path.join(PUB, "feed.xml"), "w", encoding="utf-8").write("\n".join(rss))
-    open(os.path.join(PUB, "index.html"), "w", encoding="utf-8").write(
-        "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
-        "<title>AI 추천 뉴스</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:44rem;margin:auto;padding:16px}"
-        "li{margin:0 0 14px}span{color:#666}img{max-width:320px;width:100%;border-radius:6px}@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}"
-        "a{color:#8ab4ff}span{color:#999}}</style>"
-        f"<h1>AI 추천 뉴스</h1><p><a href=feed.xml>RSS</a></p>{''.join(sections)}")
+    open(os.path.join(PUB, "index.html"), "w", encoding="utf-8").write(page_html(
+        "AI 추천 뉴스", f"<h1>AI 추천 뉴스</h1><p class=meta><a href=feed.xml>RSS</a></p>{''.join(sections)}"))
 
 
 def main():
@@ -448,6 +585,7 @@ def main():
     digests = {d: v for d, v in digests.items() if v["ts"] >= cutoff}
     for dg in digests.values():
         dg["picks"] = [resolve(i) for i in dg["picks"]]
+    enrich(digests)
     cands = {k: v for k, v in cands.items() if NOW - v["ts"] < 4 * 86400}
     seen = {k: v for k, v in seen.items() if NOW - v < 14 * 86400}
     save("seen.json", seen)
