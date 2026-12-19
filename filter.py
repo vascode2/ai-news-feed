@@ -72,6 +72,9 @@ def clean(s, n):
 
 def feed_entries(url):
     d = feedparser.parse(url, agent=UA)
+    if not d.entries:  # some hosts (e.g. Substack) block non-browser agents from datacenter IPs
+        print(f"[feed] {url}: status {d.get('status')}, retrying as a browser", file=sys.stderr)
+        d = feedparser.parse(url, agent=BROWSER_UA)
     for e in d.entries[:PER_FEED]:
         t = e.get("published_parsed") or e.get("updated_parsed")
         comments = e.get("comments") or ""
