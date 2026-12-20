@@ -515,9 +515,9 @@ def overview(i):
 
 def write_outputs(digests):
     os.makedirs(PUB, exist_ok=True)
-    adir = os.path.join(PUB, "a")
-    shutil.rmtree(adir, ignore_errors=True)
-    os.makedirs(adir)
+    for sub in ("a", "d"):
+        shutil.rmtree(os.path.join(PUB, sub), ignore_errors=True)
+        os.makedirs(os.path.join(PUB, sub))
     esc = html.escape
     rss = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" '
@@ -528,9 +528,8 @@ def write_outputs(digests):
     sections = []
     for day in sorted(digests, reverse=True):
         dg = digests[day]
-        cards = []
+        cards, feed_cards = [], []
         for rank, i in enumerate(dg["picks"], 1):
-            pub = datetime.fromtimestamp(dg["ts"] - rank, timezone.utc)  # keeps rank order in readers
             link, page = esc(i["link"]), f"a/{i['id']}.html"
             discuss = (f" · <a href=\"{esc(i['discuss'])}\" target=_blank rel=noopener>{discuss_label(i['discuss'])}</a>"
                        if i.get("discuss") else "")
@@ -547,14 +546,26 @@ def write_outputs(digests):
                 page_html(esc(i["title_ko"]), detail))
             cards.append(f"<a class=card href=\"{page}\"><h3>{esc(i['title_ko'])}</h3>"
                          f"<p>{esc(overview(i))}</p><div class=meta>{esc(i['source'])}</div></a>")
-            media = f"<media:thumbnail url=\"{esc(i['thumb'])}\"/>" if i.get("thumb") else ""
-            full = f"<p>{top}</p><p><b>{esc(overview(i))}</b></p>{body}"
-            rss.append(f"<item><title>{esc(i['title_ko'])}</title><link>{esc(SITE_URL + page)}</link>"
-                       f"<guid isPermaLink=\"false\">{day}-{i['id']}</guid><category>{esc(i['source'])}</category>"
-                       f"<pubDate>{format_datetime(pub)}</pubDate>{media}"
-                       f"<description>{esc(overview(i))}</description>"
-                       f"<content:encoded>{esc(full)}</content:encoded></item>")
+            # RSS readers (Feeder) ignore CSS: plain heading / paragraph / divider blocks render as cards
+            url = esc(SITE_URL + page)
+            feed_cards.append(f"<h3><a href=\"{url}\">{rank}. {esc(i['title_ko'])}</a></h3>"
+                              f"<p>{esc(overview(i))}</p>"
+                              f"<p><small>{esc(i['source'])} · <a href=\"{url}\">전체 기사 보기 →</a></small></p><hr>")
         sections.append(f"<h2>{day}</h2>{''.join(cards)}")
+        if not dg["picks"]:
+            continue
+        dpage = f"d/{day}.html"
+        open(os.path.join(PUB, dpage), "w", encoding="utf-8").write(page_html(
+            f"{day} AI 추천 뉴스", f"<p><a href=../index.html>← 전체</a></p><h1>{day} AI 추천 뉴스</h1>"
+            + "".join(cards).replace('href="a/', 'href="../a/')))
+        first = dg["picks"][0]
+        media = f"<media:thumbnail url=\"{esc(first['thumb'])}\"/>" if first.get("thumb") else ""
+        preview = " · ".join(i["title_ko"] for i in dg["picks"][:3])
+        rss.append(f"<item><title>📰 {day} AI 추천 뉴스 ({len(dg['picks'])}건)</title>"
+                   f"<link>{esc(SITE_URL + dpage)}</link><guid isPermaLink=\"false\">digest-{day}</guid>"
+                   f"<pubDate>{format_datetime(datetime.fromtimestamp(dg['ts'], timezone.utc))}</pubDate>{media}"
+                   f"<description>{esc(preview)}</description>"
+                   f"<content:encoded>{esc(''.join(feed_cards))}</content:encoded></item>")
     rss.append("</channel></rss>")
     open(os.path.join(PUB, "feed.xml"), "w", encoding="utf-8").write("\n".join(rss))
     open(os.path.join(PUB, "index.html"), "w", encoding="utf-8").write(page_html(
