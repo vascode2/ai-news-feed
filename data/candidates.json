@@ -477,5 +477,17 @@
   "title_ko": "중국 서부 텍사스: 내몽골 34GW 데이터센터 시장 내부",
   "why": "AI 인프라 규모와 전력·칩 병목을 깊이 있게 다루는 심층 분석이다.",
   "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "4da139433f970678": {
+  "id": "4da139433f970678",
+  "source": "G뉴스 엔비디아",
+  "title": "삼성전기, 엔비디아 '루빈' 기판 양산 채비…AI 공급망 협력 구체화 - 뉴스투데이",
+  "summary": "삼성전기, 엔비디아 '루빈' 기판 양산 채비…AI 공급망 협력 구체화 뉴스투데이",
+  "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5YYWt4bUZJRFpTbXZMWmJCNlNRSUc0WTJXcnhsRnV0bFdnVTZUWlVKSWt1RTFlMThJalpCNGJ3ZUhLQURNMzc2VVVxNU04Qmk1MnhVOEo2Z1JBcFdMREE?oc=5",
+  "ts": 1797745620,
+  "score": 7,
+  "title_ko": "삼성전기, 엔비디아 '루빈' 기판 양산 채비…AI 공급망 협력 구체화",
+  "why": "엔비디아 차세대 루빈 기판 공급 협력으로 AI 반도체 공급망 변화를 보여주는 시장 뉴스.",
+  "stage1_by": "copilot·claude-haiku-5.5"
  }
 }
