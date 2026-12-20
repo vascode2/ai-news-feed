@@ -1,0 +1,131 @@
+<p dir="auto">How much of your repo was written by AI coding agents, and how much of it actually survived 14 days?</p>
+    <p dir="auto">Zero dependencies · Zero API keys · 100% local Git forensics · Portable Agent Skill</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/Liuese0/git-ai-lens#quick-start">Quick Start</a> · <a target="_blank" rel="noopener" href="https://github.com/Liuese0/git-ai-lens#how-it-compares">How It Compares</a> · <a target="_blank" rel="noopener" href="https://github.com/Liuese0/git-ai-lens#self-updating-readme-card">README SVG Card</a> · <a target="_blank" rel="noopener" href="https://github.com/Liuese0/git-ai-lens#use-as-an-agent-skill">Agent Skill</a> · <a target="_blank" rel="noopener" href="https://github.com/Liuese0/git-ai-lens#supported-coding-agents">Supported Agents</a> · <a target="_blank" rel="noopener" href="https://github.com/Liuese0/git-ai-lens#methodology--honest-boundaries">Methodology</a></p>
+    <p dir="auto">AI coding agents can generate thousands of lines in minutes, but lines generated is a vanity metric. What matters is how much of that code survives real development.</p>
+    <p><pre>git-ai-lens</pre> analyzes your local Git history in milliseconds and answers three concrete questions:</p>
+    <ul>
+      <li>Multi-Agent Attribution: Breaks down commits and lines across Claude Code, Cursor, GitHub Copilot, OpenAI Codex, Gemini CLI, Aider, Devin, and Windsurf from verified Git metadata.</li>
+      <li>N-Day Code Survival Rate: Compares what percentage of AI-authored lines vs. human-authored lines are not rewritten or deleted within 14 days (configurable via <pre>--survival-days</pre>).</li>
+      <li>AI Thrash Hotspots: Flags files caught in repeated 48-hour AI rework loops so you know exactly where to tighten tests, specs, or <pre>AGENTS.md</pre> instructions.</li>
+    </ul>
+    <p>
+  <img>
+</img></p>
+    <p>Requires Python 3.9+ and Git. No <pre>pip</pre> dependencies, no API keys, no Docker.</p>
+    <pre># 1. Try the built-in multi-agent demo (takes &lt; 1 second)
+python -m git_ai_lens --demo
+
+# 2. Analyze any local Git repository
+python -m git_ai_lens /path/to/your/repo
+
+# 3. Export a README SVG card + self-contained interactive HTML report
+python -m git_ai_lens /path/to/your/repo --since "90 days ago" --svg assets/ai-lens-card.svg --html report.html</pre>
+    <p dir="auto">Or install directly from GitHub:</p>
+    <pre>pip install git+https://github.com/Liuese0/git-ai-lens.git</pre>
+    <p dir="auto">Or install locally as a CLI command:</p>
+    <pre>pip install -e .
+git-ai-lens .</pre>
+    <table>
+      <tr><th>Capability</th><th><pre>git-ai-lens</pre></th>
+<th>Static AI Slop Linters</th><th>Token / Cost Trackers</th></tr>
+      <tr>
+        <td>Measures real Git 14-day code survival (AI vs. Human)</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Detects 48h AI thrash hotspots (repeated rework loops)</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Supports 8+ coding agents via verified Git trailers</td>
+        <td>Yes</td>
+        <td>N/A</td>
+        <td>Partial</td>
+      </tr>
+      <tr>
+        <td>Generates self-updating GitHub README SVG card</td>
+        <td>Yes</td>
+        <td>Rarely</td>
+        <td>Partial</td>
+      </tr>
+      <tr>
+        <td>Exports zero-CDN interactive HTML report</td>
+        <td>Yes</td>
+        <td>Rarely</td>
+        <td>No</td>
+      </tr>
+      <tr><td>Ships as a portable Agent Skill (<pre>SKILL.md</pre>)</td>
+<td>Yes</td><td>Rarely</td><td>No</td></tr>
+      <tr>
+        <td>Zero runtime dependencies &amp; 100% offline</td>
+        <td>Yes</td>
+        <td>Varies</td>
+        <td>No</td>
+      </tr>
+    </table>
+    <p>Add a live AI Code Survival card to any repository's <pre>README.md</pre> with one command:</p>
+    <pre>git-ai-lens --init-action</pre>
+    <p>This creates <pre>.github/workflows/ai-lens-badge.yml</pre>, which refreshes <pre>assets/ai-lens-card.svg</pre> on every push to <pre>main</pre>. Then embed it in your <pre>README.md</pre>:</p>
+    <pre>![AI Code Survival](assets/ai-lens-card.svg)</pre>
+    <p>Want a light theme card? Pass <pre>--theme light</pre>.</p>
+    <p><pre>git-ai-lens</pre> includes a portable Agent Skill at <a target="_blank" rel="noopener" href="https://github.com/Liuese0/git-ai-lens/blob/main/skills/git-ai-lens/SKILL.md"><pre>skills/git-ai-lens/SKILL.md</pre></a> compatible with Claude Code, Gemini CLI, Cursor, Codex, and GitHub Copilot.</p>
+    <p>Copy <pre>skills/git-ai-lens/</pre> into <pre>.agents/skills/</pre> (project) or <pre>~/.claude/skills/</pre> (global), then ask your coding agent:</p>
+    <blockquote>
+<p>"Run <pre>git-ai-lens</pre> on this repo and inspect the top 3 AI thrash hotspots so we can add missing tests or <pre>AGENTS.md</pre> guardrails."</p>
+</blockquote>
+    <table>
+      <tr>
+        <th>Coding Agent</th>
+        <th>Verified Git Signals Detected</th>
+      </tr>
+      <tr><td>Claude Code</td><td><pre>Co-Authored-By: Claude</pre>, <pre>noreply@anthropic.com</pre>, <pre>Generated with Claude Code</pre>, <pre>claude[bot]</pre></td>
+</tr>
+      <tr><td>Cursor</td><td><pre>Co-Authored-By: Cursor</pre>, <pre>cursoragent@cursor.com</pre>, <pre>Cursor Agent</pre></td>
+</tr>
+      <tr><td>GitHub Copilot</td><td><pre>Co-Authored-By: Copilot</pre>, <pre>copilot@github.com</pre>, <pre>copilot-swe-agent</pre></td>
+</tr>
+      <tr><td>OpenAI Codex</td><td><pre>Co-Authored-By: Codex</pre>, <pre>codex@openai.com</pre>, <pre>Generated with Codex</pre></td>
+</tr>
+      <tr><td>Gemini CLI</td><td><pre>Co-Authored-By: Gemini</pre>, <pre>gemini-cli</pre>, <pre>gemini-code-assist</pre></td>
+</tr>
+      <tr><td>Aider</td><td><pre>Co-Authored-By: aider</pre>, <pre>(aider)</pre>, <pre>aider@aider.chat</pre></td>
+</tr>
+      <tr><td>Devin</td><td><pre>Co-Authored-By: Devin</pre>, <pre>devin-ai-integration</pre>, <pre>devin@cognition</pre></td>
+</tr>
+      <tr><td>Windsurf</td><td><pre>Co-Authored-By: Windsurf</pre>, <pre>windsurf@codeium.com</pre>, <pre>cascade@codeium.com</pre></td>
+</tr>
+    </table>
+    <p dir="auto">Not seeing AI trailers in your repo yet? Print copy-pasteable team configs for Claude Code, VS Code Copilot, Cursor, and Aider:</p>
+    <pre>git-ai-lens --setup-attribution</pre>
+    <ul>
+      <li>Verified by default: Only commits carrying explicit Git attribution metadata are counted as AI-authored. <pre>git-ai-lens</pre> never guesses or fabricates AI percentages.</li>
+      <li>Transparent opt-in heuristics (<pre>--include-heuristics</pre>): Unattributed high-velocity bursts (<pre>+180</pre> lines across <pre>3+</pre> files within 5 minutes, or <pre>+450</pre> lines across <pre>6+</pre> files) are reported separately as informational signals and only included in totals if you explicitly pass <pre>--include-heuristics</pre>.</li>
+      <li>Deterministic survival model: Uses a chronological per-file line-cohort ledger built from <pre>git log --numstat</pre>. Deletions within <pre>survival_days</pre> of a recent addition reduce that cohort's surviving lines (LIFO), running in milliseconds even on large repositories without slow per-line <pre>git blame</pre> loops.</li>
+      <li>Zero telemetry: Everything executes locally on your machine. Nothing is sent over the network.</li>
+    </ul>
+    <pre>
+      <pre>git-ai-lens [repo] [options]
+
+  --since DATE          Limit commits after date (e.g. "90 days ago", "2026-01-01")
+  --max-commits N       Analyze at most N non-merge commits
+  --survival-days N     Code survival window in days (default: 14)
+  --include-heuristics  Include unattributed high-velocity bursts in AI totals
+  --svg PATH            Export GitHub README SVG card
+  --theme dark|light    SVG card theme (default: dark)
+  --html PATH           Export self-contained interactive HTML report
+  --json                Output structured JSON to stdout
+  --no-color            Disable ANSI colors
+  --demo                Run on a realistic multi-agent sample repo
+  --setup-attribution   Print project attribution configs for major coding agents
+  --init-action         Create .github/workflows/ai-lens-badge.yml
+  --version             Show version and exit
+</pre>
+    </pre>
+    <p>Contributions, especially new coding agent detectors, survival-model improvements, and SVG themes, are very welcome! See <a target="_blank" rel="noopener" href="https://github.com/Liuese0/git-ai-lens/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>, <a target="_blank" rel="noopener" href="https://github.com/Liuese0/git-ai-lens/blob/main/CHANGELOG.md">CHANGELOG.md</a>, and <a target="_blank" rel="noopener" href="https://github.com/Liuese0/git-ai-lens/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+    <pre>python -m unittest discover -s tests -v</pre>
+    <p>If you find <pre>git-ai-lens</pre> useful, consider giving the repo a star so more developers can discover it.</p>
+    <p>MIT — see <a target="_blank" rel="noopener" href="https://github.com/Liuese0/git-ai-lens/blob/main/LICENSE">LICENSE</a>.</p>

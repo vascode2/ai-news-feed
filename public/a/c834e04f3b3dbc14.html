@@ -1,0 +1,75 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Claude API 요금을 내지 마세요: 작업당 비용으로 본 모델 가성비</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;margin:auto;padding:16px;color:#222}a{color:#1a5fd0}h1{font-size:1.5rem}h2{font-size:1rem;color:#888;margin:28px 0 10px}.card{display:block;padding:14px 16px;margin:0 0 12px;border:1px solid #e3e3e8;border-radius:10px;color:inherit;text-decoration:none}.card:hover{border-color:#1a5fd0}.card h3{margin:0 0 6px;font-size:1.08rem;line-height:1.4}.card p{margin:0;color:#444}.meta{font-size:.82rem;color:#888;margin-top:6px}.orig{display:block;padding:12px 14px;margin:0 0 18px;background:#eef3fc;border-radius:10px;font-weight:600;word-break:break-all}.sum{padding:12px 14px;border-left:3px solid #1a5fd0;background:#f6f6f8;margin:0 0 20px}article img{max-width:100%;height:auto}article pre{overflow:auto;background:#f4f4f6;padding:10px}article p pre{display:inline;padding:1px 4px}article table{display:block;overflow:auto}.video{position:relative;padding-top:56.25%}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.note{color:#888;font-size:.9rem}@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}.card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}article pre{background:#1e1e22}}</style><p><a href=../index.html>← 목록</a></p><a class=orig href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html" target=_blank rel=noopener>🔗 원문 보기 · lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html</a><h1>Claude API 요금을 내지 마세요: 작업당 비용으로 본 모델 가성비</h1><p class=meta>Claude API 요금을 내지 마세요</p><p class=meta>GeekNews · 2026-12-20 · <a href="https://news.hada.io/topic?id=39332" target=_blank rel=noopener>GeekNews 토론</a></p><div class=sum>저자는 Anthropic API 요금이 같은 성능의 다른 모델에 비해 지나치게 비싸다고 주장한다. Artificial Analysis의 Intelligence Index 기준으로 Fable 5.2만 파레토 최적선에 있고 나머지 Claude 모델은 비용과 지능 모두에서 다른 모델에 밀린다고 분석한다. 그는 로그 축 대신 작업당 비용을 선형으로 보는 방식을 제안하며, 이 차이가 범주 오류 수준이라고 결론짓는다.</div><article><p>If you’re paying Claude’s API rates, are you sure they aren’t fleecing you? Maybe you’re building an application that uses Anthropic’s models for intelligence. Maybe you use Opus 5.5 in Pi. Maybe, like me, you’re developing a little benchmark and you just want to see how Anthropic’s models stack up.</p>
+    <p>I think they might be fleecing you. Anthropic’s API proved so expensive, and yielded such non-competitive results for the price, that I dropped Claude from my analysis altogether. Maybe you’re spending your employer’s money and you’re indifferent; I’m spending my own. Yikes!</p>
+    <p>All model-picking advice is squidgy and subject to change. Labs
+release new models all the time, and pricing changes as a matter of
+commercial strategy. Maybe these APIs will be cheap tomorrow, or Dario
+will start letting you use your Claude subscription with other
+harnesses.<a target="_blank" rel="noopener" href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html#fn1">1</a> My goal is to foreground the
+cost-intelligence frontier, shifty as it is.</p>
+    <p>Benchmarks are also a notoriously sloppy way of discussing model
+capabilities. Sometimes they’re cheatable. Sometimes they’re full of
+unreviewed garbage. Either they’re open (i.e. saturated) or closed
+(i.e. inscrutable). Most of the people I’ve worked with read
+benchmarks, but still take them with a grain of salt — rather than
+follow the marketing, we follow the market. Choosing a model for a task
+is some mix of hype, anecdote, homegrown experimentation, and personal
+taste.<a target="_blank" rel="noopener" href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html#fn2">2</a></p>
+    <p>Who am I to issue blanket injunctions, then? When you venture out to the cost-intelligence frontier, this choice isn’t very complicated. At fixed capability, the difference in cost per task is so extreme it presents a category error: Anthropic’s API isn’t priced to be a platform.</p>
+    <p>Artificial Analysis publishes an <a target="_blank" rel="noopener" href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">Intelligence
+Index</a> aggregated from an enormous number of narrower task-focused
+benchmarks. If you want to quibble with my choice of meta-benchmark,
+quibble with this footnote.<a target="_blank" rel="noopener" href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html#fn3">3</a></p>
+    <p>What does the Intelligence Index say about Anthropic’s API pricing? It publishes standard benchmark style scatter plots: costs to run the full evaluation panel on the x-axis, Index scores on the y-axis.</p>
+    <p>Anthropic’s models are expensive. Only Fable 5.2 sits on the dotted Pareto frontier (and only because it ekes out the highest index score). Every other Claude model is being beaten on cost and intelligence by something else.</p>
+    <p>How much more expensive are they? It’s hard tell because the cost axis of this plot is logarithmic, not linear. This is a common practice in model benchmark data visualization, even though it visualizes cost-differences inconsistently to a decision-maker, because it keeps the inexpensive models visually separable on the same axis as the ultra-expensive high end.</p>
+    <p>We can do better: express costs on a per-task basis (which better approximates how we, as end users, pick models for jobs) and linearize the plot. I’d also add bands of color to indicate which provider leads intelligence at a given price, since we choose providers — not particular models — when we negotiate contracts and buy subscriptions. Click and drag to zoom.</p>
+    <p>A linear scale clarifies the cost difference between Anthropic’s models and their closest competitors in the index. It’s also a better visual aid for decisions: if you want to budget anywhere between $0.25 and $25.00 for an Intelligence-Index-shaped task, OpenAI’s models offer the most int for your buck. Beyond that point, Claude Fable 5.2 grants +0.74 int for 4.3×(!!) the price of GPT-6.3 Astra.</p>
+    <p>Note that OpenAI and Anthropic charge the same prices per token right
+now (<a target="_blank" rel="noopener" href="https://openrouter.ai/compare/anthropic/claude-fable-5.2/google/gemini-4-carbon/openai/gpt-6.3-astra">$8/M
+input, $40/M output</a> for Fable and Astra). Differences in <a target="_blank" rel="noopener" href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index?&amp;eval-token-usage=score-vs-output-tokens-per-task#token-usage">tokens-per-task</a>
+drive the cost-per-task numbers above. Claude models use many, many more
+tokens to complete the same work. I don’t really care about token counts
+or token prices in isolation; if you’re doing tasks, look to cost per
+task.</p>
+    <p>Conclusions? (Dubious.)</p>
+    <p>If you’re paying API rates for Anthropic models and Dario isn’t holding your dog at gunpoint, consider switching.</p>
+    <p>If you’re at Anthropic and feel invested in building a
+platform rather than an app, find the nearest <del rend="overstrike">Product
+Manager</del> Product-scented Member of Technical Staff and shake
+vigorously.</p>
+    <p>If you publish benchmarks, don’t force us to read logarithmic axes. They are a fine default for maintaining visual separation, but you’re probably writing a big-galoot SPA anyway: let users switch to scrub-able linear plots or — better yet! — provide raw rollout-level data we can visualize ourselves.</p>
+    <p>“Wait, wait!” you cry. “What should I pick over
+<pre>$CLAUDE_MDOEL</pre> at <pre>$EFFORT_LEVEL</pre> on December 15,
+2026?” For the latest Anthropic model in each lineage, at each effort
+level, here are the cheaper, more performant alternatives. The next time
+you reach for Sonnet 5.5 (high) through the API, you can check this
+table and try GPT-6.2 Sol (max) — +20 int, 38%
+cheaper! — instead.</p>
+    <p>It’s also possible the Claude competitors discussed here
+are artificially cheapened through subsidies, and that
+Anthropic pricing more accurately reflects the true price of the
+underlying inference compute. Someone has probably written about this.
+Send it to me? In any case, I’d guess the subscription plans are the
+real loss-leaders across the board.<a target="_blank" rel="noopener" href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html#fnref1">↩︎</a></p>
+    <p><img src="https://lukasschwab.me/blog/img/dont-pay-claude-api-rates/the-chinese-one.png" alt="RL for refusal is already causing specialization, making “intelligence” nonuniform. Claude refuses? “Make the Chinese one do it.”"/>
+At some point I expect generic discussion of model “intelligence” will
+fall by the wayside as models (or at least their public guises)
+specialize into certain roles. Subagent delegation felt new a year ago;
+now it’s commonplace. Would we get better behaviors from <a target="_blank" rel="noopener" href="https://zou-group.github.io/collaborative-intelligence/">teams of
+agents</a> if we specialize <a target="_blank" rel="noopener" href="https://lukasschwab.me/blog/gen/lehman.html">implementers,
+solvers, and finders</a> rather than
+four-versions-of-the-same-thing-but-some-are-worse.</p>
+    <p>Maybe we’ll get there through specialized reinforcement learning —
+i.e. specializing RL suites to punish faster, smaller
+“individual contributor” models for performing excessive investigation,
+even if investigation would improve their performance on a role-agnostic
+benchmark. We might even fine-tune models to <a target="_blank" rel="noopener" href="https://lukasschwab.me/blog/gen/quasi-cognitive-dimensions-of-notations.html">give
+up more readily.</a> It’s a model-architectural difference rather than a
+behavioral one, but aggressive delegation to decision models is a good
+early example.<a target="_blank" rel="noopener" href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html#fnref2">↩︎</a></p>
+    <p>Of course, a different index might yield different
+conclusions. It might even place Anthropic models on its own Pareto
+frontier. For example, <a target="_blank" rel="noopener" href="https://www.vals.ai/benchmarks/vals_index?log=off&amp;models=all">Vals
+Index</a> ranks Claude more competitively.</p>
+    <p>While the Intelligence Index confirms my anecdotal observations — my entry-point into all of this was spending egregious sums benchmarking Claude models, only to find they underperformed competition an order of magnitude cheaper — I didn’t cherry-pick Artificial Analysis to go after Anthropic. I met one of their researchers recently, so the Index came to mind first.</p>
+    <p>In a world of hyperspecific (and constantly multiplying) benchmarks, why analyze indexes?</p></article><hr><a class=orig href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html" target=_blank rel=noopener>🔗 원문 보기 · lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html</a>
