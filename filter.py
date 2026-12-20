@@ -600,11 +600,16 @@ def write_outputs(digests):
                 if len(nxt) > BRIEF_MAX:
                     break
                 preview = nxt
-        rss.append(f"<item><title>📰 {day} AI 추천 뉴스 ({len(dg['picks'])}건)</title>"
+        # Feeder's list preview = first 200 chars of the body flattened to one line. Start the body with the
+        # brief and pad it to exactly 200 UTF-16 units with no-break spaces (kept by Feeder's converter, shown
+        # as blanks) so the cards' text never leaks into the preview and nothing is cut with "…".
+        pad = max(0, 200 - 1 - len(preview.encode("utf-16-le")) // 2)
+        intro = f"<p>{esc(preview)}</p><p>{'&#160;' * pad}</p><hr>" if preview else ""
+        rss.append(f"<item><title>{day} AI 추천 뉴스 · {len(dg['picks'])}건</title>"
                    f"<link>{esc(SITE_URL + dpage)}</link><guid isPermaLink=\"false\">digest-{day}</guid>"
                    f"<pubDate>{format_datetime(datetime.fromtimestamp(dg['ts'], timezone.utc))}</pubDate>"
                    f"<description>{esc(preview)}</description>"
-                   f"<content:encoded>{esc(''.join(feed_cards))}</content:encoded></item>")
+                   f"<content:encoded>{esc(intro + ''.join(feed_cards))}</content:encoded></item>")
     rss.append("</channel></rss>")
     open(os.path.join(PUB, "feed.xml"), "w", encoding="utf-8").write("\n".join(rss))
     open(os.path.join(PUB, "index.html"), "w", encoding="utf-8").write(page_html(
