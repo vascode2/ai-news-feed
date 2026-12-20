@@ -472,6 +472,41 @@ def enrich(digests):
             if res.get(i["id"]):
                 i["summary_ko"] = res[i["id"]].strip()
     print(f"[summary] {sum(1 for i in picks if i.get('summary_ko'))}/{len(picks)} picks summarized")
+    for day in sorted(digests, reverse=True):
+        dg = digests[day]
+        if dg["picks"] and not dg.get("brief") and all(i.get("summary_ko") for i in dg["picks"]):
+            dg["brief"] = day_brief(dg["picks"])
+
+
+BRIEF_MAX = 190  # Feeder keeps only the first 200 characters of an item's description
+
+
+def fit(text, n=BRIEF_MAX):
+    """Cut at the last full sentence that fits, never mid-sentence."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= n:
+        return text
+    ends = [m.end() for m in re.finditer(r"[.!?。](?=\s|$)", text[:n])]
+    return text[:ends[-1]] if ends else ""
+
+
+def day_brief(picks):
+    slim = [{"title": i["title_ko"], "summary": i["summary_ko"]} for i in picks]
+    instr = (f"Write ONE Korean paragraph of 2-3 complete sentences, at most {BRIEF_MAX - 30} characters in total "
+             "(count spaces), that tells the reader what today's digest covers: name the 3-4 most important stories "
+             'concretely. No greeting, no bullet points, no ellipsis. Return JSON only: {"brief":"..."}. '
+             "Do not use tools.\n\nARTICLES:\n")
+    for _ in range(2):
+        try:
+            obj, _ = ask_json("brief", instr + json.dumps(slim, ensure_ascii=False), "brief",
+                              lambda v: isinstance(v, str) and len(v) > 20, tier=0)
+        except ProviderError as e:
+            print(f"[brief] {e}", file=sys.stderr)
+            return ""
+        text = fit(obj["brief"])
+        if text:
+            return text
+    return ""
 
 
 # ---------------------------------------------------------------- output
@@ -520,8 +555,7 @@ def write_outputs(digests):
         os.makedirs(os.path.join(PUB, sub))
     esc = html.escape
     rss = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" '
-           'xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>',
+           '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>',
            f"<title>AI 추천 뉴스</title><link>{esc(SITE_URL)}</link>",
            "<description>매일 아침 6시, AI가 고른 AI·테크 읽을거리</description>",
            f"<lastBuildDate>{format_datetime(datetime.now(timezone.utc))}</lastBuildDate>"]
@@ -558,12 +592,17 @@ def write_outputs(digests):
         open(os.path.join(PUB, dpage), "w", encoding="utf-8").write(page_html(
             f"{day} AI 추천 뉴스", f"<p><a href=../index.html>← 전체</a></p><h1>{day} AI 추천 뉴스</h1>"
             + "".join(cards).replace('href="a/', 'href="../a/')))
-        first = dg["picks"][0]
-        media = f"<media:thumbnail url=\"{esc(first['thumb'])}\"/>" if first.get("thumb") else ""
-        preview = " · ".join(i["title_ko"] for i in dg["picks"][:3])
+        # list preview in readers: a complete paragraph that fits Feeder's 200-char snippet, no thumbnail
+        preview = dg.get("brief") or ""
+        if not preview:
+            for i in dg["picks"]:
+                nxt = f"{preview} · {i['title_ko']}" if preview else i["title_ko"]
+                if len(nxt) > BRIEF_MAX:
+                    break
+                preview = nxt
         rss.append(f"<item><title>📰 {day} AI 추천 뉴스 ({len(dg['picks'])}건)</title>"
                    f"<link>{esc(SITE_URL + dpage)}</link><guid isPermaLink=\"false\">digest-{day}</guid>"
-                   f"<pubDate>{format_datetime(datetime.fromtimestamp(dg['ts'], timezone.utc))}</pubDate>{media}"
+                   f"<pubDate>{format_datetime(datetime.fromtimestamp(dg['ts'], timezone.utc))}</pubDate>"
                    f"<description>{esc(preview)}</description>"
                    f"<content:encoded>{esc(''.join(feed_cards))}</content:encoded></item>")
     rss.append("</channel></rss>")

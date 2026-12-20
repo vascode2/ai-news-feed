@@ -12,6 +12,7 @@ LLM-filtered AI / tech news, delivered as one RSS feed with a daily morning dige
   - provider fallback per stage: Copilot CLI → Claude Code CLI → Codex CLI (missing credentials are skipped)
 - picked links are resolved to the original article (Google News redirects decoded, GeekNews → original URL) so RSS readers can open / fetch the full article; every item shows a visible `🔗 원문` link plus a GeekNews / HN / Reddit discussion link when there is one
 - after each run, every pick gets its full article cached in `data/articles/<id>.html` (trafilatura; falls back to the feed's own content or the summary when a site blocks fetching; YouTube is embedded) and a 2–3 sentence Korean summary (cheap model)
+- RSS: one item per day; its description is a one-paragraph brief of the day (≤ 190 chars, Feeder keeps 200), no thumbnail
 - output: `index.html` = one-column cards (title + summary) → `a/<id>.html` = original link at the top, summary, full article. RSS has one item per day (`d/<day>.html`) whose content is the day's cards (title + summary, plain HTML so readers like Feeder render it); each card links to the article page
 - `.github/workflows/feed.yml` — schedule + GitHub Pages deploy
 
