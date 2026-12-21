@@ -16,6 +16,14 @@ LLM-filtered AI / tech news, delivered as one RSS feed with a daily morning dige
 - output: `index.html` = one-column cards (title + summary) → `a/<id>.html` = original link at the top, summary, full article. RSS has one item per day (`d/<day>.html`) whose content is the day's cards (title + summary, plain HTML so readers like Feeder render it); each card links to the article page
 - `.github/workflows/feed.yml` — schedule + GitHub Pages deploy
 
+## Article feedback
+
+When configured, each article has 👍 and 👎 links in Feeder, the web digest, and the article page. Choose an optional reason and save. Clicking either link again lets you update or remove the vote. Recent votes are read when the feed runs and guide both selection stages, with source, topic, coverage quality, and repetition treated as different signals.
+
+The feedback worker stores one private vote per article in Cloudflare D1. First-time browser access uses an access code. Votes and the selection profile assembled from them stay out of the GitHub Pages output.
+
+Deploy `feedback-worker/wrangler.toml` with Wrangler, then apply the D1 migrations with `wrangler d1 migrations apply DB --remote --config feedback-worker/wrangler.toml`. Set three independent random Worker secrets named `VOTE_ACCESS_CODE`, `VOTE_SESSION_TOKEN`, and `FEEDBACK_READ_TOKEN`. Share the access code with the reader. Set the GitHub Actions repository variable `FEEDBACK_URL` to the deployed Worker URL and set the matching `FEEDBACK_READ_TOKEN` as a GitHub Actions secret. Run the feed workflow to publish the links and article catalogue.
+
 Secrets (all optional, at least one needed):
 | secret | provider | how |
 |---|---|---|

@@ -44,6 +44,8 @@ jobs:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}   # fine-grained PAT, "Copilot Requests"
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}  # `claude setup-token`
           CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}             # contents of ~/.codex/auth.json
+          FEEDBACK_URL: ${{ vars.FEEDBACK_URL }}
+          FEEDBACK_READ_TOKEN: ${{ secrets.FEEDBACK_READ_TOKEN }}
           FORCE_DIGEST: ${{ inputs.force_digest && '1' || '0' }}
       - name: Save state
         run: |

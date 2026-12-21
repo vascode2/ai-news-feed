@@ -1,3 +1,4 @@
+import io
 import json
 import unittest
 import xml.etree.ElementTree as ET
@@ -6,6 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
 import filter as news
+import feedback
 
 
 def item(id_, link, score=8):
@@ -14,6 +16,35 @@ def item(id_, link, score=8):
 
 
 class FeedTests(unittest.TestCase):
+    def test_feedback_links_are_in_rss_and_site_with_a_catalogue(self):
+        id_ = "0123456789abcdef"
+        article = item(id_, "https://www.example.com/story")
+        article["title_ko"] = "Feedback article"
+        with TemporaryDirectory() as tmp, patch.multiple(
+                news, PUB=tmp, FEEDBACK_URL="https://feedback.example.com"):
+            news.write_outputs({"2026-12-19": {"picks": [article], "ts": news.NOW}})
+            content = ET.parse(Path(tmp) / "feed.xml").findtext("channel/item/{*}encoded")
+            like = f"https://feedback.example.com/vote?id={id_}&amp;vote=up"
+            dislike = f"https://feedback.example.com/vote?id={id_}&amp;vote=down"
+            for html in (content, (Path(tmp) / "index.html").read_text(),
+                         (Path(tmp) / "d" / "2026-12-19.html").read_text(),
+                         (Path(tmp) / "a" / f"{id_}.html").read_text()):
+                self.assertIn(like, html)
+                self.assertIn(dislike, html)
+            catalogue = json.loads((Path(tmp) / "feedback-articles.json").read_text())
+            self.assertEqual(catalogue[id_]["publisher"], "example.com")
+
+    def test_recent_votes_supply_article_and_reason_to_selection(self):
+        votes = [{"vote": "down", "reason": "source", "publisher": "example.com", "title": "A news item"}]
+        with patch.object(feedback.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(votes).encode())) as fetch:
+            profile = feedback.selection_profile("Base preferences", "https://feedback.example.com", "test-token")
+            request = fetch.call_args.args[0]
+            self.assertEqual(request.full_url, "https://feedback.example.com/export")
+            self.assertEqual(request.get_header("Authorization"), "Bearer test-token")
+            self.assertTrue(profile.startswith("Base preferences"))
+            self.assertIn('"reason": "source"', profile)
+            self.assertIn('"publisher": "example.com"', profile)
+
     def test_collect_skips_youtube_links_from_other_feeds(self):
         entries = [item("Video", "https://m.youtube.com/shorts/example"),
                    item("Short link", "https://youtu.be/example"),

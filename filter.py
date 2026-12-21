@@ -15,6 +15,7 @@ from email.utils import format_datetime
 from zoneinfo import ZoneInfo
 
 import feedparser
+import feedback
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA, PUB = os.path.join(ROOT, "data"), os.path.join(ROOT, "public")
@@ -34,6 +35,7 @@ MAX_SUMMARIES_PER_RUN = int(os.environ.get("MAX_SUMMARIES", "80"))
 SITE_URL = os.environ.get("SITE_URL") or (
     "https://{0}.github.io/{1}/".format(*os.environ["GITHUB_REPOSITORY"].split("/"))
     if "/" in os.environ.get("GITHUB_REPOSITORY", "") else "https://vascode2.github.io/ai-news-feed/")
+FEEDBACK_URL = os.environ.get("FEEDBACK_URL", "").rstrip("/")
 NOW = time.time()
 UA = "Mozilla/5.0 (compatible; ai-news-feed/1.0)"
 # GeekNews answers 403 to non-browser user agents
@@ -359,7 +361,8 @@ def stage1(new, profile, seen, cands):
     kept = done = 0
     for k in range(0, min(len(new), MAX_STAGE1_PER_RUN), BATCH):
         batch = new[k:k + BATCH]
-        slim = [{"id": i["id"], "source": i["source"], "title": i["title"], "summary": i["summary"][:300]} for i in batch]
+        slim = [{"id": i["id"], "source": i["source"], "publisher": feedback.publisher(i["link"]),
+                 "title": i["title"], "summary": i["summary"][:300]} for i in batch]
         expected_ids = {i["id"] for i in batch}
         try:
             obj, by = ask_json("stage1", profile + instr + json.dumps(slim, ensure_ascii=False), "items",
@@ -384,7 +387,8 @@ def stage1(new, profile, seen, cands):
 
 def stage2(cands, profile):
     items = list(cands.values())
-    slim = [{"id": c["id"], "source": c["source"], "title": c["title"], "summary": c["summary"][:300],
+    slim = [{"id": c["id"], "source": c["source"], "publisher": feedback.publisher(c["link"]),
+             "title": c["title"], "summary": c["summary"][:300],
              "stage1_score": c["score"]} for c in items]
     instr = (f"\n\nYou are the final editor of this reader's morning digest. From the candidates pick at most {PICKS} "
              "that are most worth their time. Merge duplicates about the same story (keep the best source). "
@@ -540,7 +544,11 @@ CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;m
        "a{color:#1a5fd0}h1{font-size:1.5rem}h2{font-size:1rem;color:#888;margin:28px 0 10px}"
        ".card{display:block;padding:14px 16px;margin:0 0 12px;border:1px solid #e3e3e8;border-radius:10px;"
        "color:inherit;text-decoration:none}.card:hover{border-color:#1a5fd0}"
+       ".card-main{display:block;color:inherit;text-decoration:none}"
        ".card h3{margin:0 0 6px;font-size:1.08rem;line-height:1.4}.card p{margin:0;color:#444}"
+       ".feedback{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}"
+       ".feedback a{padding:8px 12px;border:1px solid currentColor;border-radius:8px;"
+       "font-size:.88rem;text-decoration:none}"
        ".meta{font-size:.82rem;color:#888;margin-top:6px}"
        ".orig{display:block;padding:12px 14px;margin:0 0 18px;background:#eef3fc;border-radius:10px;"
        "font-weight:600;word-break:break-all}.sum{padding:12px 14px;border-left:3px solid #1a5fd0;"
@@ -561,6 +569,19 @@ def overview(i):
     return i.get("summary_ko") or i.get("why") or clean(i["summary"], 220)
 
 
+def feedback_links(item, rss=False):
+    if not FEEDBACK_URL:
+        return ""
+    links = []
+    for vote, label in (("up", "👍 좋아요"), ("down", "👎 싫어요")):
+        query = urllib.parse.urlencode({"id": item["id"], "vote": vote})
+        url = html.escape(f"{FEEDBACK_URL}/vote?{query}")
+        links.append(f'<a href="{url}">{label}</a>')
+    if rss:
+        return "<p>" + " · ".join(links) + "</p>"
+    return '<div class="feedback" role="group" aria-label="기사 피드백">' + " ".join(links) + "</div>"
+
+
 def write_outputs(digests):
     os.makedirs(PUB, exist_ok=True)
     for sub in ("a", "d"):
@@ -572,7 +593,7 @@ def write_outputs(digests):
            f"<title>AI 추천 뉴스</title><link>{esc(SITE_URL)}</link>",
            "<description>매일 아침 6시, AI가 고른 AI·테크 읽을거리</description>",
            f"<lastBuildDate>{format_datetime(datetime.now(timezone.utc))}</lastBuildDate>"]
-    sections = []
+    sections, feedback_articles = [], {}
     for day in sorted(digests, reverse=True):
         dg = digests[day]
         if not dg["picks"]:
@@ -588,18 +609,24 @@ def write_outputs(digests):
             orig_title = f"<p class=meta>{esc(i['title'])}</p>" if i["title"] != i["title_ko"] else ""
             detail = (f"<p><a href=../index.html>← 목록</a></p>{top}<h1>{esc(i['title_ko'])}</h1>{orig_title}"
                       f"<p class=meta>{esc(i['source'])} · {day}{discuss}</p>"
+                      f"{feedback_links(i)}"
                       f"<div class=sum>{esc(overview(i))}</div>"
                       + (f"<p class=note>{note}</p>" if note else "") +
                       f"<article>{body}</article><hr>{top}")
             open(os.path.join(PUB, page), "w", encoding="utf-8").write(
                 page_html(esc(i["title_ko"]), detail))
-            cards.append(f"<a class=card href=\"{page}\"><h3>{esc(i['title_ko'])}</h3>"
-                         f"<p>{esc(overview(i))}</p><div class=meta>{esc(i['source'])}</div></a>")
+            cards.append(f'<div class=card><a class=card-main href="{page}"><h3>{esc(i["title_ko"])}</h3>'
+                         f"<p>{esc(overview(i))}</p><div class=meta>{esc(i['source'])}</div></a>"
+                         f"{feedback_links(i)}</div>")
             # RSS readers (Feeder) ignore CSS: plain heading / paragraph / divider blocks render as cards
             url = esc(SITE_URL + page)
             feed_cards.append(f"<h3><a href=\"{url}\">{rank}. {esc(i['title_ko'])}</a></h3>"
                               f"<p>{esc(overview(i))}</p>"
-                              f"<p><small>{esc(i['source'])} · <a href=\"{url}\">전체 기사 보기 →</a></small></p><hr>")
+                              f"<p><small>{esc(i['source'])} · <a href=\"{url}\">전체 기사 보기 →</a></small></p>"
+                              f"{feedback_links(i, rss=True)}<hr>")
+            if FEEDBACK_URL:
+                feedback_articles[i["id"]] = {"title": i["title_ko"][:200], "summary": overview(i)[:180],
+                                               "source": i["source"][:80], "publisher": feedback.publisher(i["link"])[:100]}
         sections.append(f"<h2>{day}</h2>{''.join(cards)}")
         dpage = f"d/{day}.html"
         open(os.path.join(PUB, dpage), "w", encoding="utf-8").write(page_html(
@@ -627,10 +654,14 @@ def write_outputs(digests):
     open(os.path.join(PUB, "feed.xml"), "w", encoding="utf-8").write("\n".join(rss))
     open(os.path.join(PUB, "index.html"), "w", encoding="utf-8").write(page_html(
         "AI 추천 뉴스", f"<h1>AI 추천 뉴스</h1><p class=meta><a href=feed.xml>RSS</a></p>{''.join(sections)}"))
+    if FEEDBACK_URL:
+        with open(os.path.join(PUB, "feedback-articles.json"), "w", encoding="utf-8") as f:
+            json.dump(feedback_articles, f, ensure_ascii=False, separators=(",", ":"))
 
 
 def main():
     profile = open(os.path.join(ROOT, "profile.md"), encoding="utf-8").read()
+    profile = feedback.selection_profile(profile, FEEDBACK_URL, os.environ.get("FEEDBACK_READ_TOKEN"))
     seen = load("seen.json", {})
     cands = load("candidates.json", {})
     cands = {key: item for key, item in cands.items() if not is_youtube(item["link"])}

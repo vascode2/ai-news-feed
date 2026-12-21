@@ -7,7 +7,6 @@ The reader is an engineer who follows AI, tech, the stock market and business. T
 - Interesting projects: things people built with AI, open-source releases, demos, side projects, "Show HN" style posts.
 - Builder stories: founders/engineers explaining what they made, lessons learned, technical deep dives.
 - Meaningful new AI models, tools and product launches (with substance, not just a press release).
-- YouTube videos from followed channels: judge by the same criteria — practical how-to, demos and deep dives score high; clickbait, reaction or vague hype videos score low.
 - Big AI / semiconductor market moves and business deals that change the landscape (e.g. Nvidia, hyperscaler capex, major funding or M&A).
 
 ## Not interested (score low)
