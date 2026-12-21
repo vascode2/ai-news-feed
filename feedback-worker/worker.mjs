@@ -68,7 +68,9 @@ function page(content, status = 200, parentOrigin = "") {
       select,input{width:100%;margin:6px 0 14px;background:Canvas;color:CanvasText}
       button{cursor:pointer}button[value=save],button[value=unlock]{background:#1a5fd0;
       color:#fff;border-color:#1a5fd0}a{color:LinkText}nav{margin-top:24px}
-      .direction-links a{display:block;padding:10px 0}
+      .direction-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .direction-links a{display:grid;place-items:center;min-height:3.5rem;border:1px solid GrayText;
+        border-radius:8px;color:CanvasText;text-decoration:none;font-size:1.9rem;line-height:1;font-weight:600}
       ${parentOrigin ? `body{padding:0}main{max-width:none;margin:0;padding:2px}main p{margin:4px 0 10px}
         main form{margin:0}.reason-list button{display:block;width:100%;text-align:start;margin:8px 0;
         border:1px solid transparent;border-bottom-color:GrayText;border-radius:4px;background:transparent;color:CanvasText}
@@ -216,8 +218,10 @@ async function handleRequest(request, env) {
   }
   if (!embedded && vote === null && request.method === "GET") {
     return render(`<h1>기사 피드백</h1><nav class="direction-links" aria-label="기사 피드백">
-      <a href="${escapeHtml(votePath(id, "up"))}">이런 기사 더 보기</a>
-      <a href="${escapeHtml(votePath(id, "down"))}">이런 기사 덜 보기</a></nav>`);
+      <a href="${escapeHtml(votePath(id, "up"))}" aria-label="이런 기사 더 보기" title="이런 기사 더 보기">
+        <span aria-hidden="true">+</span></a>
+      <a href="${escapeHtml(votePath(id, "down"))}" aria-label="이런 기사 덜 보기" title="이런 기사 덜 보기">
+        <span aria-hidden="true">−</span></a></nav>`);
   }
   if (!Object.hasOwn(reasons, vote)) {
     return render("<h1>잘못된 피드백 링크입니다.</h1>", 400);

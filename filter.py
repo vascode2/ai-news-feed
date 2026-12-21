@@ -566,7 +566,10 @@ CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;m
        ".feedback-sheet h2{font-size:1.13rem;color:inherit;margin:0}"
        ".feedback-sheet button{font:inherit;cursor:pointer;border:1px solid #9caab8;border-radius:8px;"
        "padding:8px 12px;color:inherit;background:transparent}"
-       ".feedback-direction button{display:block;width:100%;text-align:start;margin:8px 0}"
+       ".feedback-direction:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px}"
+       ".feedback-direction button{display:grid;place-items:center;min-height:3.5rem;"
+       "font-size:1.9rem;line-height:1;font-weight:600}"
+       ".feedback-direction button:hover{background:#eef3fc}"
        ".feedback-sheet iframe{display:block;width:100%;height:17rem;max-height:62dvh;border:0}"
        ".meta{font-size:.82rem;color:#888;margin-top:6px}"
        ".orig{display:block;padding:12px 14px;margin:0 0 18px;background:#eef3fc;border-radius:10px;"
@@ -577,6 +580,7 @@ CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;m
        "@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}"
        ".card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}"
        ".feedback-more:hover{background:#272b34}"
+       ".feedback-direction button:hover{background:#303745}"
        ".feedback-sheet,.feedback-hidden:not([hidden]){background:#20242b;color:#e2e7ee;border-color:#4a5260}"
        "article pre{background:#1e1e22}}")
 
@@ -584,8 +588,10 @@ FEEDBACK_SHEET = ('<dialog id="feedback-menu" class="feedback-sheet" aria-labell
                   '<header><h2 id="feedback-heading">기사 피드백</h2><form method="dialog">'
                   '<button aria-label="피드백 메뉴 닫기">닫기</button></form></header>'
                   '<div class="feedback-direction" hidden>'
-                  '<button type="button" data-direction="up">이런 기사 더 보기</button>'
-                  '<button type="button" data-direction="down">이런 기사 덜 보기</button></div>'
+                  '<button type="button" data-direction="up" aria-label="이런 기사 더 보기" '
+                  'title="이런 기사 더 보기"><span aria-hidden="true">+</span></button>'
+                  '<button type="button" data-direction="down" aria-label="이런 기사 덜 보기" '
+                  'title="이런 기사 덜 보기"><span aria-hidden="true">−</span></button></div>'
                   '<p class="feedback-hidden-note" role="status" hidden>기사를 숨겼어요.</p>'
                   '<div class="feedback-picker"></div></dialog>'
                   '<div id="feedback-hidden" class="feedback-hidden" hidden>'
