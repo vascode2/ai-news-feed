@@ -16,7 +16,8 @@ const cookieName = "__Host-ai-news-feedback";
 const headers = {
   "Cache-Control": "no-store",
   "X-Content-Type-Options": "nosniff",
-  "Referrer-Policy": "no-referrer",
+  // Same-origin form POSTs must include their Origin for the request check below.
+  "Referrer-Policy": "same-origin",
   "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
 };
 const encoder = new TextEncoder();
