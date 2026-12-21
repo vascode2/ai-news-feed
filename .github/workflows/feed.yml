@@ -2,9 +2,10 @@ name: ai-news
 
 on:
   schedule:
-    # stage 1 four times a day; the run at/after 06:00 New York also builds the daily digest.
-    # 10:00 UTC = 06:00 EDT (summer), 11:00 UTC = 06:00 EST (winter).
-    - cron: "0 1,10,11,16,21 * * *"
+    # Three UTC runs plus the daily digest at 06:00 New York time.
+    - cron: "0 1,16,21 * * *"
+    - cron: "0 6 * * *"
+      timezone: "America/New_York"
   workflow_dispatch:
     inputs:
       force_digest:

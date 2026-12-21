@@ -2,7 +2,7 @@
 
 Every run (4x/day):   collect new items -> stage 1 (cheap model) scores them -> score >= CAND_MIN go to candidates.
 Once a day (>= 06:00 America/New_York, first run after that):
-                      stage 2 (strong model) reads all pending candidates -> picks up to PICKS
+                      stage 2 (strong model) reviews up to 120 pending candidates -> picks up to PICKS
                       -> written as today's digest -> public/feed.xml + index.html.
 
 Each stage tries providers in order and falls back on any failure:
@@ -28,6 +28,7 @@ MAX_AGE_H = 72
 PER_FEED = 30
 BATCH = int(os.environ.get("BATCH", "40"))
 MAX_STAGE1_PER_RUN = 240
+MAX_STAGE2_PER_DIGEST = 120
 KEEP_DIGEST_DAYS = 7
 MAX_SUMMARIES_PER_RUN = int(os.environ.get("MAX_SUMMARIES", "80"))
 SITE_URL = os.environ.get("SITE_URL") or (
@@ -160,7 +161,7 @@ def collect(seen):
             continue
         for e in entries:
             link = e["link"]
-            if not link or "/shorts/" in link:
+            if not link or is_youtube(link):
                 continue
             iid = hashlib.sha1((e.get("key") or link).encode()).hexdigest()[:16]
             if iid in seen:
@@ -181,6 +182,15 @@ def collect(seen):
 
 
 # ---------------------------------------------------------------- links
+def is_youtube(url):
+    try:
+        host = (urllib.parse.urlsplit(url).hostname or "").rstrip(".")
+    except ValueError:
+        return False
+    return any(host == domain or host.endswith("." + domain)
+               for domain in ("youtube.com", "youtu.be", "youtube-nocookie.com"))
+
+
 def strip_tracking(url):
     u = urllib.parse.urlsplit(url)
     q = urllib.parse.parse_qsl(u.query, keep_blank_values=True)
@@ -330,6 +340,18 @@ def ask_json(stage, prompt, key, check, tier=None):
 
 
 # ---------------------------------------------------------------- stages
+def valid_stage1_items(items, expected_ids):
+    if not isinstance(items, list) or not items:
+        return False
+    for item in items:
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str) or item["id"] not in expected_ids:
+            return False
+        score = item.get("score")
+        if type(score) is not int or not 0 <= score <= 10:
+            return False
+    return True
+
+
 def stage1(new, profile, seen, cands):
     instr = ('\n\nYou are a news filter. For every item return JSON only: {"items":[{"id":"...","score":0-10,'
              '"title_ko":"Korean title (translate if not Korean, else copy)","why":"한국어 한 줄"}]}. '
@@ -338,9 +360,10 @@ def stage1(new, profile, seen, cands):
     for k in range(0, min(len(new), MAX_STAGE1_PER_RUN), BATCH):
         batch = new[k:k + BATCH]
         slim = [{"id": i["id"], "source": i["source"], "title": i["title"], "summary": i["summary"][:300]} for i in batch]
+        expected_ids = {i["id"] for i in batch}
         try:
             obj, by = ask_json("stage1", profile + instr + json.dumps(slim, ensure_ascii=False), "items",
-                               lambda v: isinstance(v, list) and len(v) > 0)
+                               lambda v: valid_stage1_items(v, expected_ids))
         except ProviderError as e:
             print(f"[stage1] {e} — leaving {len(batch)} items for next run", file=sys.stderr)
             break
@@ -351,7 +374,7 @@ def stage1(new, profile, seen, cands):
                 continue
             seen[it["id"]] = NOW
             done += 1
-            s = int(r.get("score", 0) or 0)
+            s = r["score"]
             if s >= CAND_MIN:
                 cands[it["id"]] = {**it, "score": s, "title_ko": r.get("title_ko") or it["title"],
                                    "why": r.get("why", ""), "stage1_by": by}
@@ -360,7 +383,7 @@ def stage1(new, profile, seen, cands):
 
 
 def stage2(cands, profile):
-    items = sorted(cands.values(), key=lambda x: -x["score"])[:120]
+    items = list(cands.values())
     slim = [{"id": c["id"], "source": c["source"], "title": c["title"], "summary": c["summary"][:300],
              "stage1_score": c["score"]} for c in items]
     instr = (f"\n\nYou are the final editor of this reader's morning digest. From the candidates pick at most {PICKS} "
@@ -404,18 +427,9 @@ def plain(h):
     return clean(re.sub(r"(?i)<(br|/p|/h\d|/li)\b[^>]*>", "\n", h or ""), 200000)
 
 
-def youtube_id(url):
-    m = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})", url)
-    return m.group(1) if m else None
-
-
 def fetch_article(item):
-    """Full article body as safe HTML + how it was obtained: video / full / feed / post / summary."""
+    """Full article body as safe HTML + how it was obtained: full / feed / post / summary."""
     link, esc = item["link"], html.escape
-    vid = youtube_id(link)
-    if vid:
-        return (f'<div class=video><iframe src="https://www.youtube-nocookie.com/embed/{vid}" allowfullscreen '
-                f'loading=lazy></iframe></div><p>{esc(item["summary"])}</p>'), "video"
     if urllib.parse.urlsplit(link).netloc.endswith("reddit.com"):  # self post: text came from the archive
         return f"<p>{esc(item['summary'])}</p>", "post"
     try:
@@ -532,7 +546,6 @@ CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;m
        "font-weight:600;word-break:break-all}.sum{padding:12px 14px;border-left:3px solid #1a5fd0;"
        "background:#f6f6f8;margin:0 0 20px}article img{max-width:100%;height:auto}"
        "article pre{overflow:auto;background:#f4f4f6;padding:10px}article p pre{display:inline;padding:1px 4px}article table{display:block;overflow:auto}"
-       ".video{position:relative;padding-top:56.25%}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}"
        ".note{color:#888;font-size:.9rem}"
        "@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}"
        ".card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}"
@@ -562,6 +575,8 @@ def write_outputs(digests):
     sections = []
     for day in sorted(digests, reverse=True):
         dg = digests[day]
+        if not dg["picks"]:
+            continue
         cards, feed_cards = [], []
         for rank, i in enumerate(dg["picks"], 1):
             link, page = esc(i["link"]), f"a/{i['id']}.html"
@@ -586,8 +601,6 @@ def write_outputs(digests):
                               f"<p>{esc(overview(i))}</p>"
                               f"<p><small>{esc(i['source'])} · <a href=\"{url}\">전체 기사 보기 →</a></small></p><hr>")
         sections.append(f"<h2>{day}</h2>{''.join(cards)}")
-        if not dg["picks"]:
-            continue
         dpage = f"d/{day}.html"
         open(os.path.join(PUB, dpage), "w", encoding="utf-8").write(page_html(
             f"{day} AI 추천 뉴스", f"<p><a href=../index.html>← 전체</a></p><h1>{day} AI 추천 뉴스</h1>"
@@ -620,6 +633,7 @@ def main():
     profile = open(os.path.join(ROOT, "profile.md"), encoding="utf-8").read()
     seen = load("seen.json", {})
     cands = load("candidates.json", {})
+    cands = {key: item for key, item in cands.items() if not is_youtube(item["link"])}
     digests = load("digests.json", {})
 
     new = sorted(collect(seen), key=lambda x: -x["ts"])
@@ -629,9 +643,10 @@ def main():
     local = datetime.now(TZ)
     today = local.strftime("%Y-%m-%d")
     if (FORCE_DIGEST or local.hour >= DIGEST_HOUR) and today not in digests and cands:
-        picks = stage2(cands, profile)
+        ranked = sorted(cands.items(), key=lambda entry: -entry[1]["score"])
+        picks = stage2(dict(ranked[:MAX_STAGE2_PER_DIGEST]), profile)
         digests[today] = {"ts": NOW, "picks": picks}
-        cands = {}  # everything pending was reviewed
+        cands = dict(ranked[MAX_STAGE2_PER_DIGEST:])
         print(f"[digest] {today}: {len(picks)} picks")
     else:
         print(f"[digest] skipped (local {local:%H:%M}, done={today in digests}, pending={len(cands)})")
@@ -639,7 +654,11 @@ def main():
     cutoff = NOW - KEEP_DIGEST_DAYS * 86400
     digests = {d: v for d, v in digests.items() if v["ts"] >= cutoff}
     for dg in digests.values():
-        dg["picks"] = [resolve(i) for i in dg["picks"]]
+        resolved = [resolve(i) for i in dg["picks"] if not is_youtube(i["link"])]
+        picks = [i for i in resolved if not is_youtube(i["link"])]
+        if len(picks) != len(dg["picks"]):
+            dg.pop("brief", None)
+        dg["picks"] = picks
     enrich(digests)
     cands = {k: v for k, v in cands.items() if NOW - v["ts"] < 4 * 86400}
     seen = {k: v for k, v in seen.items() if NOW - v < 14 * 86400}

@@ -23,27 +23,6 @@ WSJ Tech | https://feeds.content.dowjones.io/public/rss/RSSWSJD
 # --- Google News keywords (Korean)
 G뉴스 AI | https://news.google.com/rss/search?q=AI%20%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5&hl=ko&gl=KR&ceid=KR:ko
 G뉴스 엔비디아 | https://news.google.com/rss/search?q=%EC%97%94%EB%B9%84%EB%94%94%EC%95%84&hl=ko&gl=KR&ceid=KR:ko
-# --- YouTube (channel RSS; Shorts are skipped)
-YT 커리어해커 알렉스 | https://www.youtube.com/feeds/videos.xml?channel_id=UCdNqxwnqpXJpMt47WE7Bwwg
-YT 데키랩 | https://www.youtube.com/feeds/videos.xml?channel_id=UCrniteV94CiBEFsybVYt3uQ
-YT 실밸개발자 | https://www.youtube.com/feeds/videos.xml?channel_id=UC6VbqOLKkdDhdtnhuTYPKxA
-YT 안될공학 | https://www.youtube.com/feeds/videos.xml?channel_id=UCeN2YeJcBCRJoXgzF_OU3qw
-YT 빚갚남 | https://www.youtube.com/feeds/videos.xml?channel_id=UCheG_IcUOD2RlxaLOP7tHcw
-YT claudical | https://www.youtube.com/feeds/videos.xml?channel_id=UCd4ABAUw_dGoB4XgIx9UlBQ
-YT 세인투 | https://www.youtube.com/feeds/videos.xml?channel_id=UCU2XQH56ZZFUbpeuPr4jzrg
-YT AI Engineer | https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA
-YT 김플립 | https://www.youtube.com/feeds/videos.xml?channel_id=UCN9T0v5XMOhMgYunUAtVvwQ
-YT 윤자동 | https://www.youtube.com/feeds/videos.xml?channel_id=UCYg51KBo-UcA4QILcYl5LEw
-YT 빌더 조쉬 | https://www.youtube.com/feeds/videos.xml?channel_id=UCxj3eVTAv9KLdrowXcuCFDQ
-YT 일잘러 장피엠 | https://www.youtube.com/feeds/videos.xml?channel_id=UCSkpTOEl_zW6b4Y7M_Prefg
-YT Dwarkesh Patel | https://www.youtube.com/feeds/videos.xml?channel_id=UCXl4i9dYBrFOabk0xGmbkRA
-YT Wes Roth | https://www.youtube.com/feeds/videos.xml?channel_id=UCqcbQf6yw5KzRoDDcZ_wBSw
-YT AI Explained | https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw
-YT Two Minute Papers | https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg
-YT The PrimeTime | https://www.youtube.com/feeds/videos.xml?channel_id=UCUyeluBRhGPCW4rPe_UvBZQ
-YT IndyDevDan | https://www.youtube.com/feeds/videos.xml?channel_id=UC_x36zCEGilGpB1m-V4gmjg
-YT Matthew Berman | https://www.youtube.com/feeds/videos.xml?channel_id=UCawZsQWqfGSbCI5yjkdVkTA
-YT BZCF 비즈까페 | https://www.youtube.com/feeds/videos.xml?channel_id=UCWgXoKQ4rl7SY9UHuAwxvzQ
 # --- Reddit (Arctic Shift public archive; posts ~36-60h old with real scores >= REDDIT_MIN_SCORE)
 r/LocalLLaMA | reddit:LocalLLaMA
 r/ClaudeAI | reddit:ClaudeAI
