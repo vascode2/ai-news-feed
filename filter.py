@@ -549,6 +549,9 @@ CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;m
        ".feedback{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}"
        ".feedback a{padding:8px 12px;border:1px solid currentColor;border-radius:8px;"
        "font-size:.88rem;text-decoration:none}"
+       ".feedback a[aria-expanded=true]{background:#eef3fc}"
+       ".feedback-panel{flex:0 0 100%;min-width:0;padding:6px 0}"
+       ".feedback-panel iframe{display:block;width:100%;height:16rem;border:0}"
        ".meta{font-size:.82rem;color:#888;margin-top:6px}"
        ".orig{display:block;padding:12px 14px;margin:0 0 18px;background:#eef3fc;border-radius:10px;"
        "font-weight:600;word-break:break-all}.sum{padding:12px 14px;border-left:3px solid #1a5fd0;"
@@ -557,10 +560,13 @@ CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;m
        ".note{color:#888;font-size:.9rem}"
        "@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}"
        ".card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}"
+       ".feedback a[aria-expanded=true]{background:#1f2a3d}"
        "article pre{background:#1e1e22}}")
-def page_html(title, body):
+def page_html(title, body, asset_prefix=""):
+    script = (f'<script defer src="{asset_prefix}feedback-inline.js" '
+              f'data-feedback-base="{html.escape(FEEDBACK_URL)}"></script>') if FEEDBACK_URL else ""
     return ("<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport "
-            f"content='width=device-width,initial-scale=1'><title>{title}</title><style>{CSS}</style>{body}")
+            f"content='width=device-width,initial-scale=1'><title>{title}</title><style>{CSS}</style>{script}{body}")
 KIND_NOTE = {"summary": "원문 사이트가 자동 수집을 막아 본문을 가져오지 못했습니다. 위 링크에서 원문을 읽어 주세요.",
              "feed": "원문 사이트가 자동 수집을 막아 RSS에 포함된 본문을 표시합니다."}
 
@@ -572,14 +578,17 @@ def overview(i):
 def feedback_links(item, rss=False):
     if not FEEDBACK_URL:
         return ""
+    panel_id = f"feedback-{html.escape(item['id'])}"
     links = []
     for vote, label in (("up", "👍 좋아요"), ("down", "👎 싫어요")):
         query = urllib.parse.urlencode({"id": item["id"], "vote": vote})
         url = html.escape(f"{FEEDBACK_URL}/vote?{query}")
-        links.append(f'<a href="{url}">{label}</a>')
+        controls = "" if rss else f' aria-controls="{panel_id}" aria-expanded="false"'
+        links.append(f'<a href="{url}"{controls}>{label}</a>')
     if rss:
         return "<p>" + " · ".join(links) + "</p>"
-    return '<div class="feedback" role="group" aria-label="기사 피드백">' + " ".join(links) + "</div>"
+    return ('<div class="feedback" role="group" aria-label="기사 피드백">' + " ".join(links)
+            + f'<div class="feedback-panel" id="{panel_id}" hidden></div></div>')
 
 
 def write_outputs(digests):
@@ -614,7 +623,7 @@ def write_outputs(digests):
                       + (f"<p class=note>{note}</p>" if note else "") +
                       f"<article>{body}</article><hr>{top}")
             open(os.path.join(PUB, page), "w", encoding="utf-8").write(
-                page_html(esc(i["title_ko"]), detail))
+                page_html(esc(i["title_ko"]), detail, asset_prefix="../"))
             cards.append(f'<div class=card><a class=card-main href="{page}"><h3>{esc(i["title_ko"])}</h3>'
                          f"<p>{esc(overview(i))}</p><div class=meta>{esc(i['source'])}</div></a>"
                          f"{feedback_links(i)}</div>")
@@ -631,7 +640,7 @@ def write_outputs(digests):
         dpage = f"d/{day}.html"
         open(os.path.join(PUB, dpage), "w", encoding="utf-8").write(page_html(
             f"{day} AI 추천 뉴스", f"<p><a href=../index.html>← 전체</a></p><h1>{day} AI 추천 뉴스</h1>"
-            + "".join(cards).replace('href="a/', 'href="../a/')))
+            + "".join(cards).replace('href="a/', 'href="../a/'), asset_prefix="../"))
         # list preview in readers: a complete paragraph that fits Feeder's 200-char snippet, no thumbnail
         preview = dg.get("brief") or ""
         if not preview:

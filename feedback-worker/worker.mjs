@@ -35,7 +35,21 @@ function sameSecret(value, expected) {
   return a.length === b.length && crypto.subtle.timingSafeEqual(a, b);
 }
 
-function page(content, status = 200) {
+function page(content, status = 200, parentOrigin = "") {
+  const pageHeaders = { ...headers, "Content-Type": "text/html; charset=utf-8" };
+  let frameScript = "";
+  if (parentOrigin) {
+    const nonce = crypto.randomUUID();
+    pageHeaders["Content-Security-Policy"] = headers["Content-Security-Policy"]
+      .replace("frame-ancestors 'none'", `frame-ancestors ${parentOrigin}; script-src 'nonce-${nonce}'`);
+    frameScript = `<script nonce="${nonce}">
+      const content = document.querySelector('main');
+      new ResizeObserver(() => {
+        parent.postMessage({type:'feedback-height',height:Math.ceil(content.getBoundingClientRect().height)},
+          ${JSON.stringify(parentOrigin)});
+      }).observe(content);
+    </script>`;
+  }
   return new Response(`<!doctype html><html lang="ko"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>뉴스 피드백</title><style>
@@ -48,15 +62,16 @@ function page(content, status = 200) {
       select,input{width:100%;margin:6px 0 14px;background:Canvas;color:CanvasText}
       button{cursor:pointer}button[value=save],button[value=unlock]{background:#1a5fd0;
       color:#fff;border-color:#1a5fd0}a{color:LinkText}nav{margin-top:24px}
-    </style><main>${content}</main></html>`, {
-    status, headers: { ...headers, "Content-Type": "text/html; charset=utf-8" },
+      ${parentOrigin ? "body{padding:0}main{max-width:none;margin:0;padding:2px}main p{margin:4px 0 10px}main form{margin:0}" : ""}
+    </style><main>${content}</main>${frameScript}</html>`, {
+    status, headers: pageHeaders,
   });
 }
 
-function votePath(id, vote, status) {
+function votePath(id, vote, status, path = "/vote") {
   const query = new URLSearchParams({ id, vote });
   if (status) query.set("status", status);
-  return `/vote?${query}`;
+  return `${path}?${query}`;
 }
 
 function redirect(location, cookie) {
@@ -65,9 +80,11 @@ function redirect(location, cookie) {
   return new Response(null, { status: 303, headers: responseHeaders });
 }
 
-function loginForm(action, invalid = false) {
-  return page(`<h1>뉴스 피드백</h1><p>이 기기에서 피드백을 남기려면 액세스 코드를 입력하세요.</p>
+function loginForm(render, action, invalid = false, fallback = "") {
+  return render(`<h1>뉴스 피드백</h1>
     ${invalid ? '<p role="alert">코드가 일치하지 않습니다.</p>' : ""}
+    ${fallback ? `<p role="alert">브라우저가 이 화면의 로그인을 저장하지 못했습니다.
+      <a href="${escapeHtml(fallback)}" target="_blank" rel="noopener">피드백 화면 열기</a></p>` : ""}
     <form method="post" action="${escapeHtml(action)}">
     <label for="code">액세스 코드</label>
     <input id="code" name="code" type="password" autocomplete="current-password" required maxlength="128">
@@ -91,27 +108,31 @@ async function publishedArticle(env, id) {
   return article;
 }
 
-function articleForm(env, url, id, vote, article, existing) {
+function articleForm(render, env, url, id, vote, article, existing, embedded) {
   const selectedReason = existing?.vote === vote ? existing.reason : "";
-  const options = Object.entries(reasons[vote]).map(([reason, label]) =>
-    `<option value="${reason}"${reason === selectedReason ? " selected" : ""}>${label}</option>`).join("");
+  const options = Object.entries(reasons[vote]).map(([reason, label]) => {
+    const text = embedded && reason === "source" && article.publisher ? `${label} (${article.publisher})` : label;
+    return `<option value="${reason}"${reason === selectedReason ? " selected" : ""}>${escapeHtml(text)}</option>`;
+  }).join("");
   const status = url.searchParams.get("status");
   const legacyVote = existing?.vote === "up" ? "좋아요" : "싫어요";
   const message = status === "saved" && existing?.vote === vote ? "저장했습니다. 다음 기사 선정에 반영합니다."
+    : status === "removed" && !existing ? "피드백을 취소했습니다."
     : existing ? `현재 피드백은 ‘${legacyVote}’입니다.` : "";
   const articleUrl = new URL(`a/${id}.html`, env.SITE_URL);
-  return page(`<h1>${vote === "up" ? "👍 좋아요" : "👎 싫어요"}</h1>
+  const heading = embedded ? "" : `<h1>${vote === "up" ? "👍 좋아요" : "👎 싫어요"}</h1>
     <p>${escapeHtml(article.title)}</p>
-    <p class="source">${escapeHtml(article.publisher || article.source)}</p>
+    <p class="source">${escapeHtml(article.publisher || article.source)}</p>`;
+  const navigation = embedded ? "" : `<nav><a href="${escapeHtml(votePath(id, vote === "up" ? "down" : "up"))}">평가 바꾸기</a>
+    · <a href="${escapeHtml(articleUrl)}">기사 보기</a></nav>`;
+  return render(`${heading}
     ${message ? `<p role="status">${message}</p>` : ""}
-    <form method="post" action="${escapeHtml(votePath(id, vote))}">
+    <form method="post" action="${escapeHtml(votePath(id, vote, null, url.pathname))}">
       <label for="reason">어떤 점이 ${vote === "up" ? "좋았나요" : "아쉬웠나요"}?</label>
       <select id="reason" name="reason"><option value="">이유 선택 안 함</option>${options}</select>
       <button name="action" value="save">저장</button>
       ${existing ? '<button name="action" value="remove">피드백 취소</button>' : ""}
-    </form>
-    <nav><a href="${escapeHtml(votePath(id, vote === "up" ? "down" : "up"))}">평가 바꾸기</a>
-    · <a href="${escapeHtml(articleUrl)}">기사 보기</a></nav>`);
+    </form>${navigation}`);
 }
 
 async function handleRequest(request, env) {
@@ -125,28 +146,36 @@ async function handleRequest(request, env) {
     return Response.json(results, { headers });
   }
 
-  if (url.pathname !== "/vote") return new Response(null, { status: 404, headers });
+  const embedded = url.pathname === "/inline";
+  if (!embedded && url.pathname !== "/vote") return new Response(null, { status: 404, headers });
+  const parentOrigin = embedded ? new URL(env.SITE_URL).origin : "";
+  const render = (content, status) => page(content, status, parentOrigin);
   const id = url.searchParams.get("id") || "";
   const vote = url.searchParams.get("vote");
   if (!/^[a-f0-9]{16}$/.test(id) || !Object.hasOwn(reasons, vote)) {
-    return page("<h1>잘못된 피드백 링크입니다.</h1>", 400);
+    return render("<h1>잘못된 피드백 링크입니다.</h1>", 400);
   }
   if (!env.VOTE_ACCESS_CODE || !env.VOTE_SESSION_TOKEN) {
-    return page("<h1>피드백을 준비 중입니다.</h1>", 503);
+    return render("<h1>피드백을 준비 중입니다.</h1>", 503);
   }
 
-  const cookie = (request.headers.get("Cookie") || "").split(/;\s*/).find((part) => part.startsWith(`${cookieName}=`));
-  const signedIn = sameSecret(cookie?.slice(cookieName.length + 1), env.VOTE_SESSION_TOKEN);
-  const actionUrl = votePath(id, vote);
+  const name = embedded ? `${cookieName}-inline` : cookieName;
+  const cookie = (request.headers.get("Cookie") || "").split(/;\s*/).find((part) => part.startsWith(`${name}=`));
+  const signedIn = sameSecret(cookie?.slice(name.length + 1), env.VOTE_SESSION_TOKEN);
+  const actionUrl = votePath(id, vote, null, url.pathname);
   if (request.method === "GET") {
-    if (!signedIn) return loginForm(actionUrl);
+    if (!signedIn) {
+      const fallback = embedded && url.searchParams.get("status") === "unlocked" ? votePath(id, vote) : "";
+      return loginForm(render, actionUrl, false, fallback);
+    }
     const existing = await currentVote(env, id);
-    if (!existing && url.searchParams.get("status") === "removed") {
-      return page(`<h1>피드백을 취소했습니다.</h1>
+    if (!embedded && !existing && url.searchParams.get("status") === "removed") {
+      return render(`<h1>피드백을 취소했습니다.</h1>
         <p><a href="${escapeHtml(actionUrl)}">다시 평가하기</a></p>`);
     }
     const article = existing || await publishedArticle(env, id);
-    return article ? articleForm(env, url, id, vote, article, existing) : page("<h1>기사를 찾을 수 없습니다.</h1>", 404);
+    return article ? articleForm(render, env, url, id, vote, article, existing, embedded)
+      : render("<h1>기사를 찾을 수 없습니다.</h1>", 404);
   }
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { ...headers, Allow: "GET, POST" } });
   if (request.headers.get("Origin") !== url.origin) return new Response(null, { status: 403, headers });
@@ -160,26 +189,27 @@ async function handleRequest(request, env) {
   const form = new URLSearchParams(await request.text());
   const action = form.get("action");
   if (!signedIn) {
-    if (action !== "unlock") return loginForm(actionUrl, true);
-    if (!sameSecret(form.get("code"), env.VOTE_ACCESS_CODE)) return loginForm(actionUrl, true);
-    return redirect(actionUrl, `${cookieName}=${env.VOTE_SESSION_TOKEN}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=31536000`);
+    if (action !== "unlock" || !sameSecret(form.get("code"), env.VOTE_ACCESS_CODE)) return loginForm(render, actionUrl, true);
+    const policy = embedded ? "SameSite=None; Partitioned" : "SameSite=Lax";
+    return redirect(votePath(id, vote, embedded ? "unlocked" : null, url.pathname),
+      `${name}=${env.VOTE_SESSION_TOKEN}; Path=/; Secure; HttpOnly; ${policy}; Max-Age=31536000`);
   }
   if (action === "remove") {
     await env.DB.prepare("DELETE FROM feedback WHERE article_id = ?").bind(id).run();
-    return redirect(votePath(id, vote, "removed"));
+    return redirect(votePath(id, vote, "removed", url.pathname));
   }
   const reason = form.get("reason") || "";
   if (action !== "save" || (reason && !Object.hasOwn(reasons[vote], reason))) {
-    return page("<h1>선택한 이유를 확인해 주세요.</h1>", 400);
+    return render("<h1>선택한 이유를 확인해 주세요.</h1>", 400);
   }
   const article = await currentVote(env, id) || await publishedArticle(env, id);
-  if (!article) return page("<h1>기사를 찾을 수 없습니다.</h1>", 404);
+  if (!article) return render("<h1>기사를 찾을 수 없습니다.</h1>", 404);
   await env.DB.prepare(`INSERT INTO feedback (article_id, vote, reason, title, summary, source, publisher)
     VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(article_id) DO UPDATE SET vote = excluded.vote,
     reason = excluded.reason, updated_at = excluded.updated_at`).bind(
     id, vote, reason, article.title, article.summary, article.source, article.publisher,
   ).run();
-  return redirect(votePath(id, vote, "saved"));
+  return redirect(votePath(id, vote, "saved", url.pathname));
 }
 
 export default {
@@ -188,7 +218,8 @@ export default {
       return await handleRequest(request, env);
     } catch (error) {
       console.error("Feedback request failed", error.message);
-      return page("<h1>피드백을 처리하지 못했습니다.</h1><p>잠시 후 다시 시도해 주세요.</p>", 503);
+      const parentOrigin = new URL(request.url).pathname === "/inline" && env.SITE_URL ? new URL(env.SITE_URL).origin : "";
+      return page("<h1>피드백을 처리하지 못했습니다.</h1><p>잠시 후 다시 시도해 주세요.</p>", 503, parentOrigin);
     }
   },
 };

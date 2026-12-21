@@ -26,11 +26,18 @@ class FeedTests(unittest.TestCase):
             content = ET.parse(Path(tmp) / "feed.xml").findtext("channel/item/{*}encoded")
             like = f"https://feedback.example.com/vote?id={id_}&amp;vote=up"
             dislike = f"https://feedback.example.com/vote?id={id_}&amp;vote=down"
-            for html in (content, (Path(tmp) / "index.html").read_text(),
-                         (Path(tmp) / "d" / "2026-12-19.html").read_text(),
-                         (Path(tmp) / "a" / f"{id_}.html").read_text()):
+            self.assertIn(like, content)
+            self.assertIn(dislike, content)
+            self.assertNotIn("aria-controls", content)
+            web_pages = ("index.html", "d/2026-12-19.html", f"a/{id_}.html")
+            for page in web_pages:
+                html = (Path(tmp) / page).read_text()
+                script_prefix = "../" if "/" in page else ""
                 self.assertIn(like, html)
                 self.assertIn(dislike, html)
+                self.assertIn(f'aria-controls="feedback-{id_}"', html)
+                self.assertIn(f'id="feedback-{id_}" hidden', html)
+                self.assertIn(f'src="{script_prefix}feedback-inline.js"', html)
             catalogue = json.loads((Path(tmp) / "feedback-articles.json").read_text())
             self.assertEqual(catalogue[id_]["publisher"], "example.com")
 
