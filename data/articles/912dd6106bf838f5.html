@@ -1,0 +1,173 @@
+<p>ggrep (<pre>gg</pre>) is a SIMD-accelerated drop-in replacement for <a target="_blank" rel="noopener" href="https://github.com/BurntSushi/ripgrep">ripgrep</a> (<pre>rg</pre>), <pre>grep</pre>, <pre>find</pre>, and <pre>fd</pre>. It uses Go 1.27+ <pre>GOEXPERIMENT=simd</pre> (<pre>simd</pre> and <pre>simd/archsimd</pre>).</p><p><a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/docs/benchmarks.md">Benchmark reports</a> · <a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/docs/benchmarks/rg.md">ripgrep</a> · <a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/docs/benchmarks/regexp.md">Go regex libraries</a> · <a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/docs/benchmarks/grep.md">grep</a> · <a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/docs/benchmarks/find.md">find</a> · <a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/docs/benchmarks/fd.md">fd</a></p><ul><li>Hardware SIMD Search: ARM64 NEON, AMD64 AVX-512/AVX2/SSE, and portable SIMD via Go 1.27 <pre>GOEXPERIMENT=simd</pre> (with automatic pure-Go fallback) — two-rare-bytes <pre>Memmem</pre>, Slim Teddy multi-pattern matching, and vectorized byte search.</li><li>AST Regex Optimizer, Lazy DFA &amp; PCRE VM — The matcher can search literals directly, extract required bytes for regex verification or run a byte-level lazy DFA. A Go VM handles backreferences, lookaround and atomic groups.</li><li>Intra-File &amp; Directory Parallelism: Splits large files (≥ 8 MiB) across cores with identical sequential output, paired with a parallel directory walker and low-overhead Unix I/O (<pre>mmap</pre> / <pre>read-first</pre>).</li><li>Drop-In <pre>ripgrep</pre> + Multi-Call <pre>grep</pre>/<pre>find</pre>/<pre>fd</pre>: Parses all <pre>rg 16.0.0</pre> short (42/42) and long (108/108) flags, plus built-in <pre>--grep</pre>, parallel zero-stat <pre>--find</pre>, <pre>--fd</pre> modes, and <pre>argv[0]</pre> symlink dispatch.</li><li>Persistent <pre>mmap</pre> Trigram Index: Enabled by default in the CLI (opt out via <pre>--no-cache</pre> / <pre>GGREP_CACHE=0</pre>) and available via <pre>ggrep.OpenIndex</pre> Go API with incremental <pre>RefreshStrict</pre> / <pre>RefreshManual</pre> (<pre>Invalidate</pre>) for fast repeated &amp; AI-agent codebase searches.</li><li>Go Library, <pre>io/fs.FS</pre> &amp; Stdlib <pre>regexp</pre> Drop-In: Importable <pre>package ggrep</pre> (<pre>Engine</pre>, <pre>SearchFS</pre>, <pre>OpenIndex</pre>) plus <pre>github.com/ironpark/ggrep/regexp</pre> as a 1-line drop-in replacement for Go's standard <pre>regexp</pre> package.</li></ul><p><a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/docs/architecture.md">Architecture</a> · <a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/docs/optimizations.md">Search optimizations</a> · <a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/docs/simd-design.md">SIMD and DFA design</a> · <a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/docs/cache.md">Cache guide</a> · <a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/docs/trigram-index-design.md">Index v3 algorithms</a> · <a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/docs/benchmarks.md">Benchmarks</a></p><p>Prebuilt <pre>GOEXPERIMENT=simd</pre> binaries (with SHA-256 checksum verification) are available for macOS (<pre>arm64</pre>, <pre>amd64</pre>), Linux (<pre>amd64</pre>, <pre>arm64</pre>), and Windows (<pre>amd64</pre>, <pre>arm64</pre>) — no Go toolchain required.</p><pre>brew install ironpark/tap/ggrep</pre><p>Installs the <pre>gg</pre> CLI, <pre>man gg</pre>, and bash/zsh/fish shell completions.</p><pre>curl -fsSL https://raw.githubusercontent.com/ironpark/ggrep/main/scripts/install.sh | sh</pre><p>Installs <pre>gg</pre> to <pre>~/.local/bin</pre> by default. Customize with environment variables:</p><pre># Pin a specific version or change install directory
+curl -fsSL https://raw.githubusercontent.com/ironpark/ggrep/main/scripts/install.sh | GG_VERSION=v0.10.0 GG_INSTALL_DIR=/usr/local/bin sh</pre><pre>irm https://raw.githubusercontent.com/ironpark/ggrep/main/scripts/install.ps1 | iex</pre><p>Installs <pre>gg.exe</pre> to <pre>%LOCALAPPDATA%\Programs\gg\bin</pre> and adds it to your User <pre>PATH</pre>. Customize with environment variables:</p><pre>$env:GG_VERSION = "v0.10.0"; $env:GG_INSTALL_DIR = "$env:USERPROFILE\bin"; irm https://raw.githubusercontent.com/ironpark/ggrep/main/scripts/install.ps1 | iex</pre><h3>Build from Source / <pre>go install</pre> (Go 1.27+)</h3>
+<ul><li>Builds out-of-the-box with standard <pre>go build</pre> / <pre>go get</pre> (pure-Go fallback).</li><li>Pass <pre>GOEXPERIMENT=simd</pre> to unlock hardware ARM64 NEON / AMD64 AVX2 / AVX-512 SIMD acceleration.</li></ul><pre># Install into $GOPATH/bin
+GOEXPERIMENT=simd go install github.com/ironpark/ggrep/cmd/gg@latest
+
+# Or build locally from a clone
+make build
+# or: GOEXPERIMENT=simd go build -ldflags="-s -w" -o gg ./cmd/gg</pre><p><pre>gg</pre> supports multi-call <pre>argv[0]</pre> dispatch (<pre>rg</pre>, <pre>grep</pre>, <pre>egrep</pre>, <pre>fgrep</pre>, <pre>find</pre>, <pre>fd</pre>) as well as explicit mode flags (<pre>gg --grep</pre>, <pre>gg --find</pre>, <pre>gg --fd</pre>).</p><p>Create links in <pre>gg</pre>'s directory — or <pre>~/.local/bin</pre> by default for Homebrew installs so links survive <pre>brew upgrade ggrep</pre> and aren't clobbered by <pre>brew upgrade ripgrep</pre> (override with <pre>--link-dir=DIR</pre> / <pre>--link-*=DIR</pre>). Links never overwrite an unrelated binary unless <pre>--force-link</pre> (<pre>--force-rg</pre>) is passed, and <pre>--unlink*</pre> only removes links pointing to <pre>gg</pre>:</p><pre># Link individual tools or a comma-separated list
+gg --link-rg                      # rg -&gt; gg
+gg --link-fd                      # fd -&gt; gg
+gg --link-grep                    # grep -&gt; gg
+gg --link-find                    # find -&gt; gg
+gg --link=rg,fd,grep,find         # custom subset (also supports egrep, fgrep)
+gg --link-all                     # rg, grep, egrep, fgrep, find, fd -&gt; gg
+
+# Target a specific directory in PATH (e.g. ~/.local/bin or /usr/local/bin)
+gg --link-all --link-dir=~/.local/bin
+
+# Inspect active PATH resolution &amp; link status
+gg --link-status
+
+# Safely revert links created by gg
+gg --unlink-all                   # or: gg --unlink=grep,find / gg --unlink-rg
+
+# Or link rg automatically during installation
+curl -fsSL https://raw.githubusercontent.com/ironpark/ggrep/main/scripts/install.sh | GG_LINK_RG=1 sh
+# Windows PowerShell:
+# $env:GG_LINK_RG = "1"; irm https://raw.githubusercontent.com/ironpark/ggrep/main/scripts/install.ps1 | iex</pre><p>If you want faster interactive commands without affecting system scripts or build tools that rely on <pre>/usr/bin/grep</pre> or <pre>/usr/bin/find</pre>, add aliases to <pre>~/.zshrc</pre> or <pre>~/.bashrc</pre>:</p><pre>alias rg='gg'
+alias grep='gg --grep'
+alias egrep='gg --grep -E'
+alias fgrep='gg --grep -F'
+alias find='gg --find'
+alias fd='gg --fd'
+
+# Optional: cache is enabled by default across all 4 modes; customize or disable with env vars
+# export GGREP_CACHE=0                       # disable cache by default
+# export GGREP_CACHE_DIR=~/.cache/ggrep/v1   # default on macOS &amp; Linux (%LOCALAPPDATA%\ggrep\v1 on Windows)
+# export GGREP_CACHE_MAX_SIZE=1G             # LRU cap (e.g. 512M, 2G, unlimited; default 1G)</pre><p>Download archives and <pre>checksums.txt</pre> directly from <a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/releases">GitHub Releases</a>. Generate shell completions or man pages with <pre>gg --generate</pre>:</p><pre>gg --generate complete-zsh  &gt; ~/.zfunc/_gg      # zsh
+gg --generate complete-bash &gt; ~/.local/share/bash-completion/completions/gg
+gg --generate complete-fish &gt; ~/.config/fish/completions/gg.fish
+gg --generate complete-powershell &gt; gg.ps1      # PowerShell
+gg --generate complete-nushell &gt; gg.nu          # Nushell</pre><p>Add <pre>ggrep</pre> to your Go 1.27+ project (build/run with <pre>GOEXPERIMENT=simd</pre>):</p><pre>go get github.com/ironpark/ggrep</pre><pre>package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	"github.com/ironpark/ggrep"
+)
+
+func main() {
+	ctx := context.Background()
+
+	// Parallel directory search respecting .gitignore, skipping hidden &amp; binary files
+	matches, err := ggrep.Search(ctx, "TODO|FIXME", []string{"./src"},
+		ggrep.WithTypes("go"),
+		ggrep.WithContext(1),
+	)
+	if err != nil {
+		log.Fatal(err)
+	}
+	for _, m := range matches {
+		fmt.Printf("%s:%d:%d: %s\n", m.Path, m.LineNumber, m.Column, m.Line)
+	}
+}</pre><pre>// Compile once, reuse safely across goroutines
+eng, err := ggrep.Compile(`func [A-Za-z_]+\(`,
+	ggrep.WithIgnoreCase(),
+	ggrep.WithGlobs("*.go", "!*_test.go"),
+)
+if err != nil {
+	log.Fatal(err)
+}
+
+// Stream results with early termination (return false to stop)
+err = eng.SearchFunc(ctx, []string{"."}, func(m ggrep.Match) bool {
+	fmt.Printf("%s:%d: %s\n", m.Path, m.LineNumber, m.Line)
+	return true
+})
+
+// Fast in-memory SIMD/LazyDFA helpers
+found := eng.HasMatch(data)
+count := eng.Count(data)
+inMem := eng.SearchBytes(data)
+
+// Embedded ripgrep-compatible CLI
+exitCode := ggrep.RunCLI([]string{"-n", "pattern", "./src"}, os.Stdin, os.Stdout, os.Stderr)</pre><pre>// Search directly over any io/fs.FS with full .gitignore, glob, and type filtering
+matches, err := ggrep.SearchFS(ctx, embeddedFS, "TODO|FIXME", nil,
+	ggrep.WithTypes("go"),
+	ggrep.WithSort("path", false),
+)
+
+// Or bind an fs.FS to a reusable Engine with WithFS
+eng, err := ggrep.Compile("needle", ggrep.WithFS(zipReader))
+matches, err = eng.Search(ctx)</pre><pre>// Open or build the v3 index in the configured cache directory
+idx, err := ggrep.OpenIndex(ctx, repoRoot,
+	ggrep.WithRefreshMode(ggrep.RefreshStrict), // or RefreshManual + idx.Invalidate(paths...)
+)
+if err != nil {
+	log.Fatal(err)
+}
+defer idx.Close()
+
+matches, err := idx.Search(ctx, "PM_RESUME", ggrep.WithTypes("c"))
+subMatches, err := idx.SearchIn(ctx, `func\s+Compile`, []string{"internal/matcher"})</pre><p>Swap <pre>"regexp"</pre> for <pre>"github.com/ironpark/ggrep/regexp"</pre> to accelerate <pre>Match</pre>, <pre>Find*</pre>, <pre>FindAll*</pre>, <pre>ReplaceAll*</pre>, and <pre>Split</pre> using SIMD <pre>Memmem</pre>/<pre>Teddy</pre>, <pre>fastConcat</pre>, AST prefiltering, and the pure-Go Byte-Level Lazy DFA (verified by 1,000-check <pre>homun</pre> differential PBT against Go stdlib <pre>regexp</pre>):</p><pre>import "github.com/ironpark/ggrep/regexp"
+
+re := regexp.MustCompile(`PANIC|FATAL|ERROR|CRASH`)
+if re.Match(buf) {
+	loc := re.FindIndex(buf)
+	_ = loc
+}</pre><p><pre>gg</pre> is a drop-in replacement for <pre>rg</pre>:</p><pre># Recursive search respecting .gitignore, skipping hidden &amp; binary files
+gg "pattern"
+
+# Case-insensitive &amp; smart-case search
+gg -i "unsafe.pointer"
+gg -S "func main"
+
+# Multi-pattern SIMD Teddy search
+gg "TODO|FIXME|HACK"
+gg -F -e "foo" -e "bar" -e "baz"
+
+# Filter by file type or glob
+gg -t go "archsimd"
+gg -g "*.rs" -g "!**/target/**" "fn main"
+
+# Persistent mmap trigram index (enabled by default; cold starts build in background, small edits persist to .idx.delta)
+gg "PM_RESUME" ./linux
+gg --trust-index "PM_RESUME" ./linux       # Skip per-run stat refresh (or GGREP_TRUST_INDEX=1)
+gg --cache-rebuild "PM_RESUME" ./linux
+# gg --cache-clear   # Clear all roots in the cache directory
+gg --no-cache "init_task_struct" ./linux   # or GGREP_CACHE=0
+
+# Context, counts, JSON Lines, replacement, debug strategy
+gg -C 2 -n "Memmem"
+gg -c "sync.Mutex"
+gg --json "pattern" file.go
+gg --debug "func [A-Za-z_]+\("</pre><p><pre>gg</pre> also ships built-in compatibility modes sharing the same SIMD/DFA engine and parallel walker — usable via a leading mode flag or automatically via <pre>argv[0]</pre> when symlinked as <pre>grep</pre>/<pre>egrep</pre>/<pre>fgrep</pre>, <pre>find</pre>, or <pre>fd</pre>:</p><pre># POSIX/GNU grep mode (stdin default, -r recursive without .gitignore, BRE-&gt;ERE)
+gg --grep -rn --include="*.go" --exclude-dir=vendor "func " ./src
+gg --grep -rni "PM_RESUME" ./linux
+echo "foo+bar" | gg --grep "foo+bar"
+
+# POSIX/GNU find mode (expressions, -name/-type/-maxdepth/-size/-mtime/-prune/-exec/-delete)
+gg --find . \( -name .git -o -name vendor \) -prune -o -type f -name "*.go" -print
+gg --find ./linux -name "*.c" -type f
+gg --find ./src -type f -size +10k -exec wc -l {} +
+
+# Modern fd mode (smart-case regex, respects .gitignore, skips hidden, -x/-X placeholders)
+gg --fd "handler" -e go -t f -d 3
+gg --fd -e c -t f . ./linux
+gg --fd -e md "" . -x echo "{/.}" "{/}"</pre><p><pre>gg</pre> reads an optional zero-dependency INI/TOML-lite config file from <pre>~/.config/ggrep/config</pre> on macOS/Linux (<pre>$XDG_CONFIG_HOME/ggrep/config</pre> if set) or <pre>%APPDATA%\ggrep\config</pre> on Windows (override with <pre>GGREP_CONFIG_PATH</pre>). Precedence: <pre>CLI flags &gt; env vars &gt; config file &gt; defaults</pre>.</p><p>To change the default mode of <pre>gg</pre> (default: <pre>rg</pre>), run <pre>gg --set-mode=grep</pre> (updates the config file directly), set <pre>mode</pre> (<pre>rg</pre>, <pre>grep</pre>, <pre>egrep</pre>, <pre>fgrep</pre>, <pre>find</pre>, or <pre>fd</pre>) in the config file, or set <pre>GGREP_MODE</pre> in the environment. Leading flags (<pre>--rg</pre>, <pre>--grep</pre>, <pre>--egrep</pre>, <pre>--fgrep</pre>, <pre>--find</pre>, <pre>--fd</pre>), multi-call symlinks (<pre>rg</pre>/<pre>grep</pre>/<pre>find</pre>/<pre>fd</pre>), and management flags (<pre>--set-mode</pre>, <pre>--cache-clear</pre>, <pre>--link*</pre>, <pre>--unlink*</pre>, <pre>--generate</pre>) always override the default mode. <pre>--no-config</pre> ignores config <pre>mode</pre>, <pre>[rg]</pre>, <pre>RIPGREP_CONFIG_PATH</pre>, and <pre>[cache].enabled</pre> (the index can still read <pre>dir</pre> and <pre>max_size</pre>; use <pre>--no-cache</pre> to disable caching).</p><pre># Default CLI mode for `gg`: rg (default), grep, egrep, fgrep, find, fd
+# Also configurable via GGREP_MODE=grep; override per call with `gg --rg ...`
+mode = "rg"
+
+[cache]
+enabled = true
+trust = false
+dir = ~/.cache/ggrep/v1
+max_size = 2G
+
+[rg]
+smart-case = true
+glob = ["!**/node_modules/**"]</pre><p><pre>gg</pre> parses all <pre>rg 16.0.0</pre> short (42/42) and long (108/108) flags, including <pre>--pre</pre>/<pre>--pre-glob</pre>, <pre>--hyperlink-format</pre>/<pre>--hostname-bin</pre>, <pre>--line-buffered</pre>, <pre>--generate</pre> (<pre>man</pre> &amp; shell completions), and <pre>--no-*</pre> negations, and is verified by automated byte-for-byte parity tests against <pre>rg 16.0.0</pre>. Known engine differences:</p><ul><li><pre>-P</pre> / <pre>--pcre2</pre> / <pre>--auto-hybrid-regex</pre>: accepted for CLI compatibility; <pre>gg</pre> uses its linear-time SIMD + Lazy DFA + Go RE2 engine by default, and automatically runs backreferences (<pre>\1</pre>–<pre>\9</pre>, <pre>\k&lt;name&gt;</pre>, <pre>(?P=name)</pre>), lookahead (<pre>(?=...)</pre>, <pre>(?!...)</pre>), lookbehind (<pre>(?&lt;=...)</pre>, <pre>(?&lt;!...)</pre>), and atomic groups (<pre>(?&gt;...)</pre>) via a built-in zero-dependency pure-Go VM with SIMD prefiltering (<pre>--pcre2-version</pre> reports PCRE2 C library unavailable).</li><li><pre>-E</pre> / <pre>--encoding</pre>: supports <pre>auto</pre> (UTF-8 + automatic UTF-16LE/BE BOM detection), <pre>none</pre>, <pre>utf-8</pre>, <pre>utf-16</pre>, <pre>utf-16le</pre>, <pre>utf-16be</pre>, <pre>latin1</pre> (<pre>iso-8859-1</pre>), and <pre>windows-1252</pre> (<pre>cp1252</pre>).</li></ul><pre># Run unit tests, homun PBT, and 38-case byte-for-byte parity tests against rg
+make test
+
+# Run SIMD, matcher, Lazy DFA, and ggrep/regexp microbenchmarks
+make bench
+
+# Compare ggrep/regexp against coregex, wasilibs/go-re2, grafana/regexp, regexp2, and stdlib
+make bench-regexp-ecosystem
+
+# Download and run the official ripgrep benchsuite (ggrep vs rg)
+make benchsuite-download
+make benchsuite-all</pre><p>Licensed under the <a target="_blank" rel="noopener" href="https://github.com/ironpark/ggrep/blob/main/LICENSE">MIT License</a>.</p>

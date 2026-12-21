@@ -1,0 +1,176 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Show GN: 코딩 에이전트 3~5대를 지휘해 두 달 반 만에 만든 네이티브 언어 Vok</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;margin:auto;padding:16px;color:#222}a{color:#1a5fd0}h1{font-size:1.5rem}h2{font-size:1rem;color:#888;margin:28px 0 10px}.card{position:relative;display:block;padding:14px 16px;margin:0 0 12px;border:1px solid #e3e3e8;border-radius:10px;color:inherit;text-decoration:none}.card:hover{border-color:#1a5fd0}.card-main{display:block;color:inherit;text-decoration:none}.card h3{margin:0 0 6px;font-size:1.08rem;line-height:1.4}.card p{margin:0;color:#444}.feedback-more{display:inline-grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:8px;color:inherit;font-size:1.4rem;line-height:1;text-decoration:none}.feedback-more:hover{background:#eef3fc}.card>.feedback-more{position:absolute;inset-block-start:8px;inset-inline-end:10px}.card:has(>.feedback-more) h3{padding-inline-end:3rem;min-block-size:2.375rem}.article-title{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:16px 0}.article-title h1{margin:0;min-width:0;overflow-wrap:anywhere}[data-feedback-item][hidden]{display:none}.feedback-hidden:not([hidden]){position:fixed;z-index:2;inset:auto 16px max(12px,env(safe-area-inset-bottom));width:fit-content;display:flex;align-items:center;gap:12px;padding:8px 12px;margin:auto;border:1px solid #9caab8;border-radius:8px;background:#fff;color:#222}.feedback-hidden button{font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer}.feedback-sheet{position:fixed;inset:auto 0 0;margin:0 auto max(8px,env(safe-area-inset-bottom));box-sizing:border-box;width:min(36rem,calc(100% - 16px));max-width:none;max-height:82dvh;overflow:auto;padding:16px 18px;border:1px solid #dce3ea;border-radius:16px;background:#fff;color:#222}.feedback-sheet::backdrop{background:#0c14296b}.feedback-sheet header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.feedback-sheet h2{font-size:1.13rem;color:inherit;margin:0}.feedback-sheet button{font:inherit;cursor:pointer;border:1px solid #9caab8;border-radius:8px;padding:8px 12px;color:inherit;background:transparent}.feedback-direction:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px}.feedback-direction button{display:grid;place-items:center;min-height:3.5rem;font-size:1.9rem;line-height:1;font-weight:600}.feedback-direction button:hover{background:#eef3fc}.feedback-sheet iframe{display:block;width:100%;height:17rem;max-height:62dvh;border:0}.meta{font-size:.82rem;color:#888;margin-top:6px}.orig{display:block;padding:12px 14px;margin:0 0 18px;background:#eef3fc;border-radius:10px;font-weight:600;word-break:break-all}.sum{padding:12px 14px;border-left:3px solid #1a5fd0;background:#f6f6f8;margin:0 0 20px}article img{max-width:100%;height:auto}article pre{overflow:auto;background:#f4f4f6;padding:10px}article p pre{display:inline;padding:1px 4px}article table{display:block;overflow:auto}.note{color:#888;font-size:.9rem}@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}.card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}.feedback-more:hover{background:#272b34}.feedback-direction button:hover{background:#303745}.feedback-sheet,.feedback-hidden:not([hidden]){background:#20242b;color:#e2e7ee;border-color:#4a5260}article pre{background:#1e1e22}}</style><script defer src="../feedback-menu.js?v=3" data-feedback-base="https://ai-news-feedback.vascodepssn.workers.dev"></script><p><a href=../index.html>← 목록</a></p><section class="feedback-article" data-feedback-item="b20d9854a4a0fdd2"><a class=orig href="https://github.com/vok-sh/vok" target=_blank rel=noopener>🔗 원문 보기 · github.com/vok-sh/vok</a><div class=article-title><h1>Show GN: 코딩 에이전트 3~5대를 지휘해 두 달 반 만에 만든 네이티브 언어 Vok</h1><a href="https://ai-news-feedback.vascodepssn.workers.dev/vote?id=b20d9854a4a0fdd2" aria-label="기사 피드백 더보기" class="feedback-more" aria-controls="feedback-menu" aria-haspopup="dialog">⋯</a></div><p class=meta>Show GN: Vok - TypeScript 문법으로 컴파일러·libc·DB·GPU 커널까지 하나로 통합한 네이티브 언어 (Apache-2.0)</p><p class=meta>GeekNews · 2026-12-21 · <a href="https://news.hada.io/topic?id=39435" target=_blank rel=noopener>GeekNews 토론</a></p><div class=sum>Vok는 TypeScript 문법을 LLVM으로 컴파일해 glibc나 VM 없이 실행되는 수백 KB 규모의 정적 네이티브 바이너리를 만드는 Apache-2.0 라이선스 언어 프로젝트다. 값 타입은 쓰기 시 복사 방식(CoW)으로 동작하며 호출 지점에서 mut 별칭을 컴파일 타임에 거부한다. 800줄 모듈 기준 상태를 유지한 라이브 리로드가 약 37ms라고 밝히고 있으며, 저장소에는 GPU 커널, 로컬 LLM 추론, PostgreSQL 호환 DB 패키지도 포함된다. 다만 CUDA/ROCm GPU 드라이버는 여전히 glibc를 필요로 한다.</div><article><p>TypeScript syntax compiled through LLVM to sub-megabyte static native binaries (no glibc, no VM), CoW values with <pre>mut</pre> aliasing checks (<pre>E_BORROW</pre>), and 37 ms stateful live reload (800-line <pre>.vok</pre> module).</p>
+    <p><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/why-vok.md">Why Vok</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/production.md">In Production</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/README.md">Docs</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/quickstart.md">Quickstart</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/examples/README.md">Examples</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/learning.md">Learn</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/llms.txt">llms.txt</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/discussions">Discussions</a></p>
+    <p><img>
+</img></p>
+    <p>Vok compiles TypeScript (<pre>.ts</pre>) and Vok (<pre>.vok</pre>) through LLVM to standalone native binaries with its own freestanding C library (<pre>runtime/libc/</pre>), cooperative <pre>World</pre> tasks, and stateful live web reload (<pre>.vhtml</pre>). The same Apache-2.0 repository also includes modular packages for GPU kernels (<pre>hw/</pre>), local LLM/media inference (<pre>ai/</pre>), and a PostgreSQL-wire database (<pre>db/</pre>), all bootstrapping from source with no cloud account (<pre>bin/vok bootstrap</pre>).</p>
+    <p>Values (<pre>type</pre>, <pre>string</pre>, <pre>bytes</pre>, <pre>Vec&lt;T&gt;</pre>) are copy-on-write with zero GC pauses and call-site <pre>mut</pre> aliasing rejection (<pre>E_BORROW</pre>), while opt-in <pre>class</pre> (<pre>Ref&lt;T&gt;</pre>) handles shared mutable graphs in a thread-isolated per-World GC:</p>
+    <pre>// hello.vok — CoW values + call-site mut exclusivity, compiled to a static native binary (no glibc, no VM)
+type Counter = { hits: i64; };
+
+function merge(dst: mut Counter, src: Counter): i64 {
+    dst.hits += src.hits;
+    return dst.hits;
+}
+
+function main(): void {
+    let total: Counter = { hits: 1 };
+    const batch: Counter = { hits: 41 };
+    console.log(`hits=${string(merge(total, batch))}`); // merge(total, total) is rejected at compile time (E_BORROW)
+}</pre>
+    <p>Install the <pre>vok</pre> CLI (Linux x86-64 and ARM64, macOS Apple silicon and Intel, Windows x64; no Python, no account):</p>
+    <pre># Linux / macOS
+curl -fsSL https://vok.sh/install | sh
+# Windows (PowerShell)
+irm https://vok.sh/install.ps1 | iex</pre>
+    <p>Prefer not to pipe to <pre>sh</pre>? Download a release archive directly and verify its Ed25519 signature (<a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/quickstart.md#1-install">Quickstart</a>, pinned public key in <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/SECURITY.md#release-signing-key">SECURITY.md</a>), or <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok#build-from-source">build from source</a> (<pre>bin/vok bootstrap</pre>).</p>
+    <p>The first run fetches the compiler and native tools (on Linux x64, ~100 MiB download, ~370 MiB on disk across <pre>core</pre>, <pre>compiler</pre>, and <pre>native</pre>; check with <pre>vok component list</pre>). Cold first builds take ~5–15 s while compiling and caching SDK units; subsequent builds finish in ~1 s:</p>
+    <pre>vok init hello &amp;&amp; cd hello
+vok run main.vok
+vok build --release main.vok -o hello
+file hello &amp;&amp; ls -lh hello   # Linux: static-pie ELF, no glibc dependency</pre>
+    <p>Pure-SDK Linux binaries link statically against <pre>runtime/libc/</pre> (~984 KiB static-pie ELF, no <pre>glibc</pre> dependency). Web apps using <pre>@vok/app</pre>/<pre>@vok/model</pre>/<pre>@vok/sdk-sql</pre> ship with modular shared libraries (or pack into one executable via <pre>--single-binary</pre>); CUDA/ROCm GPU drivers still require <pre>glibc</pre>.</p>
+    <pre>vok init my-app --template todo &amp;&amp; cd my-app
+vok live main.vok              # live web app on http://127.0.0.1:8080 (reloads in ~37 ms, keeps state)</pre>
+    <p>Open <pre>http://127.0.0.1:8080</pre> in two tabs and edit a todo: the other tab updates at once.
+Or start with the TypeScript template (<pre>vok init my-ts-app --template todo-ts &amp;&amp; cd my-ts-app &amp;&amp; vok live app.ts</pre>, walked through in the <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/labs/todo-app.md">Todo lab</a>).</p>
+    <p dir="auto">Coming from TypeScript / Node / Next.js?</p>
+    <ul>
+      <li><pre>.ts</pre> vs <pre>.vok</pre> (and <pre>.vhtml</pre>):
+<ul><li><pre>.vok</pre> → compiled natively through LLVM (static native binary) with <pre>mut</pre> aliasing checks (<pre>E_BORROW</pre>), <pre>T throws E</pre>, and GPU kernels.</li><li><pre>.ts</pre> (with <pre>"vok"</pre> in <pre>package.json</pre>, no npm imports) → compiled natively through LLVM (static native binary); use <pre>node:*</pre> / Web APIs (<a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/reference/typescript.md">TypeScript differences</a>).</li><li><pre>.ts</pre> importing third-party npm packages → runs in-process via <pre>@vok/vm</pre> (Preview).</li><li><pre>.vhtml</pre> live pages → work in both native <pre>.vok</pre> (<pre>--template todo</pre>) and TypeScript (<pre>--template todo-ts</pre>) projects: server-rendered and patched over one WebSocket (<pre>/_s</pre>) with zero React hydration (use <pre>data-own</pre>, Web Components, or Wasm for client islands).</li></ul>
+</li>
+      <li>Databases: SQLite out of the box, PostgreSQL, or embedded/server VokDB (<pre>vok db</pre>).</li>
+    </ul>
+    <pre>vok serve qwen3.5-0.8b                      # local LLM over OpenAI / Anthropic / MCP API + /monitor (no Python, no license key)
+vok db serve --port 5432 --kv-port 6379     # VokDB PostgreSQL-16-wire + columnar SQL + Redis-KV server</pre>
+    <p>Using a coding agent? Point it at <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/llms.txt"><pre>llms.txt</pre></a> (2 KB cheat sheet) or <a target="_blank" rel="noopener" href="https://vok.sh/llms-compact.txt">vok.sh/llms-compact.txt</a> (4 KB compact API spec; full docs at <a target="_blank" rel="noopener" href="https://vok.sh/llms.txt">vok.sh/llms.txt</a>).
+For a complete open-source sample app, see <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vokbench">vok-sh/vokbench</a> (<a target="_blank" rel="noopener" href="https://bench.vok.sh">bench.vok.sh</a>).</p>
+    <p>Every row below matches its recorded result in <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/bench/results"><pre>bench/results/</pre></a> or <a target="_blank" rel="noopener" href="https://bench.vok.sh">VokBench</a>, including rows where another tool wins (note: Express running on the embedded JS VM is currently 2–4× slower than Node/Deno/Bun in <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/bench/results/app/frameworks.json"><pre>app/frameworks.json</pre></a>, and older <pre>source: "migrated"</pre> JSON files predate the open-source rebrand). Reproduce runnable suites locally with <pre>bin/vok bench</pre> (<a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/operations/benchmarks.md">Benchmarks</a>).</p>
+    <table>
+      <tr>
+        <th>Area</th>
+        <th>Measured result &amp; condition</th>
+        <th>Source</th>
+      </tr>
+      <tr><td>Static release binary (no glibc)</td><td>984 KiB stripped static-pie ELF (<pre>examples/start/main.vok</pre>)</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/bench/results/compiler/live.json"><pre>compiler/live.json</pre></a></td>
+</tr>
+      <tr><td>Live native reload (p50 edit to response)</td><td>37 ms at 800 lines, 154 ms at 12,500 lines, 680 ms at 100,000 lines; 1.86 s production deploy</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/bench/results/compiler/live.json"><pre>compiler/live.json</pre></a></td>
+</tr>
+      <tr><td>Native compute (LangArena, 50 programs)</td><td>Vok 90.7 vs Rust 90.6 — parity within noise (local Vok-vs-Rust run projected onto the 2026-10-05 board; not an official board ranking)</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/bench/results/compiler/langarena.json"><pre>compiler/langarena.json</pre></a></td>
+</tr>
+      <tr><td>HTTP server vs nginx</td><td>94–99% of nginx on plaintext, <pre>304</pre>, reverse proxy; behind on static files (45–81%) and gzip (31%)</td>
+<td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/bench/results/app/http.json"><pre>app/http.json</pre></a></td>
+</tr>
+      <tr><td>Cooperative tasks vs Go 1.22</td><td>1M switches: 29 ms vs Go's 85 ms; memory at 100K tasks: 4.57 KB vs Go's 2.56 KB</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/bench/results/runtime/tasks.json"><pre>runtime/tasks.json</pre></a></td>
+</tr>
+      <tr><td>Local LLM serving</td><td>RTX 5090, Qwen4-35B-A3B NV4 (4-bit W4A4 vs BF16, lossless DFlash 2 drafting): 439.1 tok/s solo, 9,170 tok/s at 32 concurrent JSONL requests; 16-chat Qwen3-4B on 4070 TiS: vLLM leads (832 vs 732 tok/s)</td><td><a target="_blank" rel="noopener" href="https://bench.vok.sh">VokBench</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/bench/results/ai/serving.json"><pre>ai/serving.json</pre></a></td>
+</tr>
+    </table>
+    <p>Giz Inc. runs <a target="_blank" rel="noopener" href="https://giz.ai">giz.ai</a> on Vok every day (17-GPU inference fleet, 85M+-row VokDB warehouse, game servers, <a target="_blank" rel="noopener" href="https://vok.sh">vok.sh</a>). Syntax, ABI, and library names still change before <pre>1.0</pre> (<a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/production.md#maturity-and-risk">Vok in Production</a>).</p>
+    <table>
+      <tr>
+        <th>Subsystem</th>
+        <th>Status</th>
+        <th>Notes</th>
+      </tr>
+      <tr><td>Compiler, LLVM codegen, runtime, SDK (<pre>compiler/</pre>, <pre>runtime/</pre>, <pre>sdk/</pre>)</td>
+<td>In daily production use</td><td>Two-stage self-hosted LLVM bootstrap; pin exact <pre>0.y.z</pre> versions in CI</td>
+</tr>
+      <tr><td>GPU kernels, local LLM &amp; media inference (<pre>hw/</pre>, <pre>ai/</pre>)</td>
+<td>In daily production use</td><td>NVIDIA Ampere/Ada/Blackwell in production; AMD ROCm and Apple Metal supported</td></tr>
+      <tr><td>VokDB, VokFS, storage (<pre>db/</pre>, <pre>fs/</pre>, <pre>storage/</pre>, <pre>model/</pre>)</td>
+<td>In daily production use</td><td>PostgreSQL 16 wire protocol + columnar analytics (<pre>85M+</pre> rows on giz.ai)</td>
+</tr>
+      <tr><td>Live web apps &amp; WebGPU surfaces (<pre>app/</pre>)</td>
+<td>In daily production use</td><td>Powers <pre>vok.sh</pre>, <pre>bench.vok.sh</pre>, and <pre>giz.ai/ai-game/</pre></td>
+</tr>
+      <tr><td>Browser engine &amp; polyglot VM (<pre>browser/</pre>, <pre>vm/</pre>)</td>
+<td>Preview</td><td>Test target sites and third-party Node/Python packages before rollout</td></tr>
+    </table>
+    <table>
+      <tr>
+        <th>You want to</th>
+        <th>Start here</th>
+      </tr>
+      <tr><td>Know why Vok exists and how it compares with Rust, Mojo, TypeScript, Python and others</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/why-vok.md">Why Vok</a></td>
+</tr>
+      <tr><td>Check maturity, risks, and what runs on it in production</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/production.md">Vok in Production</a></td>
+</tr>
+      <tr><td>Install Vok and run a first program</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/quickstart.md">Quickstart</a></td>
+</tr>
+      <tr><td>Learn the platform in order</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/learning.md">Learn</a></td>
+</tr>
+      <tr><td>Build a native program</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/language.md">Language guide</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/command-line.md">Command line</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/cli.md">Declarative CLIs</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/editors.md">Editors</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/debugging.md">Debugging</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/packages.md">Packages</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/performance.md">Performance</a></td>
+</tr>
+      <tr><td>Build a web application</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/app.md">VokApp guide</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/app-routing.md">Routing</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/app-forms.md">Forms</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/app-live.md">Live views</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/app-access.md">Access</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/app-deploy.md">Deploy</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/design.md">Design screens</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/auth.md">Accounts and sign-in</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/reference/vhtml.md">VHTML reference</a></td>
+</tr>
+      <tr><td>Run apps as native GUI windows or terminal TUIs</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/desktop-and-tui.md">Desktop windows and terminal UIs</a></td>
+</tr>
+      <tr><td>Use built-in PDF, XLSX, glTF, QUIC, WebRTC, and codecs</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/formats-and-protocols.md">Formats and protocols</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/command-line.md#generate-json-codecs"><pre>vok codec</pre></a></td>
+</tr>
+      <tr><td>Model and access application data</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/model.md">Model your data</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/data-access.md">Data access</a></td>
+</tr>
+      <tr><td>Run and operate the VokDB server</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/vokdb-server.md">VokDB server guide</a></td>
+</tr>
+      <tr><td>Use GPUs, sensors, and freestanding targets</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/hardware.md">Hardware</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/hardware.md#freestanding-cpus">Freestanding CPUs</a></td>
+</tr>
+      <tr><td>Use JavaScript, Python, C or C++</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/javascript-python.md">Language interop</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/guides/c-cpp.md">C and C++</a></td>
+</tr>
+      <tr><td>Run language models or browse docs on vok.sh</td><td><a target="_blank" rel="noopener" href="https://vok.sh/inference">Vok Inference</a> · <a target="_blank" rel="noopener" href="https://vok.sh/docs">Vok docs</a></td>
+</tr>
+      <tr><td>Browse examples or a complete sample app</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/examples/README.md">Examples</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/labs">Labs</a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vokbench">vok-sh/vokbench</a></td>
+</tr>
+    </table>
+    <p>Exact rules live in the <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/reference/README.md">Reference</a>; implementation details in
+<a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/internals/platform.md">Platform architecture</a>, <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/internals/repository.md">Repository structure</a> and
+<a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/README.md#internals">Internals</a>.</p>
+    <p dir="auto">Everything in this repository is Apache-2.0 and builds and runs with no external runtime or cloud account.</p>
+    <table>
+      <tr>
+        <th>Area</th>
+        <th>Packages</th>
+        <th>Provides</th>
+      </tr>
+      <tr><td>Language and runtime</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/compiler/README.md"><pre>compiler</pre></a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/runtime/README.md"><pre>runtime</pre></a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/sdk/README.md"><pre>sdk</pre></a></td>
+<td>Native LLVM compilation, fixed-width values, <pre>T throws E</pre> typed errors, tasks, effects, freestanding C library and live code updates</td>
+</tr>
+      <tr><td>Development tools</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/tools/README.md"><pre>tools</pre></a></td>
+<td><pre>vok init</pre>, <pre>run</pre>, <pre>live</pre>, <pre>check</pre>, <pre>test</pre>, <pre>fmt</pre>, <pre>build</pre>, <pre>codec</pre>, <pre>structure</pre>, <pre>profile</pre>, <pre>debug</pre> (DWARF/DAP), <pre>lsp</pre>, and release packaging</td>
+</tr>
+      <tr><td>AI inference</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/ai/README.md"><pre>ai</pre></a></td>
+<td>Local LLM serving (<pre>vok serve</pre>, OpenAI/Anthropic/MCP APIs), diffusion image/video/audio/3D inference, agent harness and ML utilities</td>
+</tr>
+      <tr><td>Database, FS and storage</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/db/README.md"><pre>db</pre></a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/fs/README.md"><pre>fs</pre></a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/storage/README.md"><pre>storage</pre></a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/model/README.md"><pre>model</pre></a></td>
+<td>VokDB (PostgreSQL 16 wire protocol, MVCC, SIMD columnar SQL), VokFS, object/block storage, typed schemas and row/field policies</td></tr>
+      <tr><td>VokApp and browser</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/app/README.md"><pre>app</pre></a> · <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/browser/README.md"><pre>browser</pre></a></td>
+<td><pre>.vhtml</pre> server-rendered pages, typed routes, forms, actions, passkey/OAuth authentication, live views, <pre>--terminal</pre> TUI and pure native OS windows, and HTML5/CSS engine</td>
+</tr>
+      <tr><td>VokHW</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/hw/README.md"><pre>hw</pre></a></td>
+<td>Cross-vendor CPU/GPU discovery, GPU kernel compiler and driver loader (CUDA PTX, AMD ROCm, Apple Metal), video codecs and hardware telemetry</td></tr>
+      <tr><td>Polyglot VM</td><td><a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/vm/README.md"><pre>vm</pre></a></td>
+<td>JavaScript/TypeScript, Python 3 (<pre>libvokpython</pre>), WebAssembly SIMD, Lua 5.1 and Node-API (<pre>libvoknapi</pre>) coroutine bridges</td>
+</tr>
+    </table>
+    <p>Prebuilt modular binaries for all targets are distributed from <a target="_blank" rel="noopener" href="https://vok.sh/packages">vok.sh/packages</a>.</p>
+    <p>Read <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/CONTRIBUTING.md#build-and-test">the contributor guide</a> for prerequisites, bootstrap, formatting and test commands.
+The shortest source checkout loop (bootstrapping the compiler and building the CLI from source takes a few minutes on the first cold run; subsequent incremental runs finish in ~1 s) is:</p>
+    <pre># Ubuntu 24.04 / Debian 13+ prerequisites (LLVM 15+ required, 18+ recommended;
+# on Debian 12 install clang-18 lld-18 from apt.llvm.org and set VOK_CLANG=clang-18):
+sudo apt install clang lld cmake xz-utils zstd curl libssl-dev libsqlite3-dev
+
+bin/vok bootstrap
+bin/vok test language
+bin/vok structure</pre>
+    <p>The <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/bootstrap/README.md">bootstrap verification guide</a> covers both LLVM IR seeds, shallow clones
+and the byte comparison of successive compiler builds.
+This checks convergence. The initial seed and host toolchain remain trusted inputs.</p>
+    <p>The <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/docs/DOCUMENTATION.md">documentation contract</a> gives every fact one owner: user tasks in <pre>docs/guides</pre>, exact
+contracts in <pre>docs/reference</pre>, implementation in <pre>docs/internals</pre>, measured results in <pre>docs/operations</pre>, and
+walkthroughs in <pre>docs/labs</pre>.</p>
+    <p>Ask questions in <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/discussions">Discussions</a>, report bugs in
+<a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/issues">Issues</a>, and report vulnerabilities using <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/SECURITY.md">SECURITY.md</a>, never
+in a public issue. See <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> before sending a change, <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/GOVERNANCE.md">GOVERNANCE.md</a> for
+who decides and how releases are made, and the <a target="_blank" rel="noopener" href="https://vok.sh/changelog">changelog</a> for release notes.</p>
+    <p>This repository is <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/LICENSE">Apache-2.0</a> — including <pre>ai/</pre>, <pre>db/</pre>, <pre>fs/</pre>, and <pre>storage/</pre>. Check <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/NOTICE">NOTICE</a> and <a target="_blank" rel="noopener" href="https://github.com/vok-sh/vok/blob/main/REUSE.toml">REUSE.toml</a> for third-party terms.</p>
+    <p>Gizlang is now Vok: <pre>giz</pre> → <pre>vok</pre>, <pre>.giz</pre> → <pre>.vok</pre>, and <pre>@giz/*</pre> → <pre>@vok/*</pre> (<a target="_blank" rel="noopener" href="https://vok.sh">vok.sh</a>).
+To upgrade an existing <pre>~/.giz</pre> install and keep your apps, models, and caches, run the Vok installer (<pre>curl -fsSL https://vok.sh/install | sh</pre> on Linux/macOS, or <pre>irm https://vok.sh/install.ps1 | iex</pre> on Windows), or <pre>giz upgrade</pre>. See <a target="_blank" rel="noopener" href="https://vok.sh/renamed">What changed</a>.</p></article><hr><a class=orig href="https://github.com/vok-sh/vok" target=_blank rel=noopener>🔗 원문 보기 · github.com/vok-sh/vok</a></section><dialog id="feedback-menu" class="feedback-sheet" aria-labelledby="feedback-heading"><header><h2 id="feedback-heading">기사 피드백</h2><form method="dialog"><button aria-label="피드백 메뉴 닫기">닫기</button></form></header><div class="feedback-direction" hidden><button type="button" data-direction="up" aria-label="이런 기사 더 보기" title="이런 기사 더 보기"><span aria-hidden="true">+</span></button><button type="button" data-direction="down" aria-label="이런 기사 덜 보기" title="이런 기사 덜 보기"><span aria-hidden="true">−</span></button></div><p class="feedback-hidden-note" role="status" hidden>기사를 숨겼어요.</p><div class="feedback-picker"></div></dialog><div id="feedback-hidden" class="feedback-hidden" hidden><span role="status">기사를 숨겼어요.</span><button type="button">다시 표시</button></div>
