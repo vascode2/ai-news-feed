@@ -35,6 +35,11 @@ function sameSecret(value, expected) {
   return a.length === b.length && crypto.subtle.timingSafeEqual(a, b);
 }
 
+function hasSession(request, name, expected) {
+  const cookie = (request.headers.get("Cookie") || "").split(/;\s*/).find((part) => part.startsWith(`${name}=`));
+  return sameSecret(cookie?.slice(name.length + 1), expected);
+}
+
 function page(content, status = 200, parentOrigin = "") {
   const pageHeaders = { ...headers, "Content-Type": "text/html; charset=utf-8" };
   let frameScript = "";
@@ -45,7 +50,8 @@ function page(content, status = 200, parentOrigin = "") {
     frameScript = `<script nonce="${nonce}">
       const content = document.querySelector('main');
       new ResizeObserver(() => {
-        parent.postMessage({type:'feedback-height',height:Math.ceil(content.getBoundingClientRect().height)},
+        parent.postMessage({type:'feedback-height',height:Math.ceil(content.getBoundingClientRect().height),
+          feedbackCanceled:content.querySelector('[data-feedback-canceled]') !== null},
           ${JSON.stringify(parentOrigin)});
       }).observe(content);
     </script>`;
@@ -116,6 +122,28 @@ async function publishedArticle(env, id) {
   return article;
 }
 
+async function hideArticle(request, env, id) {
+  const siteOrigin = new URL(env.SITE_URL).origin;
+  if (request.headers.get("Origin") !== siteOrigin) return new Response(null, { status: 403, headers });
+  const responseHeaders = { ...headers, "Access-Control-Allow-Origin": siteOrigin,
+    "Access-Control-Allow-Credentials": "true", Vary: "Origin" };
+  const respond = (status) => new Response(null, { status, headers: responseHeaders });
+  if (request.method !== "POST") return respond(405);
+  if (!hasSession(request, `${cookieName}-inline`, env.VOTE_SESSION_TOKEN)) return respond(401);
+  if (!/^[a-f0-9]{16}$/.test(id)) return respond(400);
+
+  const previous = await currentVote(env, id);
+  if (previous?.vote === "down") return respond(204);
+  const article = previous || await publishedArticle(env, id);
+  if (!article) return respond(404);
+  await env.DB.prepare(`INSERT INTO feedback (article_id, vote, reason, title, summary, source, publisher)
+    VALUES (?, 'down', '', ?, ?, ?, ?) ON CONFLICT(article_id) DO UPDATE SET vote = 'down',
+    reason = '', updated_at = excluded.updated_at WHERE feedback.vote = 'up' AND feedback.updated_at = ?`).bind(
+    id, article.title, article.summary, article.source, article.publisher, previous?.updated_at ?? null,
+  ).run();
+  return respond(204);
+}
+
 function reasonMenu(render, actionUrl, vote, article, existing, status) {
   const action = escapeHtml(actionUrl);
   const remove = `<form method="post" action="${action}"><button name="action" value="remove">평가 취소</button></form>`;
@@ -133,7 +161,7 @@ function reasonMenu(render, actionUrl, vote, article, existing, status) {
     return `<button type="submit" name="reason" value="${reason}" ${selected ? 'aria-pressed="true"' : ""}>${escapeHtml(label)}</button>`;
   }).join("");
 
-  return render(`${status === "removed" && !existing ? '<p role="status">피드백을 취소했습니다.</p>' : ""}
+  return render(`${status === "removed" && !existing ? '<p role="status" data-feedback-canceled>피드백을 취소했습니다.</p>' : ""}
     <p id="reason-question">어떤 이유로 그렇게 느끼셨나요?</p>
     <form class="reason-list" aria-labelledby="reason-question" method="post" action="${action}">
       <input type="hidden" name="action" value="save">${options}</form>
@@ -167,6 +195,7 @@ function articleForm(render, env, url, id, vote, article, existing) {
 
 async function handleRequest(request, env) {
   const url = new URL(request.url);
+  if (url.pathname === "/hide") return hideArticle(request, env, url.searchParams.get("id") || "");
   if (request.method === "GET" && url.pathname === "/export") {
     if (!sameSecret(request.headers.get("Authorization"), env.FEEDBACK_READ_TOKEN && `Bearer ${env.FEEDBACK_READ_TOKEN}`)) {
       return new Response(null, { status: 401, headers });
@@ -198,8 +227,7 @@ async function handleRequest(request, env) {
   }
 
   const name = embedded ? `${cookieName}-inline` : cookieName;
-  const cookie = (request.headers.get("Cookie") || "").split(/;\s*/).find((part) => part.startsWith(`${name}=`));
-  const signedIn = sameSecret(cookie?.slice(name.length + 1), env.VOTE_SESSION_TOKEN);
+  const signedIn = hasSession(request, name, env.VOTE_SESSION_TOKEN);
   const actionUrl = votePath(id, vote, null, url.pathname);
   if (request.method === "GET") {
     if (!signedIn && !embedded) return loginForm(render, actionUrl);

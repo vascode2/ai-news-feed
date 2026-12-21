@@ -553,6 +553,11 @@ CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;m
        ".card:has(>.feedback-more) h3{padding-inline-end:3rem;min-block-size:2.375rem}"
        ".article-title{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:16px 0}"
        ".article-title h1{margin:0;min-width:0;overflow-wrap:anywhere}"
+       "[data-feedback-item][hidden]{display:none}"
+       ".feedback-hidden:not([hidden]){position:fixed;z-index:2;inset:auto 16px max(12px,env(safe-area-inset-bottom));"
+       "width:fit-content;display:flex;align-items:center;gap:12px;padding:8px 12px;margin:auto;"
+       "border:1px solid #9caab8;border-radius:8px;background:#fff;color:#222}"
+       ".feedback-hidden button{font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer}"
        ".feedback-sheet{position:fixed;inset:auto 0 0;margin:0 auto max(8px,env(safe-area-inset-bottom));"
        "box-sizing:border-box;width:min(36rem,calc(100% - 16px));max-width:none;max-height:82dvh;overflow:auto;"
        "padding:16px 18px;border:1px solid #dce3ea;border-radius:16px;background:#fff;color:#222}"
@@ -572,7 +577,7 @@ CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;m
        "@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}"
        ".card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}"
        ".feedback-more:hover{background:#272b34}"
-       ".feedback-sheet{background:#20242b;color:#e2e7ee;border-color:#4a5260}"
+       ".feedback-sheet,.feedback-hidden:not([hidden]){background:#20242b;color:#e2e7ee;border-color:#4a5260}"
        "article pre{background:#1e1e22}}")
 
 FEEDBACK_SHEET = ('<dialog id="feedback-menu" class="feedback-sheet" aria-labelledby="feedback-heading">'
@@ -581,11 +586,14 @@ FEEDBACK_SHEET = ('<dialog id="feedback-menu" class="feedback-sheet" aria-labell
                   '<div class="feedback-direction" hidden>'
                   '<button type="button" data-direction="up">이런 기사 더 보기</button>'
                   '<button type="button" data-direction="down">이런 기사 덜 보기</button></div>'
-                  '<div class="feedback-picker"></div></dialog>')
+                  '<p class="feedback-hidden-note" role="status" hidden>기사를 숨겼어요.</p>'
+                  '<div class="feedback-picker"></div></dialog>'
+                  '<div id="feedback-hidden" class="feedback-hidden" hidden>'
+                  '<span role="status">기사를 숨겼어요.</span><button type="button">다시 표시</button></div>')
 
 
 def page_html(title, body, asset_prefix=""):
-    script = (f'<script defer src="{asset_prefix}feedback-menu.js?v=2" '
+    script = (f'<script defer src="{asset_prefix}feedback-menu.js?v=3" '
               f'data-feedback-base="{html.escape(FEEDBACK_URL)}"></script>') if FEEDBACK_URL else ""
     return ("<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport "
             f"content='width=device-width,initial-scale=1'><title>{title}</title><style>{CSS}</style>"
@@ -633,15 +641,17 @@ def write_outputs(digests):
             body = article(i) or f"<p>{esc(i['summary'])}</p>"
             orig_title = f"<p class=meta>{esc(i['title'])}</p>" if i["title"] != i["title_ko"] else ""
             menu = feedback_menu_link(i)
-            detail = (f"<p><a href=../index.html>← 목록</a></p>{top}"
+            article_id = esc(i["id"])
+            detail = (f"<p><a href=../index.html>← 목록</a></p>"
+                      f'<section class="feedback-article" data-feedback-item="{article_id}">{top}'
                       f"<div class=article-title><h1>{esc(i['title_ko'])}</h1>{menu}</div>{orig_title}"
                       f"<p class=meta>{esc(i['source'])} · {day}{discuss}</p>"
                       f"<div class=sum>{esc(overview(i))}</div>"
                       + (f"<p class=note>{note}</p>" if note else "") +
-                      f"<article>{body}</article><hr>{top}")
+                      f"<article>{body}</article><hr>{top}</section>")
             open(os.path.join(PUB, page), "w", encoding="utf-8").write(
                 page_html(esc(i["title_ko"]), detail, asset_prefix="../"))
-            cards.append(f'<div class=card><a class=card-main href="{page}"><h3>{esc(i["title_ko"])}</h3>'
+            cards.append(f'<div class=card data-feedback-item="{article_id}"><a class=card-main href="{page}"><h3>{esc(i["title_ko"])}</h3>'
                          f"<p>{esc(overview(i))}</p><div class=meta>{esc(i['source'])}</div></a>"
                          f"{menu}</div>")
             # RSS readers (Feeder) ignore CSS: plain heading / paragraph / divider blocks render as cards

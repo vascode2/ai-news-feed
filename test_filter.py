@@ -39,7 +39,8 @@ class FeedTests(unittest.TestCase):
                 self.assertIn('aria-controls="feedback-menu"', html)
                 self.assertIn('<dialog id="feedback-menu"', html)
                 self.assertIn('aria-label="기사 피드백 더보기"', html)
-                self.assertIn(f'src="{script_prefix}feedback-menu.js?v=2"', html)
+                self.assertIn(f'src="{script_prefix}feedback-menu.js?v=3"', html)
+                self.assertIn(f'data-feedback-item="{id_}"', html)
             catalogue = json.loads((Path(tmp) / "feedback-articles.json").read_text())
             self.assertEqual(catalogue[id_]["publisher"], "example.com")
 

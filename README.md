@@ -18,7 +18,7 @@ LLM-filtered AI / tech news, delivered as one RSS feed with a daily morning dige
 
 ## Article feedback
 
-When configured, the ⋯ menu beside each article title offers more or fewer articles like it. Choosing a reason saves the vote, with a one-time access code prompt on the first save. Open the menu again to change or remove the vote. In Feeder, the per-feed Custom Tab opener loads this digest view directly from the article list. Recent votes guide the feed's selection stages, with source, topic, coverage quality, and repetition treated as different signals.
+When configured, the ⋯ menu beside each article title offers more or fewer articles like it. Choosing less immediately hides that article in the current browser. Signed-in readers can then add an optional reason to the recorded vote, and first-time voters can use the access code prompt. Use the menu to change or remove a vote. In Feeder, the per-feed Custom Tab opener loads this digest view directly from the article list. Recent votes guide the feed's selection stages, with source, topic, coverage quality, and repetition treated as different signals.
 
 The feedback worker stores one private vote per article in Cloudflare D1. First-time browser access uses an access code. Votes and the selection profile assembled from them stay out of the GitHub Pages output.
 
