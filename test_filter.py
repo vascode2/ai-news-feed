@@ -35,9 +35,10 @@ class FeedTests(unittest.TestCase):
                 script_prefix = "../" if "/" in page else ""
                 self.assertIn(like, html)
                 self.assertIn(dislike, html)
-                self.assertIn(f'aria-controls="feedback-{id_}"', html)
-                self.assertIn(f'id="feedback-{id_}" hidden', html)
-                self.assertIn(f'src="{script_prefix}feedback-inline.js"', html)
+                self.assertIn('aria-controls="feedback-menu"', html)
+                self.assertIn('<dialog id="feedback-menu"', html)
+                self.assertIn('aria-label="기사 피드백 더보기"', html)
+                self.assertIn(f'src="{script_prefix}feedback-menu.js"', html)
             catalogue = json.loads((Path(tmp) / "feedback-articles.json").read_text())
             self.assertEqual(catalogue[id_]["publisher"], "example.com")
 

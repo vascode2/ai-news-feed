@@ -547,11 +547,19 @@ CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;m
        ".card-main{display:block;color:inherit;text-decoration:none}"
        ".card h3{margin:0 0 6px;font-size:1.08rem;line-height:1.4}.card p{margin:0;color:#444}"
        ".feedback{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}"
-       ".feedback a{padding:8px 12px;border:1px solid currentColor;border-radius:8px;"
-       "font-size:.88rem;text-decoration:none}"
-       ".feedback a[aria-expanded=true]{background:#eef3fc}"
-       ".feedback-panel{flex:0 0 100%;min-width:0;padding:6px 0}"
-       ".feedback-panel iframe{display:block;width:100%;height:16rem;border:0}"
+       ".feedback a,.feedback-more{padding:8px 12px;border:1px solid currentColor;border-radius:8px;"
+       "font:inherit;font-size:.88rem;text-decoration:none}"
+       ".feedback-more{margin-inline-start:auto;background:transparent;color:inherit;cursor:pointer}"
+       ".feedback-sheet{position:fixed;inset:auto 0 0;margin:0 auto max(8px,env(safe-area-inset-bottom));"
+       "box-sizing:border-box;width:min(36rem,calc(100% - 16px));max-width:none;max-height:82dvh;overflow:auto;"
+       "padding:16px 18px;border:1px solid #dce3ea;border-radius:16px;background:#fff;color:#222}"
+       ".feedback-sheet::backdrop{background:#0c14296b}"
+       ".feedback-sheet header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}"
+       ".feedback-sheet h2{font-size:1.13rem;color:inherit;margin:0}"
+       ".feedback-sheet button{font:inherit;cursor:pointer;border:1px solid #9caab8;border-radius:8px;"
+       "padding:8px 12px;color:inherit;background:transparent}"
+       ".feedback-direction button{display:block;width:100%;text-align:start;margin:8px 0}"
+       ".feedback-sheet iframe{display:block;width:100%;height:17rem;max-height:62dvh;border:0}"
        ".meta{font-size:.82rem;color:#888;margin-top:6px}"
        ".orig{display:block;padding:12px 14px;margin:0 0 18px;background:#eef3fc;border-radius:10px;"
        "font-weight:600;word-break:break-all}.sum{padding:12px 14px;border-left:3px solid #1a5fd0;"
@@ -560,13 +568,24 @@ CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;m
        ".note{color:#888;font-size:.9rem}"
        "@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}"
        ".card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}"
-       ".feedback a[aria-expanded=true]{background:#1f2a3d}"
+       ".feedback-sheet{background:#20242b;color:#e2e7ee;border-color:#4a5260}"
        "article pre{background:#1e1e22}}")
+
+FEEDBACK_SHEET = ('<dialog id="feedback-menu" class="feedback-sheet" aria-labelledby="feedback-heading">'
+                  '<header><h2 id="feedback-heading">기사 피드백</h2><form method="dialog">'
+                  '<button aria-label="피드백 메뉴 닫기">닫기</button></form></header>'
+                  '<div class="feedback-direction" hidden>'
+                  '<button type="button" data-direction="up">👍 이런 기사 더 보기</button>'
+                  '<button type="button" data-direction="down">👎 이런 기사 덜 보기</button></div>'
+                  '<div class="feedback-picker"></div></dialog>')
+
+
 def page_html(title, body, asset_prefix=""):
-    script = (f'<script defer src="{asset_prefix}feedback-inline.js" '
+    script = (f'<script defer src="{asset_prefix}feedback-menu.js" '
               f'data-feedback-base="{html.escape(FEEDBACK_URL)}"></script>') if FEEDBACK_URL else ""
     return ("<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport "
-            f"content='width=device-width,initial-scale=1'><title>{title}</title><style>{CSS}</style>{script}{body}")
+            f"content='width=device-width,initial-scale=1'><title>{title}</title><style>{CSS}</style>"
+            f"{script}{body}{FEEDBACK_SHEET if FEEDBACK_URL else ''}")
 KIND_NOTE = {"summary": "원문 사이트가 자동 수집을 막아 본문을 가져오지 못했습니다. 위 링크에서 원문을 읽어 주세요.",
              "feed": "원문 사이트가 자동 수집을 막아 RSS에 포함된 본문을 표시합니다."}
 
@@ -578,17 +597,17 @@ def overview(i):
 def feedback_links(item, rss=False):
     if not FEEDBACK_URL:
         return ""
-    panel_id = f"feedback-{html.escape(item['id'])}"
     links = []
     for vote, label in (("up", "👍 좋아요"), ("down", "👎 싫어요")):
         query = urllib.parse.urlencode({"id": item["id"], "vote": vote})
         url = html.escape(f"{FEEDBACK_URL}/vote?{query}")
-        controls = "" if rss else f' aria-controls="{panel_id}" aria-expanded="false"'
+        controls = "" if rss else ' aria-controls="feedback-menu" aria-haspopup="dialog"'
         links.append(f'<a href="{url}"{controls}>{label}</a>')
     if rss:
         return "<p>" + " · ".join(links) + "</p>"
     return ('<div class="feedback" role="group" aria-label="기사 피드백">' + " ".join(links)
-            + f'<div class="feedback-panel" id="{panel_id}" hidden></div></div>')
+            + '<button class="feedback-more" type="button" aria-label="기사 피드백 더보기" '
+            + 'aria-controls="feedback-menu" aria-haspopup="dialog" hidden>⋯</button></div>')
 
 
 def write_outputs(digests):
