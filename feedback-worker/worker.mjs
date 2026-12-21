@@ -219,9 +219,9 @@ async function handleRequest(request, env) {
   if (!embedded && vote === null && request.method === "GET") {
     return render(`<h1>기사 피드백</h1><nav class="direction-links" aria-label="기사 피드백">
       <a href="${escapeHtml(votePath(id, "up"))}" aria-label="이런 기사 더 보기" title="이런 기사 더 보기">
-        <span aria-hidden="true">+</span></a>
+        <span aria-hidden="true">👍</span></a>
       <a href="${escapeHtml(votePath(id, "down"))}" aria-label="이런 기사 덜 보기" title="이런 기사 덜 보기">
-        <span aria-hidden="true">−</span></a></nav>`);
+        <span aria-hidden="true">👎</span></a></nav>`);
   }
   if (!Object.hasOwn(reasons, vote)) {
     return render("<h1>잘못된 피드백 링크입니다.</h1>", 400);
