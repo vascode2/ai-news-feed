@@ -41,6 +41,7 @@ class FeedTests(unittest.TestCase):
             request = fetch.call_args.args[0]
             self.assertEqual(request.full_url, "https://feedback.example.com/export")
             self.assertEqual(request.get_header("Authorization"), "Bearer test-token")
+            self.assertEqual(request.get_header("User-agent"), "ai-news-feed/1.0")
             self.assertTrue(profile.startswith("Base preferences"))
             self.assertIn('"reason": "source"', profile)
             self.assertIn('"publisher": "example.com"', profile)

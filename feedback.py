@@ -17,7 +17,7 @@ def selection_profile(profile, endpoint, token):
     if not endpoint or not token:
         return profile
 
-    request = urllib.request.Request(endpoint + "/export")
+    request = urllib.request.Request(endpoint + "/export", headers={"User-Agent": "ai-news-feed/1.0"})
     request.add_unredirected_header("Authorization", "Bearer " + token)
     try:
         with urllib.request.urlopen(request, timeout=10) as response:
