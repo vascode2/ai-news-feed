@@ -1,1 +1,26 @@
-{}
+{
+ "a1a890e0b687450f": {
+  "id": "a1a890e0b687450f",
+  "source": "Hugging Face",
+  "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+  "summary": "",
+  "link": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+  "ts": 1797876759,
+  "score": 7,
+  "title_ko": "DFlash2 드래퍼로 노트북·휴대폰에서 LFM3 최대 4.5배 빨라져",
+  "why": "온디바이스 AI 추론 최적화 기술로 실용성이 있다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "0709c648c56e5159": {
+  "id": "0709c648c56e5159",
+  "source": "TechCrunch AI",
+  "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+  "summary": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
+  "link": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+  "ts": 1797876335,
+  "score": 6,
+  "title_ko": "OpenAI, 미공개 모델 GPT-Ada 테스트 파트너 모집",
+  "why": "신규 모델 소식이지만 정보가 적어 깊이가 부족하다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ }
+}
