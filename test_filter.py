@@ -24,21 +24,22 @@ class FeedTests(unittest.TestCase):
                 news, PUB=tmp, FEEDBACK_URL="https://feedback.example.com"):
             news.write_outputs({"2026-12-19": {"picks": [article], "ts": news.NOW}})
             content = ET.parse(Path(tmp) / "feed.xml").findtext("channel/item/{*}encoded")
-            like = f"https://feedback.example.com/vote?id={id_}&amp;vote=up"
-            dislike = f"https://feedback.example.com/vote?id={id_}&amp;vote=down"
-            self.assertIn(like, content)
-            self.assertIn(dislike, content)
+            menu = f"https://feedback.example.com/vote?id={id_}"
+            self.assertIn(f'href="{menu}"', content)
+            self.assertIn('>⋯</a></h3>', content)
+            self.assertNotIn("&amp;vote=", content)
             self.assertNotIn("aria-controls", content)
             web_pages = ("index.html", "d/2026-12-19.html", f"a/{id_}.html")
             for page in web_pages:
                 html = (Path(tmp) / page).read_text()
                 script_prefix = "../" if "/" in page else ""
-                self.assertIn(like, html)
-                self.assertIn(dislike, html)
+                self.assertEqual(html.count(f'href="{menu}"'), 1)
+                self.assertNotIn("👍 좋아요", html)
+                self.assertNotIn("👎 싫어요", html)
                 self.assertIn('aria-controls="feedback-menu"', html)
                 self.assertIn('<dialog id="feedback-menu"', html)
                 self.assertIn('aria-label="기사 피드백 더보기"', html)
-                self.assertIn(f'src="{script_prefix}feedback-menu.js"', html)
+                self.assertIn(f'src="{script_prefix}feedback-menu.js?v=2"', html)
             catalogue = json.loads((Path(tmp) / "feedback-articles.json").read_text())
             self.assertEqual(catalogue[id_]["publisher"], "example.com")
 

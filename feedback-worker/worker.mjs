@@ -62,6 +62,7 @@ function page(content, status = 200, parentOrigin = "") {
       select,input{width:100%;margin:6px 0 14px;background:Canvas;color:CanvasText}
       button{cursor:pointer}button[value=save],button[value=unlock]{background:#1a5fd0;
       color:#fff;border-color:#1a5fd0}a{color:LinkText}nav{margin-top:24px}
+      .direction-links a{display:block;padding:10px 0}
       ${parentOrigin ? `body{padding:0}main{max-width:none;margin:0;padding:2px}main p{margin:4px 0 10px}
         main form{margin:0}.reason-list button{display:block;width:100%;text-align:start;margin:8px 0;
         border:1px solid transparent;border-bottom-color:GrayText;border-radius:4px;background:transparent;color:CanvasText}
@@ -149,7 +150,7 @@ function articleForm(render, env, url, id, vote, article, existing) {
     : status === "removed" && !existing ? "피드백을 취소했습니다."
     : existing ? `현재 피드백은 ‘${legacyVote}’입니다.` : "";
   const articleUrl = new URL(`a/${id}.html`, env.SITE_URL);
-  const heading = `<h1>${vote === "up" ? "👍 좋아요" : "👎 싫어요"}</h1>
+  const heading = `<h1>${vote === "up" ? "이런 기사 더 보기" : "이런 기사 덜 보기"}</h1>
     <p>${escapeHtml(article.title)}</p>
     <p class="source">${escapeHtml(article.publisher || article.source)}</p>`;
   const navigation = `<nav><a href="${escapeHtml(votePath(id, vote === "up" ? "down" : "up"))}">평가 바꾸기</a>
@@ -181,7 +182,15 @@ async function handleRequest(request, env) {
   const render = (content, status) => page(content, status, parentOrigin);
   const id = url.searchParams.get("id") || "";
   const vote = url.searchParams.get("vote");
-  if (!/^[a-f0-9]{16}$/.test(id) || !Object.hasOwn(reasons, vote)) {
+  if (!/^[a-f0-9]{16}$/.test(id)) {
+    return render("<h1>잘못된 피드백 링크입니다.</h1>", 400);
+  }
+  if (!embedded && vote === null && request.method === "GET") {
+    return render(`<h1>기사 피드백</h1><nav class="direction-links" aria-label="기사 피드백">
+      <a href="${escapeHtml(votePath(id, "up"))}">이런 기사 더 보기</a>
+      <a href="${escapeHtml(votePath(id, "down"))}">이런 기사 덜 보기</a></nav>`);
+  }
+  if (!Object.hasOwn(reasons, vote)) {
     return render("<h1>잘못된 피드백 링크입니다.</h1>", 400);
   }
   if (!env.VOTE_ACCESS_CODE || !env.VOTE_SESSION_TOKEN) {

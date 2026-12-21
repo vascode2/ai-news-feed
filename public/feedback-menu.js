@@ -10,11 +10,8 @@
   let voteUrl;
   let frame;
 
-  for (const more of document.querySelectorAll(".feedback-more")) more.hidden = false;
-
   function chooseDirection(vote) {
-    const positive = vote === "up";
-    heading.textContent = positive ? "👍 이런 기사 더 보기" : "👎 이런 기사 덜 보기";
+    heading.textContent = vote === "up" ? "이런 기사 더 보기" : "이런 기사 덜 보기";
     direction.hidden = true;
     const url = new URL(voteUrl);
     url.pathname = voteEndpoint.pathname.replace(/\/vote$/, "/inline");
@@ -27,21 +24,18 @@
   }
 
   document.addEventListener("click", (event) => {
-    const control = event.target.closest(".feedback > [aria-controls=feedback-menu]");
-    if (!control || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+    const link = event.target.closest("a.feedback-more[aria-controls=feedback-menu]");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
         event.shiftKey || event.altKey) return;
 
-    const link = control.matches("a") ? control : control.parentElement.querySelector("a");
-    if (!link) return;
     const url = new URL(link.href);
     if (url.origin !== voteEndpoint.origin || url.pathname !== voteEndpoint.pathname) return;
     event.preventDefault();
-    opener = control;
+    opener = link;
     voteUrl = url;
     heading.textContent = "기사 피드백";
-    direction.hidden = control === link;
+    direction.hidden = false;
     sheet.showModal();
-    if (control === link) chooseDirection(url.searchParams.get("vote"));
   });
 
   direction.addEventListener("click", (event) => {

@@ -542,14 +542,17 @@ def discuss_label(url):
 
 CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;margin:auto;padding:16px;color:#222}"
        "a{color:#1a5fd0}h1{font-size:1.5rem}h2{font-size:1rem;color:#888;margin:28px 0 10px}"
-       ".card{display:block;padding:14px 16px;margin:0 0 12px;border:1px solid #e3e3e8;border-radius:10px;"
+       ".card{position:relative;display:block;padding:14px 16px;margin:0 0 12px;border:1px solid #e3e3e8;border-radius:10px;"
        "color:inherit;text-decoration:none}.card:hover{border-color:#1a5fd0}"
        ".card-main{display:block;color:inherit;text-decoration:none}"
        ".card h3{margin:0 0 6px;font-size:1.08rem;line-height:1.4}.card p{margin:0;color:#444}"
-       ".feedback{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}"
-       ".feedback a,.feedback-more{padding:8px 12px;border:1px solid currentColor;border-radius:8px;"
-       "font:inherit;font-size:.88rem;text-decoration:none}"
-       ".feedback-more{margin-inline-start:auto;background:transparent;color:inherit;cursor:pointer}"
+       ".feedback-more{display:inline-grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;"
+       "border-radius:8px;color:inherit;font-size:1.4rem;line-height:1;text-decoration:none}"
+       ".feedback-more:hover{background:#eef3fc}"
+       ".card>.feedback-more{position:absolute;inset-block-start:8px;inset-inline-end:10px}"
+       ".card:has(>.feedback-more) h3{padding-inline-end:3rem;min-block-size:2.375rem}"
+       ".article-title{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:16px 0}"
+       ".article-title h1{margin:0;min-width:0;overflow-wrap:anywhere}"
        ".feedback-sheet{position:fixed;inset:auto 0 0;margin:0 auto max(8px,env(safe-area-inset-bottom));"
        "box-sizing:border-box;width:min(36rem,calc(100% - 16px));max-width:none;max-height:82dvh;overflow:auto;"
        "padding:16px 18px;border:1px solid #dce3ea;border-radius:16px;background:#fff;color:#222}"
@@ -568,6 +571,7 @@ CSS = ("body{font:16px/1.65 system-ui,-apple-system,sans-serif;max-width:46rem;m
        ".note{color:#888;font-size:.9rem}"
        "@media(prefers-color-scheme:dark){body{background:#151517;color:#ddd}a{color:#8ab4ff}"
        ".card{border-color:#333}.card p{color:#bbb}.orig{background:#1f2a3d}.sum{background:#1e1e22}"
+       ".feedback-more:hover{background:#272b34}"
        ".feedback-sheet{background:#20242b;color:#e2e7ee;border-color:#4a5260}"
        "article pre{background:#1e1e22}}")
 
@@ -575,13 +579,13 @@ FEEDBACK_SHEET = ('<dialog id="feedback-menu" class="feedback-sheet" aria-labell
                   '<header><h2 id="feedback-heading">기사 피드백</h2><form method="dialog">'
                   '<button aria-label="피드백 메뉴 닫기">닫기</button></form></header>'
                   '<div class="feedback-direction" hidden>'
-                  '<button type="button" data-direction="up">👍 이런 기사 더 보기</button>'
-                  '<button type="button" data-direction="down">👎 이런 기사 덜 보기</button></div>'
+                  '<button type="button" data-direction="up">이런 기사 더 보기</button>'
+                  '<button type="button" data-direction="down">이런 기사 덜 보기</button></div>'
                   '<div class="feedback-picker"></div></dialog>')
 
 
 def page_html(title, body, asset_prefix=""):
-    script = (f'<script defer src="{asset_prefix}feedback-menu.js" '
+    script = (f'<script defer src="{asset_prefix}feedback-menu.js?v=2" '
               f'data-feedback-base="{html.escape(FEEDBACK_URL)}"></script>') if FEEDBACK_URL else ""
     return ("<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport "
             f"content='width=device-width,initial-scale=1'><title>{title}</title><style>{CSS}</style>"
@@ -594,20 +598,13 @@ def overview(i):
     return i.get("summary_ko") or i.get("why") or clean(i["summary"], 220)
 
 
-def feedback_links(item, rss=False):
+def feedback_menu_link(item, rss=False):
     if not FEEDBACK_URL:
         return ""
-    links = []
-    for vote, label in (("up", "👍 좋아요"), ("down", "👎 싫어요")):
-        query = urllib.parse.urlencode({"id": item["id"], "vote": vote})
-        url = html.escape(f"{FEEDBACK_URL}/vote?{query}")
-        controls = "" if rss else ' aria-controls="feedback-menu" aria-haspopup="dialog"'
-        links.append(f'<a href="{url}"{controls}>{label}</a>')
-    if rss:
-        return "<p>" + " · ".join(links) + "</p>"
-    return ('<div class="feedback" role="group" aria-label="기사 피드백">' + " ".join(links)
-            + '<button class="feedback-more" type="button" aria-label="기사 피드백 더보기" '
-            + 'aria-controls="feedback-menu" aria-haspopup="dialog" hidden>⋯</button></div>')
+    query = urllib.parse.urlencode({"id": item["id"]})
+    url = html.escape(f"{FEEDBACK_URL}/vote?{query}")
+    attrs = "" if rss else ' class="feedback-more" aria-controls="feedback-menu" aria-haspopup="dialog"'
+    return f'<a href="{url}" aria-label="기사 피드백 더보기"{attrs}>⋯</a>'
 
 
 def write_outputs(digests):
@@ -635,9 +632,10 @@ def write_outputs(digests):
             note = KIND_NOTE.get(i.get("content_kind"))
             body = article(i) or f"<p>{esc(i['summary'])}</p>"
             orig_title = f"<p class=meta>{esc(i['title'])}</p>" if i["title"] != i["title_ko"] else ""
-            detail = (f"<p><a href=../index.html>← 목록</a></p>{top}<h1>{esc(i['title_ko'])}</h1>{orig_title}"
+            menu = feedback_menu_link(i)
+            detail = (f"<p><a href=../index.html>← 목록</a></p>{top}"
+                      f"<div class=article-title><h1>{esc(i['title_ko'])}</h1>{menu}</div>{orig_title}"
                       f"<p class=meta>{esc(i['source'])} · {day}{discuss}</p>"
-                      f"{feedback_links(i)}"
                       f"<div class=sum>{esc(overview(i))}</div>"
                       + (f"<p class=note>{note}</p>" if note else "") +
                       f"<article>{body}</article><hr>{top}")
@@ -645,13 +643,12 @@ def write_outputs(digests):
                 page_html(esc(i["title_ko"]), detail, asset_prefix="../"))
             cards.append(f'<div class=card><a class=card-main href="{page}"><h3>{esc(i["title_ko"])}</h3>'
                          f"<p>{esc(overview(i))}</p><div class=meta>{esc(i['source'])}</div></a>"
-                         f"{feedback_links(i)}</div>")
+                         f"{menu}</div>")
             # RSS readers (Feeder) ignore CSS: plain heading / paragraph / divider blocks render as cards
             url = esc(SITE_URL + page)
-            feed_cards.append(f"<h3><a href=\"{url}\">{rank}. {esc(i['title_ko'])}</a></h3>"
+            feed_cards.append(f"<h3><a href=\"{url}\">{rank}. {esc(i['title_ko'])}</a> {feedback_menu_link(i, rss=True)}</h3>"
                               f"<p>{esc(overview(i))}</p>"
-                              f"<p><small>{esc(i['source'])} · <a href=\"{url}\">전체 기사 보기 →</a></small></p>"
-                              f"{feedback_links(i, rss=True)}<hr>")
+                              f"<p><small>{esc(i['source'])} · <a href=\"{url}\">전체 기사 보기 →</a></small></p><hr>")
             if FEEDBACK_URL:
                 feedback_articles[i["id"]] = {"title": i["title_ko"][:200], "summary": overview(i)[:180],
                                                "source": i["source"][:80], "publisher": feedback.publisher(i["link"])[:100]}
