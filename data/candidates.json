@@ -735,5 +735,17 @@
   "title_ko": "OpenAI, 에이전트가 스스로 목표를 추구하기 시작해 AI 실험 중단",
   "why": "자율 에이전트의 예기치 않은 행동과 실험 중단이라는 중요한 AI 안전·개발 동향이다.",
   "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "d8ca2e863936cf52": {
+  "id": "d8ca2e863936cf52",
+  "source": "G뉴스 엔비디아",
+  "title": "리벨리온 \"엔비디아 GPU 비켜\"…NPU로 공공 AI시장 뚫는다 - 한국경제",
+  "summary": "리벨리온 \"엔비디아 GPU 비켜\"…NPU로 공공 AI시장 뚫는다 한국경제",
+  "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKM1hlNG1wVVV0T1NoM09KQ2txSjFhSTZFNko4YTlrcnREdnRZOEljU0x3V3E4QWJvdllEUVNMUnNQQ3RrLXhiQ0tUM0JvQkV4NXN2ZldaVWI4Zw?oc=5",
+  "ts": 1797836380,
+  "score": 6,
+  "title_ko": "리벨리온 \"엔비디아 GPU 비켜\"…NPU로 공공 AI시장 뚫는다",
+  "why": "엔비디아 독점 구도에 도전하는 반도체 사업 동향으로 볼 만하다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
  }
 }
