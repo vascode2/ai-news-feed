@@ -96,7 +96,7 @@ jobs:
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
             ready=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOCIAL_RUN/artifacts" \
-              --jq 'any(.artifacts[]; (.expired | not) and (.name | startswith("monid-trial-report-")))')
+              --jq 'any(.artifacts[]; (.expired | not) and (.name == "monid-preview-report" or (.name | startswith("monid-trial-report-"))))')
             if [[ "$ready" != true ]]; then
               echo 'No trial report was produced; no publication needed.'
               exit 0

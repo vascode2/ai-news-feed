@@ -14,7 +14,10 @@ from urllib.parse import urlsplit
 from social_report import PLATFORMS, TRIAL_TZ
 
 NEWS_NAV = '<p class=meta><a href=feed.xml>RSS</a></p>'
-SOCIAL_NAV = '<p class=meta><a href=feed.xml>RSS</a> · <a href=social.html>소셜 비교 결과</a></p>'
+SOCIAL_NAV = (NEWS_NAV + '<p><a href="social.html" class="social-compare" style="display:inline-flex;'
+              'align-items:center;min-height:3.5rem;padding:0 1.25rem;border-radius:.65rem;'
+              'background:#1752ae;color:#fff;font-size:1.125rem;font-weight:700;text-decoration:none">'
+              '소셜 비교 결과 <span aria-hidden="true">&nbsp;→</span></a></p>')
 PERMALINKS = {
     'X': ('x.com', r'/i/status/[0-9]+'),
     'Threads': ('www.threads.com', r'/t/[A-Za-z0-9_-]+'),
@@ -46,7 +49,7 @@ def public_link(pick):
     return ''
 
 
-def day_section(report):
+def day_section(report, preview=False):
     day = escape(report['date'])
     baseline = escape(report['baseline_latest_date'] or '확인 불가')
     status = report['editorial_status']
@@ -60,8 +63,11 @@ def day_section(report):
         else:
             detail = '수집 실패' if source['failed'] else '수집하지 않음'
         counts.append(f'<dt>{platform}</dt><dd>{detail}</dd>')
-    header = (f'<h2><time datetime="{day}">{day}</time></h2><dl>{"".join(counts)}</dl>'
-              f'<p>기존 피드 최신 날짜: {baseline} · 같은 링크 {int(report["baseline_overlap"])}건</p>')
+    label = '테스트 비교 · ' if preview else ''
+    header = (f'<h2>{label}<time datetime="{day}">{day}</time></h2>'
+              + ('<p>정식 7일 집계에는 포함되지 않아요.</p>' if preview else '')
+              + f'<dl>{"".join(counts)}</dl><p><a href="./">기존 뉴스 보기</a> · 최신 날짜: {baseline} · '
+              f'같은 링크 {int(report["baseline_overlap"])}건</p>')
     cards = []
     for pick in report['picks']:
         link = public_link(pick)
@@ -80,7 +86,7 @@ def day_section(report):
     return f'<article>{header}{body}</article>'
 
 
-def page(reports, start, today, unavailable=False):
+def page(reports, start, today, unavailable=False, preview_html=''):
     title = '소셜 비교 결과'
     header = ('<nav aria-label="뉴스 탐색"><a href="./">← AI 추천 뉴스</a></nav>'
               f'<main><h1>{title}</h1><p>X·Threads·Reddit의 최근 24시간 글에서 기존 뉴스에 없던 읽을거리를 골라요.</p>')
@@ -100,11 +106,31 @@ def page(reports, start, today, unavailable=False):
     elif start and today >= start + timedelta(days=7):
         body = '<p>비교 기간이 끝났고, 현재 볼 수 있는 보고서가 없어요.</p>'
     else:
-        body = '<p>아직 공개할 비교 결과가 없어요.</p>'
+        body = '<p>아직 정식 비교 결과가 없어요.</p>'
+    body = body + preview_html if reports else preview_html + body
     return ('<!doctype html>\n<html lang="ko"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title} | AI 추천 뉴스</title><style>{CSS}</style></head><body>'
             f'{header}{body}</main></body></html>\n')
+
+
+def fetch_report(repo, name, event_filter):
+    run = subprocess.check_output([
+        'gh', 'api', '--method', 'GET', f'repos/{repo}/actions/artifacts', '-f', f'name={name}',
+        '--jq', '[.artifacts[] | select((.expired | not) and .workflow_run.head_branch == "main"'
+        ' and .workflow_run.head_repository_id == .workflow_run.repository_id)]'
+        ' | max_by(.created_at) | .workflow_run.id // empty',
+    ], text=True).strip()
+    if not run:
+        return None
+    workflow = subprocess.check_output([
+        'gh', 'api', f'repos/{repo}/actions/runs/{run}', '--jq', f'select({event_filter}) | .path',
+    ], text=True).strip()
+    if workflow != '.github/workflows/social-trial.yml':
+        raise ValueError(f'Unexpected workflow for {name}')
+    with TemporaryDirectory() as tmp:
+        subprocess.run(['gh', 'run', 'download', run, '--repo', repo, '--name', name, '--dir', tmp], check=True)
+        return json.loads((Path(tmp) / 'report.json').read_text(encoding='utf-8'))
 
 
 def fetch_reports(repo, start, today):
@@ -114,46 +140,43 @@ def fetch_reports(repo, start, today):
     for offset in range(min(6, (today - start).days), -1, -1):
         day = start + timedelta(days=offset)
         name = f'monid-trial-report-{day}'
-        run = subprocess.check_output([
-            'gh', 'api', '--method', 'GET', f'repos/{repo}/actions/artifacts', '-f', f'name={name}',
-            '--jq', '[.artifacts[] | select((.expired | not) and .workflow_run.head_branch == "main"'
-            ' and .workflow_run.head_repository_id == .workflow_run.repository_id)]'
-            ' | first | .workflow_run.id // empty',
-        ], text=True).strip()
-        if not run:
+        report = fetch_report(repo, name, '.event == "schedule" or .event == "workflow_dispatch"')
+        if report is None:
             continue
-        workflow = subprocess.check_output([
-            'gh', 'api', f'repos/{repo}/actions/runs/{run}', '--jq',
-            'select(.event == "schedule" or .event == "workflow_dispatch") | .path',
-        ], text=True).strip()
-        if workflow != '.github/workflows/social-trial.yml':
-            raise ValueError(f'Unexpected workflow for {name}')
-        with TemporaryDirectory() as tmp:
-            subprocess.run(['gh', 'run', 'download', run, '--repo', repo, '--name', name, '--dir', tmp], check=True)
-            report = json.loads((Path(tmp) / 'report.json').read_text(encoding='utf-8'))
         if report['date'] != str(day):
             raise ValueError(f'Date mismatch in {name}')
         reports.append(report)
     return reports
 
 
+REPORT_ERRORS = (subprocess.CalledProcessError, OSError, ValueError, KeyError, TypeError)
+
+
 def prepare_page(repo, start_value, today):
+    preview_html = ''
+    try:
+        result = fetch_report(repo, 'monid-preview-report', '.event == "workflow_dispatch"')
+        if result and date.fromisoformat(result['date']) <= today:
+            preview_html = day_section(result, preview=True)
+    except REPORT_ERRORS as error:
+        print(f'::warning::Social preview unavailable ({type(error).__name__})', file=sys.stderr)
     start = None
     try:
         start = date.fromisoformat(start_value) if start_value else None
-        return page(fetch_reports(repo, start, today), start, today)
-    except (subprocess.CalledProcessError, OSError, ValueError, KeyError, TypeError) as error:
+        return page(fetch_reports(repo, start, today), start, today, preview_html=preview_html)
+    except REPORT_ERRORS as error:
         print(f'::warning::Social comparison unavailable ({type(error).__name__})', file=sys.stderr)
-        return page([], start, today, unavailable=True)
+        return page([], start, today, unavailable=True, preview_html=preview_html)
 
 
 def publish(public, comparison):
     index = public / 'index.html'
     news = index.read_text(encoding='utf-8')
-    if SOCIAL_NAV not in news and NEWS_NAV not in news:
-        raise ValueError('Could not find the news navigation')
+    if SOCIAL_NAV not in news:
+        if NEWS_NAV not in news:
+            raise ValueError('Could not find the news navigation')
+        index.write_text(news.replace(NEWS_NAV, SOCIAL_NAV, 1), encoding='utf-8')
     (public / 'social.html').write_text(comparison, encoding='utf-8')
-    index.write_text(news.replace(NEWS_NAV, SOCIAL_NAV, 1), encoding='utf-8')
 
 
 def main():

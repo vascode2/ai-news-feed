@@ -6,10 +6,11 @@ on:
       timezone: "America/New_York"
   workflow_dispatch:
     inputs:
-      verify_only:
-        description: "Check a small X and Threads sample and the editor without starting the trial"
-        type: boolean
-        default: false
+      mode:
+        description: "Run the trial, publish a separate preview, or check the connections"
+        type: choice
+        options: [trial, preview, verification]
+        default: trial
 
 permissions:
   actions: read
@@ -21,12 +22,12 @@ concurrency:
 
 jobs:
   compare:
-    if: ${{ github.ref == 'refs/heads/main' && (inputs.verify_only || vars.MONID_TRIAL_START != '') }}
+    if: ${{ github.ref == 'refs/heads/main' && (inputs.mode == 'preview' || inputs.mode == 'verification' || vars.MONID_TRIAL_START != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       TRIAL_START: ${{ vars.MONID_TRIAL_START }}
-      VERIFY_ONLY: ${{ inputs.verify_only && '1' || '0' }}
+      MODE: ${{ inputs.mode || 'trial' }}
     steps:
       - name: Check trial window and previous attempt
         id: window
@@ -40,7 +41,7 @@ jobs:
           from zoneinfo import ZoneInfo
 
           today = datetime.now(ZoneInfo('America/New_York')).date()
-          if os.environ['VERIFY_ONLY'] == '1':
+          if os.environ['MODE'] in {'preview', 'verification'}:
               print(today)
           else:
               start = date.fromisoformat(os.environ['TRIAL_START'])
@@ -53,21 +54,20 @@ jobs:
             exit 0
           fi
           read -r day prior_days <<< "$dates"
-          mode=trial
-          if [[ "$VERIFY_ONLY" == 1 ]]; then
-            mode=verification
-          fi
-          attempt="monid-$mode-attempt-$day"
-          if [[ "$mode" == verification ]]; then
+          attempt="monid-$MODE-attempt-$day"
+          report="monid-$MODE-report-$day"
+          if [[ "$MODE" == verification ]]; then
             attempt="$attempt-${GITHUB_SHA:0:12}"
+          elif [[ "$MODE" == preview ]]; then
+            report="monid-preview-report"
           fi
           count=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name="$attempt" --jq '.total_count')
           if [[ "$count" != 0 ]]; then
             echo 'A collection was already attempted today; no Monid requests.'
             exit 0
           fi
-          printf 'day=%s\nattempt=%s\nprior_days=%s\nreport=monid-%s-report-%s\n' \
-            "$day" "$attempt" "$prior_days" "$mode" "$day" >> "$GITHUB_OUTPUT"
+          printf 'day=%s\nattempt=%s\nprior_days=%s\nreport=%s\n' \
+            "$day" "$attempt" "$prior_days" "$report" >> "$GITHUB_OUTPUT"
           mkdir -p "$RUNNER_TEMP/monid-trial-history"
           printf '%s\n' "$day" > "$RUNNER_TEMP/monid-trial-attempt.txt"
       - uses: actions/checkout@v4
@@ -118,7 +118,7 @@ jobs:
           MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
         run: |
           flags=()
-          if [[ "$VERIFY_ONLY" == 1 ]]; then
+          if [[ "$MODE" == verification ]]; then
             flags=(--verify)
           fi
           python social_sources.py "$RUNNER_TEMP/monid-trial-input.json" "${flags[@]}"
@@ -130,7 +130,7 @@ jobs:
         run: |
           set -e
           flags=()
-          if [[ "$VERIFY_ONLY" == 1 ]]; then
+          if [[ "$MODE" == verification ]]; then
             flags=(--verify)
           fi
           status=0
