@@ -16,6 +16,12 @@ LLM-filtered AI / tech news, delivered as one RSS feed with a daily morning dige
 - output: `index.html` = one-column cards (title + summary) → `a/<id>.html` = original link at the top, summary, full article. RSS has one item per day (`d/<day>.html`) whose content is the day's cards (title + summary, plain HTML so readers like Feeder render it); each card links to the article page
 - `.github/workflows/feed.yml` — schedule + GitHub Pages deploy
 
+## Seven-day social comparison
+
+The **Social feed trial** in GitHub Actions compares a daily sample of public X, Threads and Reddit posts from the past 24 hours with the existing digest. It reports up to three discoveries that add something the digest missed. Each run summary shows coverage, overlap and the running total. Nothing is added to the RSS feed or website, and the saved reports contain links and short summaries, not the original posts.
+
+Set the `MONID_API_KEY` Actions secret and set `MONID_TRIAL_START` to the first trial date (`YYYY-MM-DD`, New York time). Run the workflow manually to start the first day immediately, or let it start on schedule. It attempts collection at most once per day for seven calendar days and never tops up Monid. Failed or partial days are reported instead of being treated as days with nothing to read. Reports are retained for 14 days.
+
 ## Article feedback
 
 When configured, the ⋯ menu beside each article title offers more or fewer articles like it. Choosing less immediately hides that article in the current browser. Signed-in readers can then add an optional reason to the recorded vote, and first-time voters can use the access code prompt. Use the menu to change or remove a vote. In Feeder, the per-feed Custom Tab opener loads this digest view directly from the article list. Recent votes guide the feed's selection stages, with source, topic, coverage quality, and repetition treated as different signals.

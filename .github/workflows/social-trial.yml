@@ -1,0 +1,128 @@
+name: Social feed trial
+
+on:
+  schedule:
+    - cron: "45 6 * * *"
+      timezone: "America/New_York"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: social-feed-trial
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    if: ${{ vars.MONID_TRIAL_START != '' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TRIAL_START: ${{ vars.MONID_TRIAL_START }}
+    steps:
+      - name: Check trial window and previous attempt
+        id: window
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dates=$(python3 - <<'PY'
+          import os
+          from datetime import date, datetime, timedelta
+          from zoneinfo import ZoneInfo
+
+          start = date.fromisoformat(os.environ['TRIAL_START'])
+          today = datetime.now(ZoneInfo('America/New_York')).date()
+          if 0 <= (today - start).days < 7:
+              print(today, *(start + timedelta(days=i) for i in range((today - start).days)))
+          PY
+          )
+          if [[ -z "$dates" ]]; then
+            echo 'Outside the seven-day trial; no Monid requests.'
+            exit 0
+          fi
+          read -r day prior_days <<< "$dates"
+          attempt="monid-trial-attempt-$day"
+          count=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name="$attempt" --jq '.total_count')
+          if [[ "$count" != 0 ]]; then
+            echo 'A collection was already attempted today; no Monid requests.'
+            exit 0
+          fi
+          printf 'day=%s\nattempt=%s\nprior_days=%s\n' "$day" "$attempt" "$prior_days" >> "$GITHUB_OUTPUT"
+          mkdir -p "$RUNNER_TEMP/monid-trial-history"
+          printf '%s\n' "$day" > "$RUNNER_TEMP/monid-trial-attempt.txt"
+      - uses: actions/checkout@v4
+        if: steps.window.outputs.day != ''
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        if: steps.window.outputs.day != ''
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        if: steps.window.outputs.day != ''
+        with:
+          node-version: "22"
+      - name: Install editorial dependencies
+        if: steps.window.outputs.day != ''
+        run: |
+          pip install feedparser==6.0.11
+          npm install -g @github/copilot
+      - name: Recover previous comparison reports
+        if: steps.window.outputs.day != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR_DAYS: ${{ steps.window.outputs.prior_days }}
+        run: |
+          set -euo pipefail
+          for day in $PRIOR_DAYS; do
+            name="monid-trial-report-$day"
+            run=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name="$name" \
+              --jq '.artifacts | map(select(.expired | not)) | first | .workflow_run.id // empty')
+            if [[ -n "$run" ]]; then
+              gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "$name" \
+                --dir "$RUNNER_TEMP/monid-trial-history/$day"
+            fi
+          done
+      - name: Check that Monid is configured
+        if: steps.window.outputs.day != ''
+        env:
+          MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
+        run: |
+          if [[ -z "$MONID_API_KEY" ]]; then
+            echo 'Add the MONID_API_KEY Actions secret before running the trial.'
+            exit 1
+          fi
+      # Record before collection so a retry on the same day cannot repeat paid calls.
+      - name: Record today's collection attempt
+        if: steps.window.outputs.day != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.window.outputs.attempt }}
+          path: ${{ runner.temp }}/monid-trial-attempt.txt
+          retention-days: 14
+          if-no-files-found: error
+      - name: Collect public posts from the past 24 hours
+        if: steps.window.outputs.day != ''
+        env:
+          MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
+        run: python social_sources.py "$RUNNER_TEMP/monid-trial-input.json"
+      - name: Compare social discoveries with the existing digest
+        if: steps.window.outputs.day != ''
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          PROVIDERS: copilot
+        run: |
+          set -euo pipefail
+          python social_report.py "$RUNNER_TEMP/monid-trial-input.json" "$RUNNER_TEMP/monid-trial-history" "$RUNNER_TEMP/monid-trial-report"
+          cat "$RUNNER_TEMP/monid-trial-report/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep only the public-link comparison report
+        if: steps.window.outputs.day != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: monid-trial-report-${{ steps.window.outputs.day }}
+          path: ${{ runner.temp }}/monid-trial-report/
+          retention-days: 14
+          if-no-files-found: error
