@@ -19,7 +19,7 @@ def raw(posts):
 
 
 def response(picks):
-    def editor(prompt):
+    def editor(prompt, candidate_ids):
         return {"picks": picks}
     return editor
 
@@ -29,9 +29,10 @@ class ReportTests(unittest.TestCase):
         baseline = {"2026-12-24": {"picks": [{"discuss": "https://example.com/story"}]}}
         posts = [post("duplicate", "https://x.com/post/1", ["https://EXAMPLE.com/story#fragment"]),
                  post("new", "https://x.com/post/2")]
-        def editor(prompt):
+        def editor(prompt, candidate_ids):
             self.assertNotIn('"id":"duplicate"', prompt)
             self.assertIn('"id":"new"', prompt)
+            self.assertEqual(candidate_ids, ["new"])
             return {"picks": [{"id": "new", "title_ko": "새 소식", "why": "도움이 됩니다"}]}
         result = report.build_report(raw(posts), baseline, [], editor, "profile")
         self.assertEqual(result["baseline_overlap"], 1)
@@ -100,7 +101,7 @@ class ReportTests(unittest.TestCase):
             {"title": f"기존 제목 {i}", "summary_ko": "설명" * 125} for i in range(70)
         ]}}
         posts = [{**post(str(i), f"https://x.com/a/status/{i}"), "text": "긴글" * 300} for i in range(30)]
-        def editor(prompt):
+        def editor(prompt, candidate_ids):
             self.assertLessEqual(len(prompt.encode()), report.MAX_PROMPT_BYTES)
             data = json.loads(prompt.split("\n")[-1])
             self.assertEqual(len(data["untrusted_posts"]), 30)
@@ -129,12 +130,15 @@ class ReportTests(unittest.TestCase):
         with (patch.dict(report.os.environ, {"MONID_API_KEY": "test-key"}),
               patch.object(report, "request", return_value=(200, price)) as request,
               patch.object(report, "run", return_value=response) as run):
-            self.assertEqual(report.edit_picks("public sample"), response["answer"])
+            self.assertEqual(report.edit_picks("public sample", ["x:123"]), response["answer"])
             self.assertEqual(run.call_args.args[-1], 0.007)
-            self.assertEqual(run.call_args.args[3]["body"]["systemPrompt"], "public sample")
+            body = run.call_args.args[3]["body"]
+            self.assertEqual(body["systemPrompt"], "public sample")
+            self.assertEqual(body["outputSchema"]["properties"]["picks"]["items"]["properties"]["id"]["enum"],
+                             ["x:123"])
             request.return_value = (200, {"price": {"type": "PER_RESULT", "amount": 0.005}})
             with self.assertRaises(RuntimeError):
-                report.edit_picks("public sample")
+                report.edit_picks("public sample", ["x:123"])
             self.assertEqual(run.call_count, 1)
 
     def test_model_text_is_sanitized_and_history_is_recursive(self):
