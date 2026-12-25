@@ -640,5 +640,55 @@
     "article_of": "https://earendil.com/posts/pi-roam/"
    }
   ]
+ },
+ "2026-12-25": {
+  "ts": 1798242770.7782636,
+  "picks": [
+   {
+    "id": "040f1bb8b39b6eda",
+    "content_kind": "social",
+    "source": "소셜 · Threads",
+    "link": "https://www.threads.com/t/DhWwOmymRFv",
+    "ts": 1798167325.0,
+    "title": "내부 링크 자동화로 SEO 효율 높이기",
+    "title_ko": "내부 링크 자동화로 SEO 효율 높이기",
+    "summary": "Google Search Console 데이터를 활용해 SEO에 최적화된 내부 링크를 자동으로 제안받고 검토 후 적용하는 실무 워크플로우를 다룸",
+    "summary_ko": "Google Search Console 데이터를 활용해 SEO에 최적화된 내부 링크를 자동으로 제안받고 검토 후 적용하는 실무 워크플로우를 다룸",
+    "by": "Monid",
+    "link_keys": []
+   },
+   {
+    "id": "80bd368201bb366a",
+    "content_kind": "social",
+    "source": "소셜 · X",
+    "link": "https://x.com/i/status/2136522387114127604",
+    "ts": 1798221606.0,
+    "title": "AI 코딩 에이전트 제어 워크플로우 강화",
+    "title_ko": "AI 코딩 에이전트 제어 워크플로우 강화",
+    "summary": "Claude Code, Cursor 등 코딩 에이전트가 사용자의 승인 없이 작업을 진행하지 않도록 게이트웨이를 추가하는 실용적인 개발 환경 구축 도구 사례임",
+    "summary_ko": "Claude Code, Cursor 등 코딩 에이전트가 사용자의 승인 없이 작업을 진행하지 않도록 게이트웨이를 추가하는 실용적인 개발 환경 구축 도구 사례임",
+    "by": "Monid",
+    "link_keys": [
+     "294325bc9703829884ebc59618878c96735930b465992ed9baf94522629b4ea2",
+     "326773e28ed4608aac463a756559fa1eed8dd4b2fdd614be18b5dfb55c21af07"
+    ]
+   },
+   {
+    "id": "dfd810507da2fa66",
+    "content_kind": "social",
+    "source": "소셜 · Reddit",
+    "link": "https://www.reddit.com/comments/1ytk2qy/",
+    "ts": 1798233514.0,
+    "title": "경쟁사 고객 리뷰 분석을 통한 제품 기획 워크플로우",
+    "title_ko": "경쟁사 고객 리뷰 분석을 통한 제품 기획 워크플로우",
+    "summary": "경쟁사 리뷰와 포럼 의견을 분석하여 고객 불만 테마를 도출하고, 이를 바탕으로 차별화된 제품 전략을 수립하는 구체적인 연구 방법론을 제시함",
+    "summary_ko": "경쟁사 리뷰와 포럼 의견을 분석하여 고객 불만 테마를 도출하고, 이를 바탕으로 차별화된 제품 전략을 수립하는 구체적인 연구 방법론을 제시함",
+    "by": "Monid",
+    "link_keys": [
+     "b7081bfea893615f90057f86f36409b9828318975840da6a229db77b42f84d0f"
+    ]
+   }
+  ],
+  "brief": ""
  }
 }
