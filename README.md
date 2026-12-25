@@ -18,9 +18,9 @@ LLM-filtered AI / tech news, delivered as one RSS feed with a daily morning dige
 
 ## Seven-day social comparison
 
-The **Social feed trial** in GitHub Actions compares a daily sample of public X, Threads and Reddit posts from the past 24 hours with the existing digest. It reports up to three discoveries that add something the digest missed. Each run summary shows coverage, overlap and the running total. Nothing is added to the RSS feed or website, and the saved reports contain links and short summaries, not the original posts.
+The **Social feed trial** in GitHub Actions compares a daily sample of public X, Threads and Reddit posts from the past 24 hours with the existing digest. It reports up to three discoveries that add something the digest missed. Open **소셜 비교 결과** from the news homepage to see daily coverage, recommendations, original post links, and the running total. Existing news and RSS items stay unchanged. The comparison page only shows public links and short summaries, not the original post text.
 
-Set the `MONID_API_KEY` Actions secret and set `MONID_TRIAL_START` to the first trial date (`YYYY-MM-DD`, New York time). Run the workflow manually to start the first day immediately, or let it start on schedule. The optional connection check uses a small billable X and Threads sample and one editorial call without counting as a trial day. The trial attempts collection at most once per day for seven calendar days and never tops up Monid. Failed or partial days are reported instead of being treated as days with nothing to read. Reports are retained for 14 days.
+Set the `MONID_API_KEY` Actions secret and set `MONID_TRIAL_START` to the first trial date (`YYYY-MM-DD`, New York time). Run the workflow manually to start the first day immediately, or let it start on schedule. The optional connection check uses a small billable X and Threads sample and one editorial call without counting as a trial day. The trial attempts collection at most once per day for seven calendar days and never tops up Monid. Failed or partial days are reported instead of being treated as days with nothing to read. Daily reports are retained for 14 days and appear on the website while they are available. The news workflow's `publish_only` option refreshes the website without collecting or scoring anything.
 
 ## Article feedback
 

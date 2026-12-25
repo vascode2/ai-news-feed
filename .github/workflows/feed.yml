@@ -6,25 +6,34 @@ on:
     - cron: "0 1,16,21 * * *"
     - cron: "0 6 * * *"
       timezone: "America/New_York"
+  workflow_run:
+    workflows: ["Social feed trial"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       force_digest:
         description: "Build today's digest now"
         type: boolean
         default: false
+      publish_only:
+        description: "Publish the saved news and comparison without collecting or scoring"
+        type: boolean
+        default: false
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: ai-news
+  queue: max
   cancel-in-progress: false
 
 jobs:
   build:
+    if: ${{ github.event_name != 'workflow_run' && !inputs.publish_only }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -54,14 +63,61 @@ jobs:
           git add data public
           git commit -m "update feed" || echo "no changes"
           git push
+
+  publish:
+    needs: build
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' &&
+          (needs.build.result == 'success' ||
+           (needs.build.result == 'skipped' &&
+            (inputs.publish_only || github.event.workflow_run.conclusion == 'success'))) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+    outputs:
+      ready: ${{ steps.site.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Add the saved social comparison to the website
+        id: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIAL_START: ${{ vars.MONID_TRIAL_START }}
+          SOCIAL_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            ready=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOCIAL_RUN/artifacts" \
+              --jq 'any(.artifacts[]; (.expired | not) and (.name | startswith("monid-trial-report-")))')
+            if [[ "$ready" != true ]]; then
+              echo 'No trial report was produced; no publication needed.'
+              exit 0
+            fi
+          fi
+          python social_page.py public
+          echo 'ready=1' >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v5
+        if: steps.site.outputs.ready == '1'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.site.outputs.ready == '1'
         with:
           path: public
 
   deploy:
-    needs: build
+    needs: publish
+    if: ${{ !cancelled() && needs.publish.result == 'success' && needs.publish.outputs.ready == '1' }}
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
