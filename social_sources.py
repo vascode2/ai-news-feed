@@ -24,10 +24,12 @@ X_QUERIES = [
     "(\"open source LLM\" OR \"local AI\" OR \"로컬 AI\")",
     "(\"AI workflow\" OR \"AI video\" OR \"AI 활용\")",
 ]
-THREADS_QUERIES = ["AI coding", "AI agents", "local LLM", "AI workflow", "AI 활용"]
+THREADS_QUERIES = ["AI coding", "AI workflow", "AI 활용"]
+THREADS_CREATORS = ["qjc.ai", "steady__study.dev", "ibexdream.ai"]
+THREADS_TIMELINE = ("scrapecreators", "/threads/user-posts", 0.003)
 SOURCES = {
     "X": ("anyapi", "/twitter.search", 0.001),
-    "Threads": ("tikhub", "/api/v1/threads/web/search_recent", 0.003),
+    "Threads": ("tikhub", "/api/v1/threads/web/search_recent_v2", 0.005),
     "Reddit": ("sft", "/free/reddit/subreddit-posts", 0.0),
 }
 URL_RE = re.compile(r'https?://[^\s<>"\']+', re.I)
@@ -290,18 +292,23 @@ def subreddits():
 
 def collect(key, now, verification=False):
     sources = {p: {"ok": 0, "failed": 0} for p in SOURCES}
-    posts = []
+    by_platform = {p: {} for p in SOURCES}
+    plans = [
+        ("X", SOURCES["X"], X_QUERIES[:1] if verification else X_QUERIES),
+        ("Threads", SOURCES["Threads"], ["AI"] if verification else THREADS_QUERIES),
+        ("Threads", THREADS_TIMELINE, THREADS_CREATORS),
+    ]
+    if not verification:
+        plans.append(("Reddit", SOURCES["Reddit"], subreddits()))
     stop = False
     deadline = time.monotonic() + COLLECTION_TIMEOUT
-    for platform, (provider, endpoint, cap) in SOURCES.items():
+    for platform, source, queries in plans:
         if stop or time.monotonic() >= deadline:
             break
-        if verification:
-            if platform != "Threads":
-                continue
-            queries = ["AI"]
-        else:
-            queries = X_QUERIES if platform == "X" else THREADS_QUERIES if platform == "Threads" else subreddits()
+        unique = by_platform[platform]
+        if not queries or (source == THREADS_TIMELINE and unique):
+            continue
+        provider, endpoint, cap = source
         try:
             _, meta = request(key, "/inspect", {"provider": provider, "endpoint": endpoint})
             if not isinstance(meta, dict) or not valid_price(meta, cap, "lynx" if platform == "X" else None):
@@ -318,7 +325,6 @@ def collect(key, now, verification=False):
             print(f"{platform}: {exc.code}", file=sys.stderr)
             stop = exc.stop
             continue
-        unique = {}
         for query in queries:
             if time.monotonic() >= deadline:
                 sources[platform]["failed"] += 1
@@ -327,8 +333,10 @@ def collect(key, now, verification=False):
             if platform == "X":
                 input_ = {"body": {"query": query + " within_time:1d -filter:retweets",
                                    "route": "lynx", "limit": 20, "queryType": "Top"}}
+            elif source == THREADS_TIMELINE:
+                input_ = {"queryParams": {"handle": query, "trim": True}}
             elif platform == "Threads":
-                input_ = {"queryParams": {"query": query}}
+                input_ = {"queryParams": {"query": query, "start_time": int(now - WINDOW), "end_time": int(now)}}
             else:
                 input_ = reddit_input(schema, query)
             try:
@@ -357,14 +365,15 @@ def collect(key, now, verification=False):
                 if exc.stop:
                     stop = True
                     break
-        posts.extend(sorted(unique.values(), key=lambda p: (-sum(p["engagement"].values()), -p["ts"], p["id"]))[:CAP])
+    posts = [post for unique in by_platform.values() for post in
+             sorted(unique.values(), key=lambda p: (-sum(p["engagement"].values()), -p["ts"], p["id"]))[:CAP]]
     return {"collected_at": float(now), "posts": posts, "sources": sources}
 
 
 def main():
     parser = argparse.ArgumentParser(description="Monid 공개 소셜 게시물 수집")
     parser.add_argument("output", help="수집 결과 JSON 경로")
-    parser.add_argument("--verify", action="store_true", help="Threads 최신 검색 한 번만 확인")
+    parser.add_argument("--verify", action="store_true", help="X와 Threads의 소량만 확인")
     args = parser.parse_args()
     key = os.environ.get("MONID_API_KEY")
     if not key:
@@ -372,9 +381,6 @@ def main():
         return 1
     result = collect(key, time.time(), args.verify)
     Path(args.output).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if args.verify and not result["posts"]:
-        print("검증에서 최근 24시간 Threads 게시물을 확인하지 못했습니다.", file=sys.stderr)
-        return 1
     return 0
 
 

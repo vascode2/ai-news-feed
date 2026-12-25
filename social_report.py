@@ -326,9 +326,13 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     (output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "report.md").write_text(markdown(report), encoding="utf-8")
-    if args.verify and report["editorial_status"] != "성공":
-        print("검증에서 자동 비교 답변을 확인하지 못했습니다.")
-        return 1
+    if args.verify:
+        if report["editorial_status"] != "성공":
+            print("검증에서 자동 비교 답변을 확인하지 못했습니다.")
+            return 1
+        if not report["counts"]["Threads"]:
+            print("검증에서 최근 24시간 Threads 게시물을 확인하지 못했습니다.")
+            return 1
     return 0
 
 

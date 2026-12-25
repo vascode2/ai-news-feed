@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       verify_only:
-        description: "Check the Threads and editorial connections without starting the trial"
+        description: "Check a small X and Threads sample and the editor without starting the trial"
         type: boolean
         default: false
 
@@ -58,6 +58,9 @@ jobs:
             mode=verification
           fi
           attempt="monid-$mode-attempt-$day"
+          if [[ "$mode" == verification ]]; then
+            attempt="$attempt-${GITHUB_SHA:0:12}"
+          fi
           count=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name="$attempt" --jq '.total_count')
           if [[ "$count" != 0 ]]; then
             echo 'A collection was already attempted today; no Monid requests.'
