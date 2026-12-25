@@ -51,6 +51,20 @@ class CollectorTests(unittest.TestCase):
         reddit["data"]["crosspost_parent"] = "t3_original"
         self.assertIsNone(social.normalize("Reddit", reddit, NOW))
 
+    def test_recent_threads_search_keeps_fresh_posts_from_graphql_edges(self):
+        latest = {"node": {"thread": {"thread_items": [{"post": {
+            "code": "New_123", "caption": {"text": "AI workflow"}, "taken_at": NOW, "like_count": 7,
+        }}]}}}
+        output = {"data": {"searchResults": {"edges": [latest]}}}
+        price = {"price": {"type": "PER_CALL", "amount": {"value": 0.002, "currency": "USD"}}}
+        with (patch.object(social, "request", return_value=(200, price)),
+              patch.object(social, "run", return_value=output) as run):
+            collected = social.collect("secret", NOW, verification=True)
+        self.assertEqual([p["id"] for p in collected["posts"]], ["threads:New_123"])
+        self.assertEqual(run.call_count, 1)
+        self.assertEqual(run.call_args.args[2:4],
+                         ("/api/v1/threads/web/search_recent", {"queryParams": {"query": "AI"}}))
+
     def test_provider_failure_and_async_polling(self):
         responses = [(202, {"runId": "abc"}), (200, {"status": "RUNNING"}), (200, {"status": "COMPLETED", "providerResponse": {"httpStatus": 200}, "output": []})]
         with patch.object(social, "request", side_effect=responses) as req, patch.object(social.time, "sleep"):

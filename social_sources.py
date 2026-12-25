@@ -27,7 +27,7 @@ X_QUERIES = [
 THREADS_QUERIES = ["AI coding", "AI agents", "local LLM", "AI workflow", "AI 활용"]
 SOURCES = {
     "X": ("anyapi", "/twitter.search", 0.001),
-    "Threads": ("scrapecreators", "/threads/search", 0.003),
+    "Threads": ("tikhub", "/api/v1/threads/web/search_recent", 0.003),
     "Reddit": ("sft", "/free/reddit/subreddit-posts", 0.0),
 }
 URL_RE = re.compile(r'https?://[^\s<>"\']+', re.I)
@@ -158,7 +158,7 @@ def rows(output):
     if isinstance(output, list):
         return output
     if isinstance(output, dict):
-        for key in ("posts", "tweets", "threads", "items", "results", "children", "data"):
+        for key in ("posts", "tweets", "threads", "items", "results", "children", "searchResults", "edges", "data"):
             if key in output:
                 found = rows(output[key])
                 if found is not None:
@@ -208,6 +208,9 @@ def normalize(platform, row, now):
     if platform == "Reddit" and isinstance(row.get("data"), dict):
         row = row["data"]
     if platform == "Threads":
+        for wrapper in ("node", "thread"):
+            if isinstance(row.get(wrapper), dict):
+                row = row[wrapper]
         if isinstance(row.get("thread_items"), list):
             items = row["thread_items"]
             row = items[0] if items and isinstance(items[0], dict) else {}
@@ -285,7 +288,7 @@ def subreddits():
     return [line.split("reddit:", 1)[1].strip() for line in path.read_text(encoding="utf-8").splitlines() if not line.lstrip().startswith("#") and "reddit:" in line][:5]
 
 
-def collect(key, now):
+def collect(key, now, verification=False):
     sources = {p: {"ok": 0, "failed": 0} for p in SOURCES}
     posts = []
     stop = False
@@ -293,7 +296,12 @@ def collect(key, now):
     for platform, (provider, endpoint, cap) in SOURCES.items():
         if stop or time.monotonic() >= deadline:
             break
-        queries = X_QUERIES if platform == "X" else THREADS_QUERIES if platform == "Threads" else subreddits()
+        if verification:
+            if platform != "Threads":
+                continue
+            queries = ["AI"]
+        else:
+            queries = X_QUERIES if platform == "X" else THREADS_QUERIES if platform == "Threads" else subreddits()
         try:
             _, meta = request(key, "/inspect", {"provider": provider, "endpoint": endpoint})
             if not isinstance(meta, dict) or not valid_price(meta, cap, "lynx" if platform == "X" else None):
@@ -320,7 +328,7 @@ def collect(key, now):
                 input_ = {"body": {"query": query + " within_time:1d -filter:retweets",
                                    "route": "lynx", "limit": 20, "queryType": "Top"}}
             elif platform == "Threads":
-                input_ = {"queryParams": {"query": query, "trim": True}}
+                input_ = {"queryParams": {"query": query}}
             else:
                 input_ = reddit_input(schema, query)
             try:
@@ -356,13 +364,17 @@ def collect(key, now):
 def main():
     parser = argparse.ArgumentParser(description="Monid 공개 소셜 게시물 수집")
     parser.add_argument("output", help="수집 결과 JSON 경로")
+    parser.add_argument("--verify", action="store_true", help="Threads 최신 검색 한 번만 확인")
     args = parser.parse_args()
     key = os.environ.get("MONID_API_KEY")
     if not key:
         print("MONID_API_KEY가 설정되지 않았습니다.", file=sys.stderr)
         return 1
-    result = collect(key, time.time())
+    result = collect(key, time.time(), args.verify)
     Path(args.output).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.verify and not result["posts"]:
+        print("검증에서 최근 24시간 Threads 게시물을 확인하지 못했습니다.", file=sys.stderr)
+        return 1
     return 0
 
 

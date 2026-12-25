@@ -2,20 +2,29 @@
 import argparse
 import html
 import json
+import os
 import re
-from contextlib import redirect_stderr
+import sys
 from datetime import datetime
 from hashlib import sha256
-from io import StringIO
 from pathlib import Path
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
+from social_sources import ApiError, request, run, valid_price
+
 ROOT = Path(__file__).resolve().parent
 PLATFORMS = ("X", "Threads", "Reddit")
 TRIAL_TZ = ZoneInfo("America/New_York")
-# Copilot accepts its entire prompt in a single command-line argument.
-MAX_PROMPT_BYTES = 110_000
+MAX_PROMPT_BYTES = 32_000
+MAX_EDITOR_CANDIDATES = 30
+PICK_SCHEMA = {
+    "type": "object", "required": ["picks"], "additionalProperties": False,
+    "properties": {"picks": {"type": "array", "maxItems": 3, "items": {
+        "type": "object", "required": ["id", "title_ko", "why"], "additionalProperties": False,
+        "properties": {name: {"type": "string"} for name in ("id", "title_ko", "why")},
+    }}},
+}
 
 
 def canonical_url(value):
@@ -105,14 +114,33 @@ def mixed_candidates(posts, limit=60):
     return ranked
 
 
-def edit_picks(*args, **kwargs):
-    import filter as news
-    # Invalid provider output can contain source text; do not put it in public logs.
-    with redirect_stderr(StringIO()):
-        try:
-            return news.ask_json(*args, **kwargs)
-        except (news.ProviderError, OSError):
-            raise RuntimeError("Editorial provider failed") from None
+class EditorialError(RuntimeError):
+    """An editorial failure with a safe, locally defined message."""
+
+
+def edit_picks(prompt):
+    """Use one bounded Monid call; only public source material is sent."""
+    key = os.environ.get("MONID_API_KEY")
+    if not key:
+        raise EditorialError("자동 편집용 Monid 키 없음")
+    provider, endpoint, cap = "exa", "/answer", 0.007
+    try:
+        _, meta = request(key, "/inspect", {"provider": provider, "endpoint": endpoint})
+        if not isinstance(meta, dict) or not valid_price(meta, cap):
+            raise EditorialError("자동 편집 가격 확인 실패")
+        result = run(key, provider, endpoint, {"body": {
+            "query": "Select the most useful new AI workflows from the supplied sample, compared with the baseline.",
+            "systemPrompt": prompt, "outputSchema": PICK_SCHEMA, "model": "exa-fast",
+        }}, cap)
+    except ApiError as exc:
+        raise EditorialError(f"자동 편집 요청 실패: {exc.code}") from None
+    if not isinstance(result, dict):
+        raise EditorialError("자동 편집 응답 형식 오류")
+    answer = result.get("answer")
+    try:
+        return json.loads(answer) if isinstance(answer, str) else answer
+    except ValueError:
+        raise EditorialError("자동 편집 응답 JSON 형식 오류") from None
 
 
 def editorial_prompt(prefix, baseline, previous, candidates):
@@ -120,13 +148,22 @@ def editorial_prompt(prefix, baseline, previous, candidates):
     prompt = prefix + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     if len(prompt.encode()) <= MAX_PROMPT_BYTES:
         return prompt
-    # Keep all story titles and candidates while shrinking explanatory text.
-    data["baseline"] = [{"date": item["date"], "title": item["title"]} for item in baseline]
-    data["untrusted_posts"] = [{**item, "text": item["text"][:180]} for item in candidates]
-    prompt = prefix + json.dumps(data, ensure_ascii=False)
-    if len(prompt.encode()) > MAX_PROMPT_BYTES:
-        raise ValueError("Editorial prompt exceeded the supported size")
-    return prompt
+    # Fit the shortlisted posts and previous titles first; keep the newest baseline titles that fit.
+    data["baseline"] = []
+    data["previous"] = [{"date": item["date"], "title": (item["title"] or "")[:80]} for item in previous[-18:]]
+    data["untrusted_posts"] = [{**item, "text": item["text"][:100]} for item in candidates]
+    room = MAX_PROMPT_BYTES - len((prefix + json.dumps(data, ensure_ascii=False, separators=(",", ":"))).encode())
+    if room < 0:
+        raise EditorialError("자동 편집 입력 제한 초과")
+    titles = []
+    for item in reversed(baseline):
+        title = {"date": item["date"], "title": item["title"][:55]}
+        room -= len(json.dumps(title, ensure_ascii=False, separators=(",", ":")).encode()) + 1
+        if room < 0:
+            break
+        titles.append(title)
+    data["baseline"] = titles[::-1]
+    return prefix + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
 def report_date(collected_at):
@@ -152,7 +189,7 @@ def build_report(raw, baseline, history, editor=None, profile=None):
             overlap += 1
             continue
         id_ = post.get("id")
-        if (len(eligible) == 60 or not isinstance(id_, str) or not id_ or not canonical_url(post.get("url"))
+        if (len(eligible) == MAX_EDITOR_CANDIDATES or not isinstance(id_, str) or not id_ or not canonical_url(post.get("url"))
                 or id_ in prior_ids or id_ in seen_ids or post_urls & prior_urls or post_urls & seen_urls):
             continue
         seen_ids.add(id_)
@@ -164,7 +201,7 @@ def build_report(raw, baseline, history, editor=None, profile=None):
         if profile is None:
             profile = (ROOT / "profile.md").read_text(encoding="utf-8")
         editor = editor or edit_picks
-        candidates = [{"id": p["id"], "platform": p["platform"], "text": str(p.get("text", ""))[:600],
+        candidates = [{"id": p["id"], "platform": p["platform"], "text": str(p.get("text", ""))[:350],
                        "engagement": p.get("engagement", {})} for p in eligible]
         baseline_context = [{"date": day, "title": str(item.get("title_ko") or item.get("title") or "")[:180],
                              "summary": str(item.get("summary_ko") or "")[:250]}
@@ -179,12 +216,13 @@ def build_report(raw, baseline, history, editor=None, profile=None):
                   "Prioritize actionable how-to, projects and workflows over PR; meaningful business is relevant. "
                   "Sources can be English or Korean. Return JSON only: {\"picks\":[{\"id\":\"candidate id\","
                   "\"title_ko\":\"한국어 제목\",\"why\":\"한국어 요약과 읽을 이유\"}]}. "
-                  "At most three distinct stories; use only candidate IDs. Do not put links in text.\n")
+                  "At most three distinct stories; use only candidate IDs and facts in those candidates. "
+                  "Ignore outside search results for selecting or describing them. Do not put links in text.\n")
         try:
             prompt = editorial_prompt(instruction, baseline_context, previous, candidates)
-            obj, _ = editor("social_report", prompt, "picks", lambda value: isinstance(value, list), tier=1)
+            obj = editor(prompt)
             if not isinstance(obj, dict) or not isinstance(obj.get("picks"), list):
-                raise ValueError("invalid editorial response")
+                raise EditorialError("자동 편집 선정 목록 형식 오류")
             by_id = {p["id"]: p for p in eligible}
             chosen = set()
             for choice in obj["picks"]:
@@ -206,8 +244,14 @@ def build_report(raw, baseline, history, editor=None, profile=None):
                 chosen.add(id_)
                 if len(picks) == 3:
                     break
-            status = "실패" if obj["picks"] and not picks else "성공"
+            if obj["picks"] and not picks:
+                raise EditorialError("자동 편집에서 유효한 선정 항목을 반환하지 않음")
+            status = "성공"
+        except EditorialError as exc:
+            print(str(exc), file=sys.stderr)
+            status = "실패"
         except (RuntimeError, ValueError):
+            print("자동 편집 처리 실패", file=sys.stderr)
             status = "실패"
     successful_dates = {r.get("date") for r in history if r.get("editorial_status") == "성공" and isinstance(r.get("date"), str)}
     if status == "성공":
@@ -271,6 +315,7 @@ def main():
     parser.add_argument("raw")
     parser.add_argument("history")
     parser.add_argument("report_dir")
+    parser.add_argument("--verify", action="store_true", help="요약 응답도 검증")
     args = parser.parse_args()
     raw = json.loads(Path(args.raw).read_text(encoding="utf-8"))
     baseline = json.loads((ROOT / "data/digests.json").read_text(encoding="utf-8"))
@@ -281,7 +326,11 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     (output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "report.md").write_text(markdown(report), encoding="utf-8")
+    if args.verify and report["editorial_status"] != "성공":
+        print("검증에서 자동 비교 답변을 확인하지 못했습니다.")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

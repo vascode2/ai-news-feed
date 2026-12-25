@@ -1,6 +1,7 @@
 import json
 import unittest
 from datetime import datetime
+from unittest.mock import patch
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
@@ -18,8 +19,8 @@ def raw(posts):
 
 
 def response(picks):
-    def editor(stage, prompt, key, check, tier):
-        return {"picks": picks}, "test"
+    def editor(prompt):
+        return {"picks": picks}
     return editor
 
 
@@ -28,10 +29,10 @@ class ReportTests(unittest.TestCase):
         baseline = {"2026-12-24": {"picks": [{"discuss": "https://example.com/story"}]}}
         posts = [post("duplicate", "https://x.com/post/1", ["https://EXAMPLE.com/story#fragment"]),
                  post("new", "https://x.com/post/2")]
-        def editor(stage, prompt, key, check, tier):
+        def editor(prompt):
             self.assertNotIn('"id":"duplicate"', prompt)
             self.assertIn('"id":"new"', prompt)
-            return {"picks": [{"id": "new", "title_ko": "새 소식", "why": "도움이 됩니다"}]}, "test"
+            return {"picks": [{"id": "new", "title_ko": "새 소식", "why": "도움이 됩니다"}]}
         result = report.build_report(raw(posts), baseline, [], editor, "profile")
         self.assertEqual(result["baseline_overlap"], 1)
         self.assertEqual(result["baseline_latest_date"], "2026-12-24")
@@ -94,19 +95,47 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(result["baseline_overlap"], 1)
         self.assertEqual(result["editorial_status"], "검토 대상 없음")
 
-    def test_large_korean_prompt_fits_copilot_argument_limit(self):
+    def test_large_korean_prompt_fits_editor_limit(self):
         baseline = {"2026-12-24": {"picks": [
             {"title": f"기존 제목 {i}", "summary_ko": "설명" * 125} for i in range(70)
         ]}}
-        posts = [{**post(str(i), f"https://x.com/a/status/{i}"), "text": "긴글" * 300} for i in range(60)]
-        def editor(stage, prompt, key, check, tier):
+        posts = [{**post(str(i), f"https://x.com/a/status/{i}"), "text": "긴글" * 300} for i in range(30)]
+        def editor(prompt):
             self.assertLessEqual(len(prompt.encode()), report.MAX_PROMPT_BYTES)
             data = json.loads(prompt.split("\n")[-1])
-            self.assertEqual(len(data["untrusted_posts"]), 60)
+            self.assertEqual(len(data["untrusted_posts"]), 30)
             self.assertEqual(len(data["baseline"]), 70)
-            return {"picks": [{"id": "59", "title_ko": "새 제목", "why": "새 이유"}]}, "test"
+            return {"picks": [{"id": "29", "title_ko": "새 제목", "why": "새 이유"}]}
         result = report.build_report(raw(posts), baseline, [], editor, "profile")
-        self.assertEqual([p["id"] for p in result["picks"]], ["59"])
+        self.assertEqual([p["id"] for p in result["picks"]], ["29"])
+
+    def test_prompt_trimming_keeps_newest_baseline_titles(self):
+        baseline = [{"date": "2026-12-25", "title": f"{i:03d} " + "제목" * 100,
+                     "summary": "설명" * 125} for i in range(150)]
+        candidates = [{"id": str(i), "platform": "Threads", "text": "새한국어게시물" * 50,
+                       "engagement": {"likes": i}} for i in range(30)]
+        previous = [{"date": "2026-12-24", "title": "선정" * 80, "why": "이유" * 200}] * 18
+        prompt = report.editorial_prompt("profile\n", baseline, previous, candidates)
+        self.assertLessEqual(len(prompt.encode()), report.MAX_PROMPT_BYTES)
+        data = json.loads(prompt.split("\n")[-1])
+        self.assertEqual(len(data["untrusted_posts"]), 30)
+        self.assertLess(len(data["baseline"]), 150)
+        self.assertTrue(data["baseline"][-1]["title"].startswith("149 "))
+        self.assertEqual(len(data["previous"]), 18)
+
+    def test_exa_selection_requires_verified_flat_pricing(self):
+        response = {"answer": {"picks": [{"id": "x:123", "title_ko": "예제", "why": "직접 테스트"}]}}
+        price = {"price": {"type": "PER_CALL", "amount": {"value": 0.005, "currency": "USD"}}}
+        with (patch.dict(report.os.environ, {"MONID_API_KEY": "test-key"}),
+              patch.object(report, "request", return_value=(200, price)) as request,
+              patch.object(report, "run", return_value=response) as run):
+            self.assertEqual(report.edit_picks("public sample"), response["answer"])
+            self.assertEqual(run.call_args.args[-1], 0.007)
+            self.assertEqual(run.call_args.args[3]["body"]["systemPrompt"], "public sample")
+            request.return_value = (200, {"price": {"type": "PER_RESULT", "amount": 0.005}})
+            with self.assertRaises(RuntimeError):
+                report.edit_picks("public sample")
+            self.assertEqual(run.call_count, 1)
 
     def test_model_text_is_sanitized_and_history_is_recursive(self):
         choice = {"id": "a", "title_ko": "![사진](https://bad.test) @everyone <b>제목</b>",
