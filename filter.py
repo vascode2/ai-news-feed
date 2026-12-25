@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 import feedparser
 import feedback
+import social_editor
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA, PUB = os.path.join(ROOT, "data"), os.path.join(ROOT, "public")
@@ -333,10 +334,12 @@ def ask_json(stage, prompt, key, check, tier=None):
                 USAGE.append((stage, p, model, True, round(time.time() - t0, 1), credits, ""))
                 return obj, f"{p}·{model or 'default'}"
             except (ProviderError, subprocess.TimeoutExpired, ValueError) as e:
-                USAGE.append((stage, p, model, False, round(time.time() - t0, 1), None, str(e)[:160]))
-                errors.append(f"{p}#{attempt}: {e}")
-                print(f"[{stage}] {p} attempt {attempt} failed: {str(e)[:200]}", file=sys.stderr)
-                if "bad JSON" not in str(e):
+                bad_json = "bad JSON" in str(e)
+                note = "invalid editorial output" if stage == "social" else str(e)[:160]
+                USAGE.append((stage, p, model, False, round(time.time() - t0, 1), None, note))
+                errors.append(f"{p}#{attempt}: {note}")
+                print(f"[{stage}] {p} attempt {attempt} failed: {note}", file=sys.stderr)
+                if not bad_json:
                     break  # only malformed output is worth an immediate retry on the same provider
     raise ProviderError("all providers failed: " + " | ".join(errors)[:600])
 
@@ -461,6 +464,8 @@ def enrich(digests):
     os.makedirs(ART, exist_ok=True)
     picks = [i for d in sorted(digests, reverse=True) for i in digests[d]["picks"]]
     for i in picks:
+        if i.get("content_kind") == "social":
+            continue
         if not os.path.exists(os.path.join(ART, i["id"] + ".html")) or i.get("article_of") != i["link"] \
                 or i.get("content_kind") == "summary":  # blocked last time: retry
             body, i["content_kind"] = fetch_article(i)
@@ -643,8 +648,12 @@ def write_outputs(digests):
             discuss = (f" · <a href=\"{esc(i['discuss'])}\" target=_blank rel=noopener>{discuss_label(i['discuss'])}</a>"
                        if i.get("discuss") else "")
             top = (f"<a class=orig href=\"{link}\" target=_blank rel=noopener>🔗 원문 보기 · {esc(short_url(i['link']))}</a>")
-            note = KIND_NOTE.get(i.get("content_kind"))
-            body = article(i) or f"<p>{esc(i['summary'])}</p>"
+            kind = i.get("content_kind")
+            note = KIND_NOTE.get(kind)
+            body = ""
+            if kind != "social":
+                content = article(i) or f"<p>{esc(i['summary'])}</p>"
+                body = f"<article>{content}</article><hr>{top}"
             orig_title = f"<p class=meta>{esc(i['title'])}</p>" if i["title"] != i["title_ko"] else ""
             menu = feedback_menu_link(i)
             article_id = esc(i["id"])
@@ -654,7 +663,7 @@ def write_outputs(digests):
                       f"<p class=meta>{esc(i['source'])} · {day}{discuss}</p>"
                       f"<div class=sum>{esc(overview(i))}</div>"
                       + (f"<p class=note>{note}</p>" if note else "") +
-                      f"<article>{body}</article><hr>{top}</section>")
+                      f"{body}</section>")
             open(os.path.join(PUB, page), "w", encoding="utf-8").write(
                 page_html(esc(i["title_ko"]), detail, asset_prefix="../"))
             cards.append(f'<div class=card data-feedback-item="{article_id}"><a class=card-main href="{page}"><h3>{esc(i["title_ko"])}</h3>'
@@ -700,37 +709,102 @@ def write_outputs(digests):
             json.dump(feedback_articles, f, ensure_ascii=False, separators=(",", ":"))
 
 
+def resolve_picks(picks):
+    resolved = [item if item.get("content_kind") == "social" else resolve(item)
+                for item in picks if not is_youtube(item["link"])]
+    return [item for item in resolved if not is_youtube(item["link"])]
+
+
+def social_posts(path):
+    if not path:
+        return []
+    try:
+        with open(path, encoding="utf-8") as file:
+            sample = json.load(file)
+        posts = sample["posts"]
+        if not isinstance(posts, list):
+            raise ValueError("Invalid social sample")
+        print("[social] source requests:", sample["sources"])
+        return posts
+    except FileNotFoundError:
+        return []
+    except (OSError, ValueError, KeyError, TypeError):
+        print("[social] sample could not be read; continuing with ordinary news", file=sys.stderr)
+        return []
+
+
+def social_picks(posts, digests, todays_news, public_profile, vote_context, votes, key):
+    if not posts:
+        return []
+    blockers = list(todays_news)
+    blockers.extend(item for day in sorted(digests, reverse=True) for item in digests[day]["picks"])
+
+    def private_editor(prompt, _ids):
+        try:
+            result, _ = ask_json("social", prompt + vote_context, "picks", lambda value: isinstance(value, list), tier=0)
+            return result
+        except ProviderError:
+            return None
+
+    return social_editor.pick_posts(posts, blockers, public_profile, private_editor, key, feedback.social_priority(votes))
+
+
 def main():
-    profile = open(os.path.join(ROOT, "profile.md"), encoding="utf-8").read()
-    profile = feedback.selection_profile(profile, FEEDBACK_URL, os.environ.get("FEEDBACK_READ_TOKEN"))
+    # The editor CLIs must not inherit the Monid credential.
+    monid_key = os.environ.pop("MONID_API_KEY", None)
+    with open(os.path.join(ROOT, "profile.md"), encoding="utf-8") as file:
+        public_profile = file.read()
+    votes = feedback.recent_votes(FEEDBACK_URL, os.environ.get("FEEDBACK_READ_TOKEN"))
+    vote_context = feedback.selection_profile(votes)
+    profile = public_profile + vote_context
     seen = load("seen.json", {})
     cands = load("candidates.json", {})
     cands = {key: item for key, item in cands.items() if not is_youtube(item["link"])}
     digests = load("digests.json", {})
 
+    published_social = [item for digest in digests.values() for item in digest["picks"]
+                        if item.get("content_kind") == "social"]
+    social_links = set().union(*(social_editor.url_keys(item) for item in published_social))
+    if social_links:
+        cands = {key: item for key, item in cands.items() if not social_editor.url_keys(item) & social_links}
     new = sorted(collect(seen), key=lambda x: -x["ts"])
+    if social_links:
+        new = [item for item in new if not social_editor.url_keys(item) & social_links]
     print(f"[run] new items: {len(new)}; providers: {[p for p in ORDER if available(p)]}")
     stage1(new, profile, seen, cands)
 
+    cutoff = NOW - KEEP_DIGEST_DAYS * 86400
+    digests = {day: digest for day, digest in digests.items() if digest["ts"] >= cutoff}
+    for digest in digests.values():
+        resolved = resolve_picks(digest["picks"])
+        if len(resolved) != len(digest["picks"]):
+            digest.pop("brief", None)
+        digest["picks"] = resolved
+
     local = datetime.now(TZ)
     today = local.strftime("%Y-%m-%d")
-    if (FORCE_DIGEST or local.hour >= DIGEST_HOUR) and today not in digests and cands:
-        ranked = sorted(cands.items(), key=lambda entry: -entry[1]["score"])
-        picks = stage2(dict(ranked[:MAX_STAGE2_PER_DIGEST]), profile)
-        digests[today] = {"ts": NOW, "picks": picks}
-        cands = dict(ranked[MAX_STAGE2_PER_DIGEST:])
-        print(f"[digest] {today}: {len(picks)} picks")
+    if FORCE_DIGEST or local.hour >= DIGEST_HOUR:
+        edition = digests.get(today, {"ts": NOW, "picks": []})
+        existing = edition["picks"]
+        news_picks = []
+        if cands and not edition.get("news_reviewed") and not any(item.get("content_kind") != "social" for item in existing):
+            ranked = sorted(cands.items(), key=lambda entry: -entry[1]["score"])
+            news_picks = resolve_picks(stage2(dict(ranked[:MAX_STAGE2_PER_DIGEST]), profile))
+            if social_links:
+                news_picks = [item for item in news_picks if not social_editor.url_keys(item) & social_links]
+            cands = dict(ranked[MAX_STAGE2_PER_DIGEST:])
+            edition["news_reviewed"] = True
+            digests[today] = edition
+        posts = social_posts(os.environ.get("SOCIAL_INPUT"))
+        socials = social_picks(posts, digests, news_picks, public_profile, vote_context, votes, monid_key)
+        if news_picks or socials:
+            edition["picks"] = news_picks + existing + socials
+            edition.pop("brief", None)
+            digests[today] = edition
+        print(f"[digest] {today}: {len(edition['picks'])} total picks, {len(socials)} new social")
     else:
         print(f"[digest] skipped (local {local:%H:%M}, done={today in digests}, pending={len(cands)})")
 
-    cutoff = NOW - KEEP_DIGEST_DAYS * 86400
-    digests = {d: v for d, v in digests.items() if v["ts"] >= cutoff}
-    for dg in digests.values():
-        resolved = [resolve(i) for i in dg["picks"] if not is_youtube(i["link"])]
-        picks = [i for i in resolved if not is_youtube(i["link"])]
-        if len(picks) != len(dg["picks"]):
-            dg.pop("brief", None)
-        dg["picks"] = picks
     enrich(digests)
     cands = {k: v for k, v in cands.items() if NOW - v["ts"] < 4 * 86400}
     seen = {k: v for k, v in seen.items() if NOW - v < 14 * 86400}

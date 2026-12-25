@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -49,7 +50,8 @@ class FeedTests(unittest.TestCase):
     def test_recent_votes_supply_article_and_reason_to_selection(self):
         votes = [{"vote": "down", "reason": "source", "publisher": "example.com", "title": "A news item"}]
         with patch.object(feedback.urllib.request, "urlopen", return_value=io.BytesIO(json.dumps(votes).encode())) as fetch:
-            profile = feedback.selection_profile("Base preferences", "https://feedback.example.com", "test-token")
+            examples = feedback.recent_votes("https://feedback.example.com", "test-token")
+            profile = "Base preferences" + feedback.selection_profile(examples)
             request = fetch.call_args.args[0]
             self.assertEqual(request.full_url, "https://feedback.example.com/export")
             self.assertEqual(request.get_header("Authorization"), "Bearer test-token")
@@ -103,6 +105,80 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(candidates["x"]["score"], 8)
         self.assertIn("x", seen)
 
+    def test_social_only_edition_is_votable_and_can_later_add_ordinary_news(self):
+        raw = "UNPUBLISHED_SOCIAL_POST_TEXT"
+        post = {"id": "reddit:abc", "platform": "Reddit", "url": "https://www.reddit.com/comments/abc/",
+                "text": raw, "ts": news.NOW, "engagement": {"score": 50},
+                "links": ["https://example.com/linked-announcement?utm_source=reddit"]}
+        vote = {"vote": "up", "reason": "topic", "title": "PRIVATE_FEEDBACK_MARKER"}
+        ordinary = {**item("ordinary", "https://example.com/story"), "summary_ko": "다른 뉴스"}
+        duplicate = item("reddit-duplicate", "https://old.reddit.com/r/test/comments/abc/a-title/")
+        linked = item("linked-announcement", "https://example.com/linked-announcement")
+        timestamp = news.datetime.now(news.TZ).date().isoformat()
+
+        def answer(stage, prompt, key, check, tier):
+            self.assertEqual(stage, "social")
+            self.assertIn(vote["title"], prompt)
+            self.assertIn(raw, prompt)
+            self.assertNotIn("MONID_API_KEY", os.environ)
+            return {"picks": [{"id": post["id"], "title_ko": "실사용 사례", "why": "테스트 결과를 공유했어요."}]}, "test"
+
+        with TemporaryDirectory() as tmp, patch.multiple(
+                news, DATA=tmp, PUB=f"{tmp}/public", ART=f"{tmp}/articles", FORCE_DIGEST=True,
+                FEEDBACK_URL="https://feedback.example.com", collect=Mock(return_value=[]),
+                ask_json=Mock(side_effect=answer), stage2=Mock(return_value=[ordinary]),
+                stage1=Mock(), day_brief=Mock(return_value=""), fetch_article=Mock(return_value=("<p>기사</p>", "full"))), \
+                patch.object(news.feedback, "recent_votes", return_value=[vote]), \
+                patch.dict(os.environ, {"SOCIAL_INPUT": f"{tmp}/social.json", "MONID_API_KEY": "test-key"}):
+            news.save("social.json", {"posts": [post], "sources": {}})
+            news.main()
+            social, = news.load("digests.json", None)[timestamp]["picks"]
+            sid = social["id"]
+            news.fetch_article.assert_not_called()
+            self.assertEqual(social["summary_ko"], "테스트 결과를 공유했어요.")
+
+            (Path(tmp) / "social.json").unlink()
+            news.save("candidates.json", {candidate["id"]: candidate for candidate in (ordinary, duplicate, linked)})
+            news.collect.return_value = [duplicate, linked]
+            news.main()
+            self.assertEqual(list(news.stage2.call_args.args[0]), [ordinary["id"]])
+            self.assertEqual(news.stage1.call_args.args[0], [])
+            digest = news.load("digests.json", None)[timestamp]
+            self.assertEqual([row["id"] for row in digest["picks"]], ["ordinary", sid])
+            path = Path(news.PUB)
+            feed = ET.parse(path / "feed.xml")
+            self.assertEqual(len(feed.findall("channel/item")), 1)
+            content = feed.findtext("channel/item/{*}encoded")
+            self.assertIn("실사용 사례", content)
+            self.assertIn(f"/vote?id={sid}", content)
+            detail = (path / "a" / f"{sid}.html").read_text()
+            self.assertIn(post["url"], detail)
+            self.assertIn(f"/vote?id={sid}", detail)
+            self.assertNotIn(raw, detail)
+            self.assertNotIn(vote["title"], (path / "feedback-articles.json").read_text())
+            self.assertEqual(json.loads((path / "feedback-articles.json").read_text())[sid]["publisher"], "reddit.com")
+            self.assertNotIn(raw, json.dumps(digest))
+            self.assertNotIn(linked["link"], json.dumps(digest))
+            self.assertNotIn(raw, content)
+
+    def test_news_redirect_is_resolved_before_comparing_social_posts(self):
+        article = item("redirect", "https://news.google.com/rss/articles/example")
+        original = "https://example.com/original-news"
+        post = {"id": "x:123", "platform": "X", "url": "https://x.com/i/status/123",
+                "text": "The same launch", "ts": news.NOW, "engagement": {"likes": 111}, "links": [original]}
+        with TemporaryDirectory() as tmp, patch.multiple(
+                news, DATA=tmp, PUB=f"{tmp}/public", FORCE_DIGEST=True, collect=Mock(return_value=[]),
+                stage2=Mock(return_value=[article]), ask_json=Mock(), enrich=Mock(),
+                resolve=Mock(return_value={**article, "link": original, "resolved": True})), \
+                patch.object(news, "social_posts", return_value=[post]):
+            news.save("candidates.json", {article["id"]: article})
+            news.main()
+            news.resolve.assert_called_once_with(article)
+            news.ask_json.assert_not_called()
+            rss = ET.parse(Path(news.PUB) / "feed.xml")
+            self.assertEqual(len(rss.findall("channel/item")), 1)
+            self.assertNotIn("소셜", rss.findtext("channel/item/{*}encoded"))
+
     def test_candidates_outside_the_stage2_limit_stay_pending(self):
         overflow = item("overflow", "https://example.com/overflow", score=6)
         candidates = {str(i): item(str(i), f"https://example.com/{i}")
@@ -114,6 +190,9 @@ class FeedTests(unittest.TestCase):
             news.save("candidates.json", {**candidates, overflow["id"]: overflow})
             news.main()
             self.assertEqual(stage2.call_args.args[0], candidates)
+            self.assertEqual(news.load("candidates.json", None), {overflow["id"]: overflow})
+            news.main()
+            stage2.assert_called_once()
             self.assertEqual(news.load("candidates.json", None), {overflow["id"]: overflow})
 
 

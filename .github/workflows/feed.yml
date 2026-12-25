@@ -6,10 +6,6 @@ on:
     - cron: "0 1,16,21 * * *"
     - cron: "0 6 * * *"
       timezone: "America/New_York"
-  workflow_run:
-    workflows: ["Social feed trial"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       force_digest:
@@ -17,7 +13,7 @@ on:
         type: boolean
         default: false
       publish_only:
-        description: "Publish the saved news and comparison without collecting or scoring"
+        description: "Publish the saved news without collecting or scoring"
         type: boolean
         default: false
 
@@ -30,9 +26,10 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ github.event_name != 'workflow_run' && !inputs.publish_only }}
+    if: ${{ !inputs.publish_only }}
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
     steps:
       - uses: actions/checkout@v4
@@ -46,15 +43,61 @@ jobs:
         run: |
           pip install feedparser==6.0.11 googlenewsdecoder==0.2.2 trafilatura==2.4.0
           npm install -g @github/copilot @anthropic-ai/claude-code @openai/codex
+      - name: Check today's social collection allowance
+        id: social_day
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
+          FORCE_DIGEST: ${{ inputs.force_digest && '1' || '0' }}
+        run: |
+          set -euo pipefail
+          [[ -n "$MONID_API_KEY" ]] || exit 0
+          day=$(python - <<'PY'
+          import os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          now = datetime.now(ZoneInfo('America/New_York'))
+          if now.hour >= 6 or os.environ['FORCE_DIGEST'] == '1':
+              print(now.date())
+          PY
+          )
+          [[ -n "$day" ]] || exit 0
+          attempt="monid-social-attempt-$day"
+          if ! count=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name="$attempt" --jq '.total_count'); then
+            echo '::warning::Unable to check the Monid allowance; continuing without social collection.'
+            exit 0
+          fi
+          [[ "$count" == 0 ]] || exit 0
+          printf '%s\n' "$day" > "$RUNNER_TEMP/monid-social-attempt.txt"
+          printf 'attempt=%s\n' "$attempt" >> "$GITHUB_OUTPUT"
+      - name: Record a social collection attempt before spending
+        id: social_marker
+        if: steps.social_day.outputs.attempt != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.social_day.outputs.attempt }}
+          path: ${{ runner.temp }}/monid-social-attempt.txt
+          retention-days: 2
+          if-no-files-found: error
+      - name: Sample public X, Threads, and Reddit posts
+        if: steps.social_marker.outcome == 'success'
+        continue-on-error: true
+        env:
+          MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
+        run: python social_sources.py "$RUNNER_TEMP/monid-social.json"
       - name: Collect, filter, digest
         run: python filter.py
         env:
-          # each is optional; missing ones are skipped. Order: copilot -> claude -> codex
-          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}   # fine-grained PAT, "Copilot Requests"
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}  # `claude setup-token`
-          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}             # contents of ~/.codex/auth.json
+          # Missing credentials are skipped. Order: copilot -> claude -> codex
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CODEX_AUTH_JSON: ${{ secrets.CODEX_AUTH_JSON }}
           FEEDBACK_URL: ${{ vars.FEEDBACK_URL }}
           FEEDBACK_READ_TOKEN: ${{ secrets.FEEDBACK_READ_TOKEN }}
+          MONID_API_KEY: ${{ secrets.MONID_API_KEY }}
+          SOCIAL_INPUT: ${{ runner.temp }}/monid-social.json
           FORCE_DIGEST: ${{ inputs.force_digest && '1' || '0' }}
       - name: Save state
         run: |
@@ -68,52 +111,24 @@ jobs:
     needs: build
     if: >-
       ${{ !cancelled() && github.ref == 'refs/heads/main' &&
-          (needs.build.result == 'success' ||
-           (needs.build.result == 'skipped' &&
-            (inputs.publish_only || github.event.workflow_run.conclusion == 'success'))) }}
+          (needs.build.result == 'success' || (needs.build.result == 'skipped' && inputs.publish_only)) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      actions: read
       pages: write
-    outputs:
-      ready: ${{ steps.site.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Add the saved social comparison to the website
-        id: site
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TRIAL_START: ${{ vars.MONID_TRIAL_START }}
-          SOCIAL_RUN: ${{ github.event.workflow_run.id }}
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
-            ready=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOCIAL_RUN/artifacts" \
-              --jq 'any(.artifacts[]; (.expired | not) and (.name == "monid-preview-report" or (.name | startswith("monid-trial-report-"))))')
-            if [[ "$ready" != true ]]; then
-              echo 'No trial report was produced; no publication needed.'
-              exit 0
-            fi
-          fi
-          python social_page.py public
-          echo 'ready=1' >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v5
-        if: steps.site.outputs.ready == '1'
       - uses: actions/upload-pages-artifact@v3
-        if: steps.site.outputs.ready == '1'
         with:
           path: public
 
   deploy:
     needs: publish
-    if: ${{ !cancelled() && needs.publish.result == 'success' && needs.publish.outputs.ready == '1' }}
+    if: ${{ !cancelled() && needs.publish.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write

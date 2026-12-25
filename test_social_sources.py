@@ -57,10 +57,11 @@ class CollectorTests(unittest.TestCase):
         }}]}}}
         output = {"data": {"searchResults": {"edges": [latest]}}}
         price = {"price": {"type": "PER_CALL", "amount": {"value": 0.004, "currency": "USD"}}}
-        with (patch.object(social, "X_QUERIES", []),
+        with (patch.object(social, "X_QUERIES", []), patch.object(social, "THREADS_QUERIES", ["AI"]),
+              patch.object(social, "subreddits", return_value=[]),
               patch.object(social, "request", return_value=(200, price)),
               patch.object(social, "run", return_value=output) as run):
-            collected = social.collect("secret", NOW, verification=True)
+            collected = social.collect("secret", NOW)
         self.assertEqual([p["id"] for p in collected["posts"]], ["threads:New_123"])
         self.assertEqual(run.call_count, 1)
         self.assertEqual(run.call_args.args[2:4], ("/api/v1/threads/web/search_recent_v2",
@@ -69,10 +70,11 @@ class CollectorTests(unittest.TestCase):
     def test_threads_uses_recent_creator_posts_if_keyword_search_fails(self):
         post = {"code": "Creator", "caption": {"text": "New post"}, "taken_at": NOW}
         price = {"price": {"type": "PER_CALL", "amount": {"value": 0.002, "currency": "USD"}}}
-        with (patch.object(social, "X_QUERIES", []), patch.object(social, "THREADS_CREATORS", ["example"]),
+        with (patch.object(social, "X_QUERIES", []), patch.object(social, "THREADS_QUERIES", ["AI"]),
+              patch.object(social, "THREADS_CREATORS", ["example"]), patch.object(social, "subreddits", return_value=[]),
               patch.object(social, "request", return_value=(200, price)),
               patch.object(social, "run", side_effect=[social.ApiError("HTTP 502"), {"posts": [post]}]) as run):
-            collected = social.collect("secret", NOW, verification=True)
+            collected = social.collect("secret", NOW)
         self.assertEqual([p["id"] for p in collected["posts"]], ["threads:Creator"])
         self.assertEqual(collected["sources"]["Threads"], {"ok": 1, "failed": 1})
         self.assertEqual(run.call_args.args[2:4], ("/threads/user-posts", {"queryParams": {"handle": "example", "trim": True}}))

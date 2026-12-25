@@ -1,4 +1,4 @@
-"""Collect a bounded, isolated sample of public social posts through Monid."""
+"""Collect a bounded sample of public social posts through Monid."""
 
 import argparse
 import json
@@ -290,16 +290,15 @@ def subreddits():
     return [line.split("reddit:", 1)[1].strip() for line in path.read_text(encoding="utf-8").splitlines() if not line.lstrip().startswith("#") and "reddit:" in line][:5]
 
 
-def collect(key, now, verification=False):
+def collect(key, now):
     sources = {p: {"ok": 0, "failed": 0} for p in SOURCES}
     by_platform = {p: {} for p in SOURCES}
     plans = [
-        ("X", SOURCES["X"], X_QUERIES[:1] if verification else X_QUERIES),
-        ("Threads", SOURCES["Threads"], ["AI"] if verification else THREADS_QUERIES),
+        ("X", SOURCES["X"], X_QUERIES),
+        ("Threads", SOURCES["Threads"], THREADS_QUERIES),
         ("Threads", THREADS_TIMELINE, THREADS_CREATORS),
+        ("Reddit", SOURCES["Reddit"], subreddits()),
     ]
-    if not verification:
-        plans.append(("Reddit", SOURCES["Reddit"], subreddits()))
     stop = False
     deadline = time.monotonic() + COLLECTION_TIMEOUT
     for platform, source, queries in plans:
@@ -373,13 +372,12 @@ def collect(key, now, verification=False):
 def main():
     parser = argparse.ArgumentParser(description="Monid 공개 소셜 게시물 수집")
     parser.add_argument("output", help="수집 결과 JSON 경로")
-    parser.add_argument("--verify", action="store_true", help="X와 Threads의 소량만 확인")
     args = parser.parse_args()
     key = os.environ.get("MONID_API_KEY")
     if not key:
         print("MONID_API_KEY가 설정되지 않았습니다.", file=sys.stderr)
         return 1
-    result = collect(key, time.time(), args.verify)
+    result = collect(key, time.time())
     Path(args.output).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 0
 
