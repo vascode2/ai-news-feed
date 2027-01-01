@@ -1,1 +1,100 @@
-{}
+{
+ "71eeafc3308bec4f": {
+  "id": "71eeafc3308bec4f",
+  "source": "G뉴스 AI",
+  "title": "[인공지능 줌인] 더 싸지는 AI, 더 비싸지는 인프라… 2027년 AI 생태계에 닥칠 대격변 - 위키리크스한국",
+  "summary": "[인공지능 줌인] 더 싸지는 AI, 더 비싸지는 인프라… 2027년 AI 생태계에 닥칠 대격변 위키리크스한국",
+  "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1URzl3ZkVKd2tzYjJUMVFFYVYwcmZ6cmVXU09zYkNJTlB5RWxXWkZybTJKSk1fLUlubjFDN0N3bmZtMjBxLWxKenhGQllPc1FjdGhBYWdqUlZjTUp4UlprUGg4WHl3OVFEbFN6MVNSenM?oc=5",
+  "ts": 1798837370,
+  "score": 6,
+  "title_ko": "[인공지능 줌인] 더 싸지는 AI, 더 비싸지는 인프라… 2027년 AI 생태계에 닥칠 대격변",
+  "why": "AI 인프라 비용 구조 전망으로 시장 흐름에 관련은 있으나 내용은 얕아 보인다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "82c6cdbe68b01eea": {
+  "id": "82c6cdbe68b01eea",
+  "source": "GeekNews",
+  "title": "AI 시대에 Show HN에서 느끼는 답답함",
+  "summary": "AI 시대에 Show HN에서 느끼는 답답함",
+  "link": "https://news.hada.io/topic?id=40157&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1798835817,
+  "score": 6,
+  "title_ko": "AI 시대에 Show HN에서 느끼는 답답함",
+  "why": "Show HN 문화에 대한 에세이로 빌더 관점의 논의가 담겨 있다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "a7afbbd32c379f35": {
+  "id": "a7afbbd32c379f35",
+  "source": "GeekNews",
+  "title": "조명 제어를 넘어선 Home Assistant 자동화 레시피를 오픈소스로 공개",
+  "summary": "집에서 Home Assistant로 직접 구현해 쓰는 자동화 레시피 24가지를 오픈소스로 공개 함 충전 완료를 감지하는 충전기, 태양의 움직임을 따라 조절되는 블라인드, 잠들면 꺼지는 음악 등이 포함됨 각 레시피에는 AI 어시스턴트에 복사해 넣을 수 있는 설정 지침 이 있어 자기 집에 맞게 구현하는 데 도움을 받을 수 있음 여러 제조사의 기기를 연동할 수 있고, 로컬에서 작동하는 기기 를 선택하면 제조사가 지원을 중단해도 계속 쓸 수 있음 24개 레시피를 어드벤트 캘린더처럼 구성해 1월부터 11월까지는 방문일마다 4개씩, 12월에는 24일 …",
+  "link": "https://news.hada.io/topic?id=40155&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1798832533,
+  "score": 8,
+  "title_ko": "조명 제어를 넘어선 Home Assistant 자동화 레시피를 오픈소스로 공개",
+  "why": "AI 어시스턴트 활용을 포함한 실전 자동화 레시피 오픈소스로 관심 영역과 맞는다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "f2a288877cf83416": {
+  "id": "f2a288877cf83416",
+  "source": "GeekNews",
+  "title": "소프트웨어의 병목이 공급이 아니라 수요에 있다면?",
+  "summary": "앱 스토어 데이터 를 보면 새 앱이 출시되는 속도는 빨라지는데 앱 다운로드와 사용량은 거의 늘지 않음 수십 년간 소프트웨어 개발의 병목은 공급에 있다고 봤음. 개발 비용을 낮추고 속도를 높이면 그동안 충족하지 못한 수요가 늘어난 공급을 모두 흡수하리라는 가정이었음 하지만 소프트웨어로 가치를 창출하는 데 걸림돌은 처음부터 수요의 한계 였을 수 있음 사용자 수도, 각 사용자가 앱에 쏟을 수 있는 관심도 한정돼 있어 모든 앱이 사용자의 관심을 두고 경쟁함 수요가 없다면 코드를 더 빨리 생성해도 소용없고, 아무리 강력한 …",
+  "link": "https://news.hada.io/topic?id=40154&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1798832353,
+  "score": 6,
+  "title_ko": "소프트웨어의 병목이 공급이 아니라 수요에 있다면?",
+  "why": "앱 생태계 데이터를 바탕으로 한 분석으로 생각해 볼 만한 관점을 준다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "753815d4591ca10f": {
+  "id": "753815d4591ca10f",
+  "source": "GeekNews",
+  "title": "마이크로소프트, 3D 생성과 부분 편집을 통합한 TRELLIS.3 공개",
+  "summary": "마이크로소프트가 공개한 TRELLIS.3로 컵 전체를 만들거나 몸통은 그대로 두고 손잡이만 다시 만들 수 있음 3D 공간에서 생성할 영역과 입력 조건을 바꾸면 같은 모델 가중치 로 표면을 정교하게 다듬거나 부품을 따로 만들고 장면을 확장할 수 있음 기존 형상과 새로 생성한 형상을 같은 표면 변위장으로 표현해 이전 작업의 결과를 다음 작업에서 직접 읽을 수 있음 모델 학습과 작업 흐름 설계를 분리 해 제작자나 에이전트가 추론 단계에서 매번 결과를 확인하고 다음 작업 영역과 참고 자료를 선택함 공식 시연 에서는 에이전트가 시장 …",
+  "link": "https://news.hada.io/topic?id=40153&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1798832173,
+  "score": 8,
+  "title_ko": "마이크로소프트, 3D 생성과 부분 편집을 통합한 TRELLIS.3 공개",
+  "why": "의미 있는 새 AI 모델 공개이며 에이전트 워크플로 활용도 다룬다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "52ea3fd73e7bf62a": {
+  "id": "52ea3fd73e7bf62a",
+  "source": "GeekNews",
+  "title": "Show GN: 유튜브 자막 번역 말투 8종 - 내 LLM으로 다시 번역하는 크롬 확장",
+  "summary": "유튜브 영상에 이미 있는 자막(방송자가 올린 자막과 자동 생성 자막)을 내 OpenAI 호환 LLM으로 다시 번역해 영상 위에 띄워 주는 크롬 확장입니다. 크롬 웹 스토어에서 설치한 뒤 확장 패널에 본인 API 주소·모델·키를 입력하거나(또는 크레딧 라이선스 키) 유튜브 영상을 열면 바로 써 볼 수 있습니다. 제가 만든 확장입니다. ■ 만든 이유 유튜브 자동 번역은 뜻은 통하지만 문장이 딱딱하고 영상 분위기와 말투가 안 맞을 때가 있습니다. 이중 자막·번역 확장은 많지만 번역문의 말투를 직접 고르는 쪽은 드물어서, 그 부분부터 만들었습니다. …",
+  "link": "https://news.hada.io/topic?id=40152&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+  "ts": 1798827996,
+  "score": 8,
+  "title_ko": "유튜브 자막 번역 말투 8종 - 내 LLM으로 다시 번역하는 크롬 확장",
+  "why": "개인이 만든 LLM 활용 사이드 프로젝트로 빌더 사례에 해당한다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "0d418c92aa20eeaa": {
+  "id": "0d418c92aa20eeaa",
+  "source": "HN (AI)",
+  "title": "The frustrations of Show HN in the AI age",
+  "summary": "Article URL: https://timjansen.id/p/feed/post/21 Comments URL: https://news.ycombinator.com/item?id=51147905 Points: 228 # Comments: 151",
+  "link": "https://timjansen.id/p/feed/post/21",
+  "ts": 1798818140,
+  "discuss": "https://news.ycombinator.com/item?id=51147905",
+  "score": 6,
+  "title_ko": "AI 시대 Show HN의 답답함",
+  "why": "Show HN 게시물 환경의 변화를 다룬 빌더 관점 글이다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ },
+ "249e559107cd12e2": {
+  "id": "249e559107cd12e2",
+  "source": "Show HN",
+  "title": "Show HN: Plan all 12 months on one screen like a wall calendar, no scrolling",
+  "summary": "Article URL: https://github.com/ianchitdas/Cadence Comments URL: https://news.ycombinator.com/item?id=51145206 Points: 103 # Comments: 30",
+  "link": "https://github.com/ianchitdas/Cadence",
+  "ts": 1798800395,
+  "discuss": "https://news.ycombinator.com/item?id=51145206",
+  "score": 6,
+  "title_ko": "Show HN: 벽걸이 달력처럼 12개월을 한 화면에 계획하는 도구",
+  "why": "개인 프로젝트 공개 사례지만 AI 활용 요소는 드러나지 않는다.",
+  "stage1_by": "copilot·claude-haiku-5.5"
+ }
+}
